@@ -75,14 +75,14 @@ font-size: 14px;
 <!-- Toast Notifications Container -->
 <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-<!-- Document / Screenshot Preview Modal -->
+<!-- Document / Photo Proof Preview Modal -->
 <div id="doc-preview-modal" onclick="this.classList.add('hidden'); this.classList.remove('flex')" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
 <div class="bg-white rounded-3xl overflow-hidden shadow-2xl max-w-lg w-full" onclick="event.stopPropagation()">
 <div class="bg-navy-900 text-white px-5 py-3.5 flex items-center justify-between">
-<h4 id="doc-preview-title" class="text-sm font-black">معاينة المستند</h4>
+<h4 id="doc-preview-title" class="text-sm font-black">معاينة الصورة</h4>
 <button onclick="document.getElementById('doc-preview-modal').classList.add('hidden'); document.getElementById('doc-preview-modal').classList.remove('flex')" class="text-slate-300 hover:text-white font-bold">✕</button>
 </div>
-<img id="doc-preview-img" src="" alt="مستند" class="w-full max-h-[75vh] object-contain bg-slate-100">
+<img id="doc-preview-img" src="" alt="معاينة" class="w-full max-h-[75vh] object-contain bg-slate-100">
 </div>
 </div>
 
@@ -195,7 +195,7 @@ font-size: 14px;
 </div>
 
 <!-- ========================================================================= -->
-<!-- TOP NAVIGATION HEADER (EXACT ORIGINAL DESIGN + MART TAB) -->
+<!-- TOP NAVIGATION HEADER -->
 <!-- ========================================================================= -->
 <header id="main-top-header" class="bg-navy-900 text-white shadow-lg sticky top-0 z-40 border-b border-navy-800">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -211,7 +211,7 @@ font-size: 14px;
 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-ring"></span> متصل لحظياً
 </span>
 </div>
-<p class="text-[11px] sm:text-xs text-slate-300">أسرع دليفري ومارت في منطقتنا</p>
+<p class="text-[11px] sm:text-xs text-slate-300">أسرع دليفري وتوصيل طرود في منطقتنا</p>
 </div>
 </div>
 
@@ -221,10 +221,9 @@ font-size: 14px;
 <i data-lucide="home" class="w-4 h-4"></i>
 <span>الرئيسية</span>
 </button>
-<button onclick="switchMainPage('mart')" id="nav-page-mart" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-navy-700/70 transition flex items-center gap-1.5 shrink-0">
-<i data-lucide="shopping-cart" class="w-4 h-4 text-emerald-400"></i>
-<span>مِرسال مارت</span>
-<span id="nav-mart-cart-badge" class="hidden bg-emerald-500 text-navy-950 text-[10px] font-black px-1.5 rounded-full">0</span>
+<button onclick="switchMainPage('p2p')" id="nav-page-p2p" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-navy-700/70 transition flex items-center gap-1.5 shrink-0">
+<i data-lucide="package" class="w-4 h-4 text-emerald-400"></i>
+<span>توصيل طرد (عميل لعميل)</span>
 </button>
 <button onclick="switchMainPage('myorders')" id="nav-page-myorders" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-navy-700/70 transition flex items-center gap-1.5 shrink-0">
 <i data-lucide="receipt" class="w-4 h-4 text-gold-400"></i>
@@ -282,7 +281,7 @@ font-size: 14px;
 أهلاً بك في فريق <strong>مِرسال دليفري</strong>! املأ بياناتك وارفع صور التوثيق بالأسفل، وسيقوم الأدمن بمراجعة أوراقك وتفعيل رقم الـ <strong>ID الخاص بك</strong> لبدء العمل فوراً.
 </p>
 <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs text-amber-900 font-semibold">
-- أول <strong>8 أوردرات مجاناً بالكامل</strong> للتجربة — وبعدها 5 ج.م عمولة فقط على الأوردر (الحد الأقصى للمحفظة -50 ج.م).
+- أول <strong>8 أوردرات مجاناً بالكامل</strong> للتجربة — وبعدها 5 ج.م عمولة للأوردر العادي أو 10 ج.م لأوردر الطرود (الحد الأقصى للمحفظة -50 ج.م).
 </div>
 </div>
 </div>
@@ -302,9 +301,9 @@ font-size: 14px;
 <div>
 <label class="block text-sm font-extrabold text-navy-900 mb-1.5">وسيلة التوصيل <span class="text-red-500">*</span></label>
 <select id="st-reg-vehicle" onchange="toggleRegisterVehicleDocs()" required class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold bg-slate-50 focus:bg-white focus:border-navy-900 outline-none">
-<option value="موتوسيكل">🏍️ موتوسيكل (35 ج.م للأوردر)</option>
-<option value="عجلة">🚲 عجلة (25 ج.م للأوردر)</option>
-<option value="ووكر">🚶 ووكر / على رجلي (20 ج.م للأوردر)</option>
+<option value="موتوسيكل">🏍️ موتوسيكل (35 ج عادي / 40 ج طرود)</option>
+<option value="عجلة">🚲 عجلة (25 ج عادي / 30 ج طرود)</option>
+<option value="ووكر">🚶 ووكر / على رجلي (20 ج عادي / 25 ج طرود)</option>
 </select>
 </div>
 
@@ -321,7 +320,7 @@ font-size: 14px;
 <div class="border-t border-slate-100 pt-4 space-y-3">
 <h4 class="text-xs sm:text-sm font-black text-navy-900 flex items-center gap-1.5">
 <i data-lucide="camera" class="w-4 h-4 text-amber-600"></i>
-<span>صور الإثبات والتوثيق (تُضغط تلقائياً وتظهر للإدارة فقط):</span>
+<span>صور الإثبات والتوثيق (تظهر للإدارة فقط):</span>
 </h4>
 
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -403,12 +402,12 @@ font-size: 14px;
 </section>
 
 <!-- ========================================================================= -->
-<!-- PAGE 1: CUSTOMER PORTAL & ORDER NOW (SAME DESIGN + MERSAL MART CARD) -->
+<!-- PAGE 1: CUSTOMER HOME & DIRECT ORDER (LIVE PILOT MAP TRACKER IN ALL ORDERS) -->
 <!-- ========================================================================= -->
 <main id="page-customer" class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
 
-<!-- Live Active Order Tracker -->
-<div id="customer-live-tracker" class="hidden bg-gradient-to-l from-emerald-950 via-navy-900 to-navy-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl border-2 border-gold-400/70">
+<!-- Live Active Order Tracker WITH LIVE PILOT MAP FOR ALL ORDERS -->
+<div id="customer-live-tracker" class="hidden bg-gradient-to-l from-emerald-950 via-navy-900 to-navy-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl border-2 border-gold-400/70 space-y-4">
 <div class="flex flex-wrap items-center justify-between gap-4">
 <div class="flex items-center gap-4">
 <div class="bg-gold-400 text-navy-900 rounded-2xl px-4 py-2.5 text-center shadow-lg shrink-0 border-2 border-white/20">
@@ -421,12 +420,17 @@ font-size: 14px;
 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-ring"></span> متابعة طلبك المباشر
 </span>
 <span id="tracker-order-date" class="text-[11px] text-slate-400 font-bold"></span>
+<span id="tracker-otp-badge" class="hidden bg-amber-400 text-navy-900 text-xs font-black px-2.5 py-0.5 rounded-full" dir="ltr">كود الاستلام: 1234</span>
 </div>
 <h3 id="tracker-status-title" class="text-base sm:text-lg font-black mt-1 text-white">جاري البحث عن أقرب طيار لطلبك...</h3>
 <p id="tracker-status-sub" class="text-xs text-slate-300 mt-0.5">طلبك معروض الآن أمام طيارين مِرسال وسيتم قبوله خلال ثوانٍ.</p>
 </div>
 </div>
-<div id="tracker-courier-actions" class="hidden flex items-center gap-2 w-full sm:w-auto">
+<div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+<button id="tracker-cancel-btn" type="button" onclick="cancelPendingOrderByCustomer()" class="hidden bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs px-4 py-3 rounded-xl shadow transition">
+❌ إلغاء الطلب
+</button>
+<div id="tracker-courier-actions" class="hidden flex flex-wrap items-center gap-2 w-full sm:w-auto">
 <a id="tracker-call-btn" href="#" class="flex-1 sm:flex-none justify-center bg-white text-navy-900 hover:bg-slate-100 font-extrabold text-xs px-4 py-3 rounded-xl shadow transition flex items-center gap-1.5">
 <i data-lucide="phone" class="w-4 h-4 text-emerald-600"></i>
 <span>اتصال بالكابتن</span>
@@ -435,7 +439,24 @@ font-size: 14px;
 <i data-lucide="message-circle" class="w-4 h-4"></i>
 <span>واتساب الكابتن</span>
 </a>
+<a id="tracker-recipient-share-btn" href="#" target="_blank" class="hidden flex-1 sm:flex-none justify-center bg-gold-400 hover:bg-gold-500 text-navy-900 font-black text-xs px-4 py-3 rounded-xl shadow transition flex items-center gap-1.5">
+<span>📲 ابعت بيانات الكابتن للمستلم</span>
+</a>
 </div>
+</div>
+</div>
+
+<!-- Live Pilot Map Inside Customer Tracker (Always Visible for Active Orders) -->
+<div class="bg-white/10 border border-white/15 rounded-2xl p-3 space-y-2">
+<div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-extrabold">
+<span class="text-gold-400">🗺️ خريطة تتبع الطيار وموقعك لحظياً:</span>
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-sky-400 text-white inline-flex items-center justify-center text-[9px]">C</span> الكابتن</span>
+<span class="flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-amber-500 text-white inline-flex items-center justify-center text-[9px]">P</span> الاستلام</span>
+<span class="flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-emerald-500 text-white inline-flex items-center justify-center text-[9px]">D</span> التسليم</span>
+</div>
+</div>
+<div id="customer-live-pilot-map" class="w-full h-56 rounded-xl overflow-hidden border border-white/20 bg-slate-800"></div>
 </div>
 </div>
 
@@ -443,14 +464,14 @@ font-size: 14px;
 <div id="customer-choice-screen" class="space-y-5 py-2 sm:py-5">
 <div class="text-center space-y-1.5">
 <span class="inline-flex items-center gap-1.5 bg-navy-900 text-gold-400 px-3.5 py-1 rounded-full text-xs font-extrabold shadow-sm">
-<i data-lucide="zap" class="w-3.5 h-3.5"></i> أسرع دليفري في منطقتنا
+<i data-lucide="zap" class="w-3.5 h-3.5"></i> أسرع دليفري وتوصيل طرود في منطقتنا
 </span>
 <h2 class="text-2xl sm:text-3xl font-black text-navy-900">أهلاً بيك في <span class="text-gold-600">مِرسال دليفري</span></h2>
 <p class="text-xs sm:text-sm text-slate-500 font-semibold">اختار اللي محتاجه دلوقتي عشان نبدأ فوراً</p>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-<!-- Card 1: Order Delivery Now -->
+<!-- Card 1: Order Delivery Now (Gold) -->
 <button type="button" onclick="openCustomerStep('order')" class="group text-right bg-gradient-to-br from-gold-400 via-amber-400 to-gold-500 hover:from-gold-500 hover:to-amber-500 text-navy-900 rounded-3xl p-7 sm:p-8 shadow-xl border-2 border-gold-500 transition-all duration-300 flex flex-col justify-between min-h-[235px] relative overflow-hidden">
 <div class="absolute -left-10 -bottom-10 w-44 h-44 bg-white/25 rounded-full blur-2xl group-hover:bg-white/35 transition"></div>
 <div class="flex items-center justify-between w-full relative z-10">
@@ -473,25 +494,25 @@ font-size: 14px;
 </div>
 </button>
 
-<!-- Card 2: Mersal Mart (Shop Market Items with Photos!) -->
-<button type="button" onclick="switchMainPage('mart')" class="group text-right bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 hover:from-emerald-600 hover:to-teal-800 text-white rounded-3xl p-7 sm:p-8 shadow-xl border-2 border-emerald-400 transition-all duration-300 flex flex-col justify-between min-h-[235px] relative overflow-hidden">
+<!-- Card 2: Customer-to-Customer Parcel Delivery (Green) -->
+<button type="button" onclick="switchMainPage('p2p')" class="group text-right bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 hover:from-emerald-600 hover:to-teal-800 text-white rounded-3xl p-7 sm:p-8 shadow-xl border-2 border-emerald-400 transition-all duration-300 flex flex-col justify-between min-h-[235px] relative overflow-hidden">
 <div class="absolute -left-10 -bottom-10 w-44 h-44 bg-white/15 rounded-full blur-2xl group-hover:bg-white/25 transition"></div>
 <div class="flex items-center justify-between w-full relative z-10">
 <div class="w-15 h-15 p-3.5 rounded-2xl bg-navy-900 text-emerald-400 flex items-center justify-center shadow-md group-hover:scale-110 transition">
-<i data-lucide="shopping-cart" class="w-7 h-7"></i>
+<i data-lucide="package" class="w-7 h-7"></i>
 </div>
-<span class="bg-navy-900 text-gold-400 text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">تسوق بالصور 🛒</span>
+<span class="bg-navy-900 text-gold-400 text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">توصيل موثق بالصور 📸</span>
 </div>
 <div class="space-y-2 mt-5 relative z-10">
 <h3 class="text-2xl sm:text-3xl font-black leading-snug text-white">
-مِرسال مارت <span class="text-gold-300 text-lg font-extrabold">| Mersal Mart</span>
+توصيل طرد <span class="text-gold-300 text-lg font-extrabold">(من عميل لعميل)</span>
 </h3>
 <p class="text-xs sm:text-sm text-emerald-50 font-bold leading-relaxed">
-اختار طلبات السوبر ماركت، الألبان، الخضار، والصيدلية بالصور والأسعار واضحة وأضفها للسلة بضغطة واحدة!
+عندك حاجة عايز تبعتها لحد؟ حدد مكانك ومكان المستلم على الـ GPS، والطيار هيصور الحاجة عند الاستلام والتسليم!
 </p>
 </div>
 <div class="pt-4 mt-2 flex items-center gap-2 text-gold-300 font-black text-sm relative z-10">
-<span>ادخل مِرسال مارت واختار طلباتك</span>
+<span>ابعت طرد أو أمانة دلوقتي (25 / 30 / 40 ج)</span>
 <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition"></i>
 </div>
 </button>
@@ -565,23 +586,23 @@ font-size: 14px;
 <i data-lucide="shield-check" class="w-4 h-4"></i> خدمة توصيل محلية موثوقة
 </span>
 <h2 class="text-2xl sm:text-4xl font-black leading-tight">
-طلباتك من أي مكان.. <span class="text-gold-400">لحد باب بيتك</span> في دقائق!
+طلباتك وطرودك.. <span class="text-gold-400">لحد باب بيتك</span> في دقائق!
 </h2>
 <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
-إحنا فريق من شباب منطقتك (المراغي، الزوايدة، الرحمة، النخل، وخورشيد)، وجاهزين نقضي كل مشاويرك وطلبات بيتك بأمانة وسرعة.
+إحنا فريق من شباب منطقتك (المراغي، الزوايدة، الرحمة، النخل، وخورشيد)، وجاهزين نقضي كل مشاويرك وطلبات بيتك أو نوصل طرودك من عميل لعميل بأمانة وتوثيق بالصور!
 </p>
 <div class="grid grid-cols-3 gap-3 pt-2">
 <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 text-center">
-<p class="text-gold-400 font-black text-lg sm:text-2xl">20 ج.م</p>
-<p class="text-[11px] sm:text-xs text-slate-200 mt-0.5">ووكر (25 - 35 د)</p>
+<p class="text-gold-400 font-black text-lg sm:text-2xl">20 / 25 ج</p>
+<p class="text-[11px] sm:text-xs text-slate-200 mt-0.5">ووكر (عادي / طرود)</p>
 </div>
 <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 text-center">
-<p class="text-emerald-400 font-black text-lg sm:text-2xl">25 ج.م</p>
-<p class="text-[11px] sm:text-xs text-slate-200 mt-0.5">عجلة (15 - 25 د)</p>
+<p class="text-emerald-400 font-black text-lg sm:text-2xl">25 / 30 ج</p>
+<p class="text-[11px] sm:text-xs text-slate-200 mt-0.5">عجلة (عادي / طرود)</p>
 </div>
 <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 text-center">
-<p class="text-sky-400 font-black text-lg sm:text-2xl">35 ج.م</p>
-<p class="text-[11px] sm:text-xs text-slate-200 mt-0.5">موتوسيكل (10 - 15 د)</p>
+<p class="text-sky-400 font-black text-lg sm:text-2xl">35 / 40 ج</p>
+<p class="text-[11px] sm:text-xs text-slate-200 mt-0.5">مكن (عادي / طرود)</p>
 </div>
 </div>
 </div>
@@ -668,7 +689,6 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- Interactive Map with Pin + Instant GPS Button -->
 <div>
 <div class="flex items-center justify-between mb-1.5">
 <label class="text-xs sm:text-sm font-extrabold text-navy-900 flex items-center gap-1.5">
@@ -737,90 +757,155 @@ font-size: 14px;
 </main>
 
 <!-- ========================================================================= -->
-<!-- PAGE 1.2: MERSAL MART (مِرسال مارت - SHOP BY PHOTO & CATEGORY) -->
+<!-- PAGE 1.2: CUSTOMER-TO-CUSTOMER PARCEL DELIVERY (استلام من عميل وتوصيل لعميل) -->
 <!-- ========================================================================= -->
-<section id="page-mart" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
-<!-- Mart Header Banner -->
-<div class="bg-gradient-to-l from-emerald-900 via-navy-900 to-navy-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-emerald-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-<div>
-<span class="inline-flex items-center gap-1.5 bg-gold-400 text-navy-900 text-xs font-black px-3 py-1 rounded-full">
-🛒 تسوق بالصور والأسعار
-</span>
-<h2 class="text-2xl sm:text-3xl font-black mt-2">مِرسال مارت <span class="text-gold-400">| Mersal Mart</span></h2>
-<p class="text-slate-300 text-xs sm:text-sm mt-1">اختر منتجات السوبر ماركت، الألبان، الخضار، والصيدلية بالصور وأرسل سلتك فوراً لأقرب طيار!</p>
-</div>
-<div class="w-full md:w-72">
-<input type="text" id="mart-search-input" oninput="renderMartCatalog()" placeholder="🔍 ابحث عن منتج (لبن، جبنة، بنادول...)" class="w-full rounded-2xl bg-white/10 border border-white/20 text-white placeholder-slate-300 px-4 py-3 text-xs sm:text-sm font-bold outline-none focus:border-gold-400">
-</div>
-</div>
-
-<!-- Mart Categories Filter Bar -->
-<div class="flex items-center gap-2 overflow-x-auto pb-1" id="mart-categories-bar">
-<button type="button" onclick="setMartCategory('الكل')" data-cat="الكل" class="mart-cat-btn px-4 py-2.5 rounded-2xl text-xs font-black bg-navy-900 text-gold-400 shadow shrink-0">الكل 🛍️</button>
-<button type="button" onclick="setMartCategory('ألبان وأجبان')" data-cat="ألبان وأجبان" class="mart-cat-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 shrink-0">ألبان وأجبان 🥛</button>
-<button type="button" onclick="setMartCategory('بقالة ومخبوزات')" data-cat="بقالة ومخبوزات" class="mart-cat-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 shrink-0">بقالة ومخبوزات 🥖</button>
-<button type="button" onclick="setMartCategory('خضار وفاكهة')" data-cat="خضار وفاكهة" class="mart-cat-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 shrink-0">خضار وفاكهة 🥬</button>
-<button type="button" onclick="setMartCategory('صيدلية وعناية')" data-cat="صيدلية وعناية" class="mart-cat-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 shrink-0">صيدلية وعناية 💊</button>
-<button type="button" onclick="setMartCategory('مشروبات وسناكس')" data-cat="مشروبات وسناكس" class="mart-cat-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 shrink-0">مشروبات وسناكس 🥤</button>
-</div>
-
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-<!-- Products Grid (8 Cols) -->
-<div class="lg:col-span-8">
-<div id="mart-products-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
-</div>
-
-<!-- Mart Cart & Checkout Sidebar (4 Cols) -->
-<div class="lg:col-span-4">
-<div class="bg-white rounded-3xl border-2 border-emerald-500 shadow-xl p-5 sticky top-24 space-y-4">
-<div class="flex items-center justify-between border-b border-slate-100 pb-3">
-<h3 class="text-base font-black text-navy-900 flex items-center gap-2">
-<i data-lucide="shopping-bag" class="w-5 h-5 text-emerald-600"></i>
-<span>سلة مشترياتك</span>
-</h3>
-<button type="button" onclick="clearMartCart()" class="text-[11px] font-bold text-red-500 hover:underline">تفريغ السلة</button>
-</div>
-
-<div id="mart-cart-items-list" class="space-y-2.5 max-h-60 overflow-y-auto text-xs">
-<p class="text-center text-slate-400 py-6 font-bold">السلة فارغة.. اختر منتجات من المارت</p>
-</div>
-
-<div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5 text-xs">
-<div class="flex justify-between font-bold text-slate-600">
-<span>إجمالي المنتجات:</span>
-<span id="mart-subtotal-val">0 ج.م</span>
-</div>
-<div class="flex justify-between font-bold text-slate-600">
-<span>توصيل مِرسال:</span>
-<select id="mart-vehicle-select" onchange="updateMartCartTotals()" class="bg-white border border-slate-300 rounded-lg px-2 py-0.5 font-extrabold text-navy-900 outline-none">
-<option value="ووكر">ووكر (20 ج.م)</option>
-<option value="عجلة">عجلة (25 ج.م)</option>
-<option value="موتوسيكل" selected>موتوسيكل (35 ج.م)</option>
-</select>
-</div>
-<div class="flex justify-between font-black text-sm text-navy-900 pt-1.5 border-t border-slate-200">
-<span>الإجمالي الكلي:</span>
-<span id="mart-grandtotal-val" class="text-emerald-700">35 ج.م</span>
-</div>
-</div>
-
-<!-- Quick Checkout Fields (Autofilled from Saved Profile) -->
-<form onsubmit="submitMartCartOrder(event)" class="space-y-3 pt-1">
-<input type="tel" id="mart-cust-phone" required placeholder="رقم موبايلك *" onblur="autofillMartCustomer(this.value)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-bold text-left outline-none" dir="ltr">
-<input type="text" id="mart-cust-name" required placeholder="اسم حضرتك *" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-semibold outline-none">
-<input type="text" id="mart-cust-address" required placeholder="عنوان التوصيل بالتفصيل *" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-semibold outline-none">
-<button type="button" onclick="locateMartGPS()" id="mart-gps-btn" class="w-full bg-slate-100 hover:bg-slate-200 text-navy-900 font-extrabold text-xs py-2 rounded-xl transition">
-📍 تحديد موقعي الحالي (GPS)
+<section id="page-p2p" class="hidden max-w-3xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+<div class="flex items-center justify-between bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+<button type="button" onclick="switchMainPage('customer')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-navy-900 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+<i data-lucide="arrow-right" class="w-4 h-4"></i>
+<span>رجوع للرئيسية</span>
 </button>
-<input type="hidden" id="mart-lat" value="31.2156">
-<input type="hidden" id="mart-lng" value="30.0131">
-<button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm py-3.5 px-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
-<i data-lucide="check-circle-2" class="w-5 h-5"></i>
-<span>تأكيد طلب المارت الآن</span>
+<span class="bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1 rounded-full">توثيق بالصور + كود استلام 🔒</span>
+</div>
+
+<!-- Header Banner -->
+<div class="bg-gradient-to-l from-emerald-900 via-navy-900 to-navy-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-emerald-500/30">
+<span class="inline-flex items-center gap-1.5 bg-gold-400 text-navy-900 text-xs font-black px-3 py-1 rounded-full">
+📦 خدمة توصيل الطرود والأمانات
+</span>
+<h2 class="text-2xl sm:text-3xl font-black mt-2">توصيل طرد <span class="text-gold-400">من عميل لعميل</span></h2>
+<p class="text-slate-300 text-xs sm:text-sm mt-1">حدد مكان الاستلام (GPS) ومكان التسليم (GPS) واكتب إيه الحاجة اللي معاك — والكابتن هيصورها عند الاستلام وعند التسليم!</p>
+</div>
+
+<div class="bg-white rounded-3xl border-2 border-emerald-500 shadow-xl p-6 sm:p-8">
+<form id="p2p-order-form" onsubmit="handleCustomerP2POrder(event)" class="space-y-6">
+<!-- 1. Vehicle Pricing Tier (40 EGP Moto, 30 EGP Bike, 25 EGP Walker) -->
+<div>
+<label class="block text-xs sm:text-sm font-extrabold text-navy-900 mb-2">اختار وسيلة توصيل الطرد *</label>
+<div class="grid grid-cols-3 gap-2.5">
+<label class="cursor-pointer">
+<input type="radio" name="p2p-vehicle-choice" value="ووكر" class="peer hidden" onchange="updateP2PVehiclePricing()">
+<div class="border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 rounded-2xl p-3 text-center transition">
+<div class="text-xl">🚶</div>
+<div class="font-black text-xs text-navy-900 mt-0.5">ووكر (مشي)</div>
+<div class="text-emerald-700 font-black text-sm mt-0.5">25 ج.م</div>
+<div class="text-[10px] text-slate-500 font-bold">25 - 35 دقيقة</div>
+</div>
+</label>
+<label class="cursor-pointer">
+<input type="radio" name="p2p-vehicle-choice" value="عجلة" class="peer hidden" onchange="updateP2PVehiclePricing()">
+<div class="border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 rounded-2xl p-3 text-center transition">
+<div class="text-xl">🚲</div>
+<div class="font-black text-xs text-navy-900 mt-0.5">عجلة</div>
+<div class="text-emerald-700 font-black text-sm mt-0.5">30 ج.م</div>
+<div class="text-[10px] text-slate-500 font-bold">15 - 25 دقيقة</div>
+</div>
+</label>
+<label class="cursor-pointer">
+<input type="radio" name="p2p-vehicle-choice" value="موتوسيكل" checked class="peer hidden" onchange="updateP2PVehiclePricing()">
+<div class="border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 rounded-2xl p-3 text-center transition">
+<div class="text-xl">🏍️</div>
+<div class="font-black text-xs text-navy-900 mt-0.5">موتوسيكل</div>
+<div class="text-emerald-700 font-black text-sm mt-0.5">40 ج.م</div>
+<div class="text-[10px] text-slate-500 font-bold">10 - 15 دقيقة</div>
+</div>
+</label>
+</div>
+<div class="mt-2.5 bg-navy-900 text-white rounded-2xl px-4 py-3 flex items-center justify-between text-xs">
+<span>الوقت التقريبي: <strong id="p2p-eta-preview" class="text-gold-400">10 - 15 دقيقة (موتوسيكل)</strong></span>
+<span>تكلفة توصيل الطرد: <strong id="p2p-fee-preview" class="text-emerald-400 text-sm">40 ج.م</strong></span>
+</div>
+</div>
+
+<!-- 2. Who Pays the Delivery Fee? (Sender vs Recipient) -->
+<div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2">
+<label class="block text-xs sm:text-sm font-black text-navy-900">💰 مين هيدفع قيمة التوصيل؟ (تظهر للسائق) *</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+<label class="cursor-pointer">
+<input type="radio" name="p2p-payer-choice" value="الراسل (عند الاستلام)" checked class="peer hidden">
+<div class="bg-white border-2 border-slate-200 peer-checked:border-navy-900 peer-checked:bg-gold-400/20 rounded-xl p-3 text-xs font-black text-navy-900 flex items-center justify-between">
+<span>👤 الراسل (الدفع عند الاستلام)</span>
+<span class="text-emerald-700">✓</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input type="radio" name="p2p-payer-choice" value="المستلم (عند التسليم)" class="peer hidden">
+<div class="bg-white border-2 border-slate-200 peer-checked:border-navy-900 peer-checked:bg-gold-400/20 rounded-xl p-3 text-xs font-black text-navy-900 flex items-center justify-between">
+<span>🏠 المستلم (الدفع عند التسليم)</span>
+<span class="text-emerald-700">✓</span>
+</div>
+</label>
+</div>
+</div>
+
+<!-- 3. Item Description & Fragile Check -->
+<div class="space-y-3">
+<label class="block text-xs sm:text-sm font-extrabold text-navy-900">📦 إيه الحاجة اللي معاك وعايز توصلها؟ *</label>
+<textarea id="p2p-item-details" rows="2" required placeholder="اكتب وصف الحاجة بالتفصيل (مثال: شنطة ملابس / مفتاح شقة / أوراق مهمة / كرتونة حلويات)..." class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-semibold focus:border-navy-900 outline-none"></textarea>
+<label class="inline-flex items-center gap-2 text-xs font-extrabold text-red-700 cursor-pointer">
+<input type="checkbox" id="p2p-fragile-check" class="rounded text-red-600 w-4 h-4">
+<span>⚠️ تنبيه للسائق: الطرد يحتوي على أشياء قابلة للكسر (يُرجى الحرص)</span>
+</label>
+</div>
+
+<!-- 4. PICKUP LOCATION (SENDER - P) WITH GPS -->
+<div class="bg-amber-50/50 border-2 border-amber-300 rounded-3xl p-4 sm:p-5 space-y-3">
+<div class="flex items-center justify-between">
+<h4 class="text-sm font-black text-navy-900 flex items-center gap-1.5">
+<span class="w-6 h-6 rounded-full bg-amber-500 text-white inline-flex items-center justify-center text-xs font-black">P</span>
+<span>بيانات ومكان الاستلام (الراسل) *</span>
+</h4>
+<button type="button" onclick="locateP2PPickupGPS()" class="bg-navy-900 hover:bg-navy-800 text-gold-400 px-3 py-1.5 rounded-xl text-[11px] font-black flex items-center gap-1">
+<i data-lucide="crosshair" class="w-3.5 h-3.5"></i>
+<span>مكاني الحالي GPS 📍</span>
+</button>
+</div>
+<div class="rounded-2xl overflow-hidden border border-amber-300">
+<div id="p2p-pickup-map" class="w-full h-44 bg-slate-100"></div>
+</div>
+<input type="hidden" id="p2p-pickup-lat" value="31.2156">
+<input type="hidden" id="p2p-pickup-lng" value="30.0131">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<input type="tel" id="p2p-sender-phone" required placeholder="رقم موبايل الراسل *" onblur="autofillP2PSender(this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-left outline-none" dir="ltr">
+<input type="text" id="p2p-sender-name" required placeholder="اسم الراسل *" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold outline-none">
+</div>
+<input type="text" id="p2p-pickup-address" required placeholder="عنوان الاستلام بالتفصيل (الشارع / رقم العمارة / علامة مميزة) *" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold outline-none">
+</div>
+
+<!-- 5. DROP-OFF LOCATION (RECIPIENT - D) WITH GPS -->
+<div class="bg-emerald-50/50 border-2 border-emerald-400 rounded-3xl p-4 sm:p-5 space-y-3">
+<div class="flex items-center justify-between">
+<h4 class="text-sm font-black text-navy-900 flex items-center gap-1.5">
+<span class="w-6 h-6 rounded-full bg-emerald-500 text-white inline-flex items-center justify-center text-xs font-black">D</span>
+<span>بيانات ومكان التسليم (المستلم) *</span>
+</h4>
+<button type="button" onclick="locateP2PDropoffGPS()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-xl text-[11px] font-black flex items-center gap-1">
+<i data-lucide="crosshair" class="w-3.5 h-3.5"></i>
+<span>التقاط GPS 📍</span>
+</button>
+</div>
+<p class="text-[11px] text-slate-600 font-bold">اضغط على الخريطة أو اسحب الدبوس الأخضر (D) لتحديد مكان المستلم بدقة:</p>
+<div class="rounded-2xl overflow-hidden border border-emerald-400">
+<div id="p2p-dropoff-map" class="w-full h-44 bg-slate-100"></div>
+</div>
+<input type="hidden" id="p2p-dropoff-lat" value="31.2180">
+<input type="hidden" id="p2p-dropoff-lng" value="30.0160">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<input type="tel" id="p2p-recipient-phone" required placeholder="رقم موبايل المستلم *" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-left outline-none" dir="ltr">
+<input type="text" id="p2p-recipient-name" required placeholder="اسم المستلم *" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold outline-none">
+</div>
+<input type="text" id="p2p-dropoff-address" required placeholder="عنوان التسليم بالتفصيل (الشارع / الدور / علامة مميزة) *" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold outline-none">
+</div>
+
+<p class="text-[11px] text-slate-500 text-center font-semibold">
+🛡️ الخدمة مخصصة للطرود والأغراض الشخصية القانونية فقط — سيصلك كود استلام (4 أرقام) لتأكيد التسليم الآمن.
+</p>
+
+<button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-4 px-6 rounded-2xl shadow-lg transition flex items-center justify-center gap-2.5 text-base sm:text-lg">
+<i data-lucide="package-check" class="w-5 h-5"></i>
+<span>اطلب طيار لاستلام وتوصيل الطرد الآن</span>
 </button>
 </form>
-</div>
-</div>
 </div>
 </section>
 
@@ -831,7 +916,7 @@ font-size: 14px;
 <div class="bg-gradient-to-l from-navy-900 via-navy-800 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
 <span class="text-xs font-extrabold bg-gold-400/20 text-gold-300 border border-gold-400/30 px-3 py-1 rounded-full">سجل طلباتك في مِرسال</span>
 <h2 class="text-2xl sm:text-3xl font-black mt-2">طلباتي السابقة والحالية</h2>
-<p class="text-slate-300 text-xs sm:text-sm mt-1">أعد طلب أي أوردر سابق بضغطة واحدة، أو قيّم الكابتن بعد التوصيل.</p>
+<p class="text-slate-300 text-xs sm:text-sm mt-1">أعد طلب أي أوردر سابق بضغطة واحدة، شاهد صور استلام وتسليم طرودك، أو قيّم الكابتن.</p>
 </div>
 
 <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
@@ -848,7 +933,7 @@ font-size: 14px;
 </section>
 
 <!-- ========================================================================= -->
-<!-- PAGE 2: COURIER PORTAL (LIVE MAP IN ACTIVE ORDER + 5 TRANSFER ATTEMPTS) -->
+<!-- PAGE 2: COURIER PORTAL (PHOTO PROOF PICKUP & DELIVERY + OTP + LIVE GPS) -->
 <!-- ========================================================================= -->
 <section id="page-courier" class="hidden max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
 
@@ -936,9 +1021,9 @@ font-size: 14px;
 <span id="courier-card-orders-badge" class="bg-navy-900 text-gold-400 text-xs font-black px-3 py-1.5 rounded-full shadow">0 متاح لوسيلتك</span>
 </div>
 <div class="space-y-1.5 mt-4">
-<h4 class="text-xl font-black leading-snug">الأوردرات المتاحة وخريطة التوصيل</h4>
+<h4 class="text-xl font-black leading-snug">الأوردرات والطرود المتاحة الآن</h4>
 <p class="text-xs text-emerald-50 font-semibold leading-relaxed">
-اقبل الأوردر وشوف موقع العميل مباشرة على الخريطة داخل شاشتك!
+اقبل الأوردر وشوف موقع الاستلام والتسليم مباشرة على الخريطة داخل شاشتك!
 </p>
 </div>
 <div class="pt-3 flex items-center gap-2 text-white font-black text-sm">
@@ -1013,24 +1098,28 @@ font-size: 14px;
 <i data-lucide="arrow-right" class="w-4 h-4"></i>
 <span>رجوع</span>
 </button>
+<div class="flex items-center gap-2">
+<button type="button" onclick="updatePilotCurrentGPS()" class="bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-black px-3 py-1.5 rounded-xl">
+📍 تحديث موقعي للعميل
+</button>
 <span id="available-orders-count-pill" class="bg-emerald-600 text-white text-xs font-black px-3.5 py-1.5 rounded-full">0 متاح</span>
 </div>
+</div>
 
-<!-- My Active Deliveries + Embedded Map Showing Customer Location -->
+<!-- My Active Deliveries + Embedded Map -->
 <div id="courier-my-orders-section" class="hidden space-y-4">
 <div class="flex items-center gap-2">
 <h3 class="font-black text-navy-900 text-base sm:text-lg">🔥 أوردراتك الحالية ولوكيشن العميل</h3>
 <span id="courier-my-orders-count" class="bg-amber-100 text-amber-800 text-xs font-extrabold px-2.5 py-0.5 rounded-full">0</span>
 </div>
 
-<!-- Embedded Pilot Live Map -->
 <div class="bg-white rounded-3xl p-4 border-2 border-sky-400 shadow-md space-y-2">
 <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold">
-<span class="text-navy-900">🗺️ خريطة موقع العميل (DROP OFF) ومكانك الحالي:</span>
+<span class="text-navy-900">🗺️ خريطة الاستلام (P) والتسليم (D) ومكانك (C):</span>
 <div class="flex items-center gap-3">
-<span class="flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-emerald-500 text-white inline-flex items-center justify-center text-[10px]">D</span> العميل</span>
+<span class="flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-amber-500 text-white inline-flex items-center justify-center text-[10px]">P</span> الاستلام</span>
+<span class="flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-emerald-500 text-white inline-flex items-center justify-center text-[10px]">D</span> التسليم</span>
 <span class="flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-sky-400 text-white inline-flex items-center justify-center text-[10px]">C</span> مكانك</span>
-<span class="flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-red-600 text-white inline-flex items-center justify-center text-[10px]">V</span> الفرع</span>
 </div>
 </div>
 <div id="pilot-active-delivery-map" class="w-full h-64 rounded-2xl border border-slate-200 bg-slate-100"></div>
@@ -1046,8 +1135,8 @@ font-size: 14px;
 <i data-lucide="radio" class="w-5 h-5 pulse-ring"></i>
 </div>
 <div>
-<h3 class="font-black text-navy-900 text-base">الأوردرات المتاحة لوسيلتك الآن</h3>
-<p id="courier-vehicle-filter-hint" class="text-xs text-slate-500">تظهر هنا فقط الأوردرات المطلوبة بنفس وسيلة التوصيل المسجلة لحسابك</p>
+<h3 class="font-black text-navy-900 text-base">الأوردرات والطرود المتاحة لوسيلتك الآن</h3>
+<p id="courier-vehicle-filter-hint" class="text-xs text-slate-500">تظهر هنا الأوردرات المطلوبة بنفس وسيلة التوصيل المسجلة لحسابك</p>
 </div>
 </div>
 <div id="live-available-orders-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -1194,7 +1283,7 @@ font-size: 14px;
 </section>
 
 <!-- ========================================================================= -->
-<!-- PAGE 3: ADMIN DASHBOARD (MART MANAGEMENT + CSV EXPORT + ALL CONTROLS) -->
+<!-- PAGE 3: ADMIN DASHBOARD (VIEW PICKUP/DELIVERY PHOTOS + FILTER P2P + CSV) -->
 <!-- ========================================================================= -->
 <section id="page-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
 
@@ -1207,7 +1296,7 @@ font-size: 14px;
 <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> momen.m.kamel.9@gmail.com
 </span>
 </div>
-<p class="text-xs text-slate-500 mt-0.5">إدارة المارت، اعتماد وحذف الطيارين، حظر العملاء وتقييماتهم، وتصدير تقارير اليوم</p>
+<p class="text-xs text-slate-500 mt-0.5">متابعة الطرود وصور الاستلام والتسليم، اعتماد الطيارين، حظر العملاء، وتقارير اليوم</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 <button onclick="exportDailyReportCSV()" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
@@ -1284,11 +1373,7 @@ font-size: 14px;
 </button>
 <button onclick="switchAdminSubTab('orders')" id="admin-tab-btn-orders" class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-1.5">
 <i data-lucide="list-ordered" class="w-4 h-4"></i>
-<span>الأوردرات</span>
-</button>
-<button onclick="switchAdminSubTab('mart')" id="admin-tab-btn-mart" class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-1.5">
-<i data-lucide="shopping-cart" class="w-4 h-4"></i>
-<span>إدارة المارت</span>
+<span>الأوردرات والطرود</span>
 </button>
 <button onclick="switchAdminSubTab('couriers')" id="admin-tab-btn-couriers" class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-1.5">
 <i data-lucide="shield-check" class="w-4 h-4"></i>
@@ -1308,11 +1393,12 @@ font-size: 14px;
 <div id="admin-subtab-map" class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
 <div class="flex flex-wrap items-center justify-between gap-3">
 <div>
-<h3 class="text-base sm:text-lg font-black text-navy-900">خريطة المتابعة اللحظية للطلبات والطيارين</h3>
-<p class="text-xs text-slate-500">تتبع مكان العميل (D)، مكان الطيار (C)، ونقطة استلام الفرع (V) لحظياً</p>
+<h3 class="text-base sm:text-lg font-black text-navy-900">خريطة المتابعة اللحظية للطلبات والطرود والطيارين</h3>
+<p class="text-xs text-slate-500">تتبع مكان الاستلام (P)، مكان التسليم (D)، ومكان الطيار (C) لحظياً</p>
 </div>
 <div class="flex flex-wrap items-center gap-3 text-xs font-extrabold">
-<span class="flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-emerald-500 text-white inline-flex items-center justify-center text-[11px]">D</span> DROP OFF (العميل)</span>
+<span class="flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-amber-500 text-white inline-flex items-center justify-center text-[11px]">P</span> PICKUP (الراسل)</span>
+<span class="flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-emerald-500 text-white inline-flex items-center justify-center text-[11px]">D</span> DROP OFF (المستلم)</span>
 <span class="flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-sky-400 text-white inline-flex items-center justify-center text-[11px]">C</span> COURIER (الطيار)</span>
 <span class="flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-red-600 text-white inline-flex items-center justify-center text-[11px]">V</span> VENDOR (الفرع)</span>
 </div>
@@ -1320,7 +1406,7 @@ font-size: 14px;
 <div id="admin-dispatch-map" class="w-full h-96 rounded-2xl border-2 border-slate-200 bg-slate-100"></div>
 </div>
 
-<!-- ADMIN SUB-TAB 1: ORDERS -->
+<!-- ADMIN SUB-TAB 1: ORDERS & P2P PARCELS -->
 <div id="admin-subtab-orders" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
 <div class="lg:col-span-5">
 <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 sticky top-24">
@@ -1392,9 +1478,10 @@ font-size: 14px;
 
 <div class="lg:col-span-7 space-y-3.5">
 <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
-<h3 class="font-extrabold text-navy-900 text-base">سجل الأوردرات (مرتبة حسب اليوم)</h3>
+<h3 class="font-extrabold text-navy-900 text-base">سجل الأوردرات والطرود</h3>
 <div class="flex items-center gap-1.5 text-xs flex-wrap">
 <button onclick="setAdminOrderFilter('all')" id="adm-filter-all" class="px-3 py-1.5 rounded-lg font-bold bg-navy-900 text-white">الكل</button>
+<button onclick="setAdminOrderFilter('p2p')" id="adm-filter-p2p" class="px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600">طرود P2P 📦</button>
 <button onclick="setAdminOrderFilter('available')" id="adm-filter-available" class="px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600">متاح</button>
 <button onclick="setAdminOrderFilter('active')" id="adm-filter-active" class="px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600">جاري</button>
 <button onclick="setAdminOrderFilter('completed')" id="adm-filter-completed" class="px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600">مكتمل</button>
@@ -1402,47 +1489,6 @@ font-size: 14px;
 </div>
 </div>
 <div id="admin-orders-list" class="space-y-3"></div>
-</div>
-</div>
-
-<!-- ADMIN SUB-TAB 1.5: MERSAL MART PRODUCT MANAGER -->
-<div id="admin-subtab-mart" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
-<div class="lg:col-span-4">
-<div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
-<h3 class="text-base font-black text-navy-900 mb-3">إضافة منتج جديد لمِرسال مارت</h3>
-<form onsubmit="handleAdminAddMartItem(event)" class="space-y-3.5">
-<div>
-<label class="block text-xs font-bold text-slate-700 mb-1">اسم المنتج والوزن *</label>
-<input type="text" id="adm-mart-name" required placeholder="مثال: لبن جهينة كامل الدسم 1 لتر" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none">
-</div>
-<div class="grid grid-cols-2 gap-3">
-<div>
-<label class="block text-xs font-bold text-slate-700 mb-1">السعر (ج.م) *</label>
-<input type="number" id="adm-mart-price" required min="1" step="0.5" placeholder="45" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold outline-none">
-</div>
-<div>
-<label class="block text-xs font-bold text-slate-700 mb-1">القسم *</label>
-<select id="adm-mart-cat" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-bold bg-slate-50 outline-none">
-<option value="ألبان وأجبان">ألبان وأجبان</option>
-<option value="بقالة ومخبوزات">بقالة ومخبوزات</option>
-<option value="خضار وفاكهة">خضار وفاكهة</option>
-<option value="صيدلية وعناية">صيدلية وعناية</option>
-<option value="مشروبات وسناكس">مشروبات وسناكس</option>
-</select>
-</div>
-</div>
-<div>
-<label class="block text-xs font-bold text-slate-700 mb-1">صورة المنتج (من جهازك) *</label>
-<input type="file" id="adm-mart-img" accept="image/*" required class="w-full text-xs py-2 px-3 rounded-xl border border-slate-300">
-</div>
-<button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 px-4 rounded-xl shadow text-sm">
-+ إضافة المنتج للمارت
-</button>
-</form>
-</div>
-</div>
-<div class="lg:col-span-8">
-<div id="admin-mart-items-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
 </div>
 </div>
 
@@ -1586,24 +1632,24 @@ font-size: 14px;
 </h3>
 <details class="group bg-slate-50 rounded-2xl p-4 border border-slate-100" open>
 <summary class="font-extrabold text-navy-900 text-sm cursor-pointer list-none flex justify-between items-center">
-<span>⏱️ أسعار التوصيل والوقت التقريبي إيه؟</span>
+<span>📦 إزاي أبعت طرد من عميل لعميل؟</span>
 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
 </summary>
-<p class="text-xs text-slate-600 mt-2 leading-relaxed">ووكر (مشي): <strong>20 ج.م</strong> (25-35 دقيقة) • عجلة: <strong>25 ج.م</strong> (15-25 دقيقة) • موتوسيكل: <strong>35 ج.م</strong> (10-15 دقيقة).</p>
+<p class="text-xs text-slate-600 mt-2 leading-relaxed">ادخل على <strong>"توصيل طرد (من عميل لعميل)"</strong>، حدد مكانك ومكان المستلم على الـ GPS ومين هيدفع التوصيل، والكابتن هيصور الحاجة عند الاستلام وعند التسليم بكود الأمان.</p>
 </details>
 <details class="group bg-slate-50 rounded-2xl p-4 border border-slate-100">
 <summary class="font-extrabold text-navy-900 text-sm cursor-pointer list-none flex justify-between items-center">
-<span>🛒 إزاي أطلب من مِرسال مارت؟</span>
+<span>⏱️ أسعار التوصيل العادي والطرود إيه؟</span>
 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
 </summary>
-<p class="text-xs text-slate-600 mt-2 leading-relaxed">ادخل على تبويب <strong>"مِرسال مارت"</strong> واختار المنتجات بالصور والكميات وهتوصلك لحد باب البيت.</p>
+<p class="text-xs text-slate-600 mt-2 leading-relaxed">الأوردر العادي: ووكر <strong>20 ج.م</strong> • عجلة <strong>25 ج.م</strong> • موتوسيكل <strong>35 ج.م</strong>.<br>توصيل الطرود (عميل لعميل): ووكر <strong>25 ج.م</strong> • عجلة <strong>30 ج.م</strong> • موتوسيكل <strong>40 ج.م</strong>.</p>
 </details>
 <details class="group bg-slate-50 rounded-2xl p-4 border border-slate-100">
 <summary class="font-extrabold text-navy-900 text-sm cursor-pointer list-none flex justify-between items-center">
-<span>🧾 إزاي أعيد طلب أوردر سابق أو أقيّم الكابتن؟</span>
+<span>🗺️ هل بقدر أشوف الطيار على الخريطة؟</span>
 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
 </summary>
-<p class="text-xs text-slate-600 mt-2 leading-relaxed">من خانة <strong>"طلباتي السابقة"</strong> تقدر تضغط <strong>"إعادة طلب 🔄"</strong> أو تقيّم الكابتن بالنجوم.</p>
+<p class="text-xs text-slate-600 mt-2 leading-relaxed">نعم! بمجرد قبول طلبك بتظهرلك خريطة حية في شريط متابعة الطلب توضح مكان الكابتن لحظياً.</p>
 </details>
 </div>
 </div>
@@ -1621,13 +1667,15 @@ const OWNER_EMAIL = 'momen.m.kamel.9@gmail.com';
 const ADMIN_WHATSAPP = '201120594162';
 const ADMIN_PIN = '6330';
 const ADMIN_MASTER_SESSION_ID = 'ADMIN_MASTER_6330';
-const COMMISSION_FEE = 5;
+const STANDARD_COMMISSION_FEE = 5;
+const P2P_COMMISSION_FEE = 10;
 const FREE_TRIAL_LIMIT = 8;
 const WALLET_BLOCK_LIMIT = -50;
 const REFERRAL_REWARD = 40;
 const MAX_TRANSFER_ATTEMPTS = 5;
 const LOCAL_PROFILE_KEY = 'mersal_saved_customer_profile_v1';
 
+// Standard Delivery Pricing
 const VEHICLE_TIERS = {
 'ووكر': { price: 20, eta: '25 - 35 دقيقة', icon: '🚶' },
 'عجلة': { price: 25, eta: '15 - 25 دقيقة', icon: '🚲' },
@@ -1635,26 +1683,12 @@ const VEHICLE_TIERS = {
 'الكل': { price: 35, eta: 'حسب وسيلة الطلب', icon: '👑' }
 };
 
-// Built-in Visual SVG Thumbnails for Mersal Mart Catalog
-function makeMartImg(bg, emoji, label) {
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220"><rect width="300" height="220" fill="${bg}"/><circle cx="150" cy="95" r="58" fill="#ffffff" opacity="0.22"/><text x="150" y="115" font-size="68" text-anchor="middle">${emoji}</text><text x="150" y="190" font-size="20" font-weight="bold" fill="#ffffff" font-family="Arial, sans-serif" text-anchor="middle">${label}</text></svg>`;
-return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-}
-
-const DEFAULT_MART_PRODUCTS = [
-{ id: 'm1', name: 'لبن جهينة كامل الدسم 1 لتر', price: 46, category: 'ألبان وأجبان', img: makeMartImg('#0284C7', '🥛', 'لبن 1 لتر') },
-{ id: 'm2', name: 'جبنة فيتا رودس / دومتي 500 جم', price: 42, category: 'ألبان وأجبان', img: makeMartImg('#0EA5E9', '🧀', 'جبنة فيتا') },
-{ id: 'm3', name: 'طبق بيض أحمر بلدي (30 بيضة)', price: 155, category: 'ألبان وأجبان', img: makeMartImg('#D97706', '🥚', 'طبق بيض') },
-{ id: 'm4', name: 'عيش فينو طازج (10 أرغفة)', price: 20, category: 'بقالة ومخبوزات', img: makeMartImg('#B45309', '🥖', 'عيش فينو') },
-{ id: 'm5', name: 'أرز مصري فاخر 1 كيلو', price: 32, category: 'بقالة ومخبوزات', img: makeMartImg('#0F172A', '🍚', 'أرز 1 كيلو') },
-{ id: 'm6', name: 'زيت طهي 800 مل + سكر 1 كيلو', price: 95, category: 'بقالة ومخبوزات', img: makeMartImg('#CA8A04', '🧴', 'زيت وسكر') },
-{ id: 'm7', name: 'طماطم بلدي طازجة 1 كيلو', price: 15, category: 'خضار وفاكهة', img: makeMartImg('#DC2626', '🍅', 'طماطم 1 ك') },
-{ id: 'm8', name: 'بطاطس تحمير 2 كيلو + بصل 1 كيلو', price: 40, category: 'خضار وفاكهة', img: makeMartImg('#92400E', '🥔', 'بطاطس وبصل') },
-{ id: 'm9', name: 'موز بلدي 1 كيلو + تفاح 1 كيلو', price: 65, category: 'خضار وفاكهة', img: makeMartImg('#16A34A', '🍌', 'فواكه طازجة') },
-{ id: 'm10', name: 'بنادول إكسترا (شريط مسكن)', price: 35, category: 'صيدلية وعناية', img: makeMartImg('#1D4ED8', '💊', 'بنادول إكسترا') },
-{ id: 'm11', name: 'مطهر + قطن طبي + شاش معقم', price: 55, category: 'صيدلية وعناية', img: makeMartImg('#0D9488', '🩹', 'إسعافات أولية') },
-{ id: 'm12', name: 'مياه معدنية 1.5 لتر + عصير', price: 22, category: 'مشروبات وسناكس', img: makeMartImg('#0369A1', '🥤', 'مياه وعصير') }
-];
+// Peer-to-Peer Parcel Delivery Pricing (40 Moto, 30 Bike, 25 Walker, 10 Commission)
+const P2P_VEHICLE_TIERS = {
+'ووكر': { price: 25, commission: 10, eta: '25 - 35 دقيقة', icon: '🚶' },
+'عجلة': { price: 30, commission: 10, eta: '15 - 25 دقيقة', icon: '🚲' },
+'موتوسيكل': { price: 40, commission: 10, eta: '10 - 15 دقيقة', icon: '🏍️' }
+};
 
 let db = null;
 let auth = null;
@@ -1665,12 +1699,9 @@ let state = {
 customers: [],
 couriers: [],
 orders: [],
-settlements: [],
-martProducts: [...DEFAULT_MART_PRODUCTS]
+settlements: []
 };
 
-let martCart = {};
-let activeMartCategory = 'الكل';
 let isAdminUnlocked = false;
 let adminOrderFilter = 'all';
 let authenticatedCourierId = sessionStorage.getItem('mersal_auth_courier_doc_id') || '';
@@ -1682,6 +1713,14 @@ let lastKnownOrdersCount = -1;
 
 let custOrderMap = null;
 let custOrderMarker = null;
+let customerLivePilotMap = null;
+let customerLiveMarkersGroup = null;
+
+let p2pPickupMap = null;
+let p2pPickupMarker = null;
+let p2pDropoffMap = null;
+let p2pDropoffMarker = null;
+
 let adminDispatchMap = null;
 let adminMarkersGroup = null;
 let pilotActiveMap = null;
@@ -1695,7 +1734,7 @@ const getPublicCol = (colName) => collection(db, 'artifacts', appId, 'public', '
 const getPublicDoc = (colName, docId) => doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
 
 // =====================================================================
-// AUDIO ALERTS (WEB AUDIO API CHIME FOR NEW ORDERS & ADMIN EVENTS)
+// AUDIO ALERTS
 // =====================================================================
 function playAlertChime() {
 if (!soundEnabled) return;
@@ -1704,8 +1743,8 @@ const ctx = new (window.AudioContext || window.webkitAudioContext)();
 const osc = ctx.createOscillator();
 const gain = ctx.createGain();
 osc.type = 'sine';
-osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
-osc.frequency.setValueAtTime(880, ctx.currentTime + 0.14); // A5
+osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+osc.frequency.setValueAtTime(880, ctx.currentTime + 0.14);
 gain.gain.setValueAtTime(0.18, ctx.currentTime);
 gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
 osc.connect(gain);
@@ -1889,14 +1928,14 @@ openStandaloneRegisterView();
 requestAdminAccess();
 } else if (pageParam === 'courier' || hashVal === 'courier') {
 switchMainPage('courier');
-} else if (pageParam === 'mart' || hashVal === 'mart') {
-switchMainPage('mart');
+} else if (pageParam === 'p2p' || hashVal === 'p2p') {
+switchMainPage('p2p');
 }
 }
 
 window.openStandaloneRegisterView = function() {
 document.getElementById('main-top-header').classList.add('hidden');
-['customer', 'mart', 'myorders', 'courier', 'admin', 'support'].forEach(p => {
+['customer', 'p2p', 'myorders', 'courier', 'admin', 'support'].forEach(p => {
 const sec = document.getElementById(`page-${p}`);
 if (sec) sec.classList.add('hidden');
 });
@@ -1990,13 +2029,6 @@ state.settlements = snap.docs
 renderCourierPortal();
 renderAdminStatsAndTables();
 });
-
-onSnapshot(getPublicCol('mart_products'), (snap) => {
-const cloudProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-state.martProducts = cloudProducts.length > 0 ? cloudProducts : [...DEFAULT_MART_PRODUCTS];
-renderMartCatalog();
-renderAdminMartGrid();
-});
 }
 
 async function seedInitialDemoData() {
@@ -2039,11 +2071,10 @@ updatedAtMs: Date.now()
 }
 
 function initLocalFallbackMode() {
-const saved = localStorage.getItem('mersal_fallback_db_v7');
+const saved = localStorage.getItem('mersal_fallback_db_v8');
 if (saved) {
 state = JSON.parse(saved);
 if (!state.settlements) state.settlements = [];
-if (!state.martProducts || state.martProducts.length === 0) state.martProducts = [...DEFAULT_MART_PRODUCTS];
 } else {
 const todayKey = getTodayDateKey();
 state = {
@@ -2078,6 +2109,7 @@ docs: {}
 }],
 orders: [{
 id: `${todayKey}_ORD_1_demo`,
+orderType: 'standard',
 orderDateKey: todayKey,
 dailyNumber: 1,
 orderNumber: '#1',
@@ -2087,9 +2119,12 @@ address: 'البيت 🏠: المراغي - بجوار مسجد الرحمة',
 details: 'طلب سوبر ماركت (علبة لبن + جبنة + عيش فينو)',
 vehicle: 'موتوسيكل',
 fee: 35,
+customCommission: 5,
 eta: '10 - 15 دقيقة',
 dropOffLat: 31.2156,
 dropOffLng: 30.0131,
+pickupLat: null,
+pickupLng: null,
 vendorLat: null,
 vendorLng: null,
 courierLat: null,
@@ -2105,8 +2140,7 @@ commissionCharged: 0,
 createdAtStr: formatNowTimestamp(),
 createdAtMs: Date.now()
 }],
-settlements: [],
-martProducts: [...DEFAULT_MART_PRODUCTS]
+settlements: []
 };
 saveFallbackState();
 }
@@ -2114,209 +2148,189 @@ lastKnownOrdersCount = state.orders.length;
 updateNextOrderPreviewBadge();
 renderCustomerLiveTracker();
 renderCustomerPreviousOrdersAuto();
-renderMartCatalog();
 renderCourierPortal();
 renderAdminStatsAndTables();
 }
 
 function saveFallbackState() {
 if (!useCloudSync) {
-localStorage.setItem('mersal_fallback_db_v7', JSON.stringify(state));
+localStorage.setItem('mersal_fallback_db_v8', JSON.stringify(state));
 updateNextOrderPreviewBadge();
 renderCustomerLiveTracker();
 renderCustomerPreviousOrdersAuto();
-renderMartCatalog();
 renderCourierPortal();
 renderAdminStatsAndTables();
 }
 }
 
 // =====================================================================
-// MERSAL MART CATALOG, CART & CHECKOUT
+// CUSTOMER-TO-CUSTOMER PARCEL DELIVERY (P2P: 40/30/25 EGP + 10 COMMISSION + PHOTO PROOFS)
 // =====================================================================
-window.setMartCategory = function(cat) {
-activeMartCategory = cat;
-document.querySelectorAll('.mart-cat-btn').forEach(btn => {
-btn.className = btn.dataset.cat === cat
-? 'mart-cat-btn px-4 py-2.5 rounded-2xl text-xs font-black bg-navy-900 text-gold-400 shadow shrink-0'
-: 'mart-cat-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 shrink-0';
+window.updateP2PVehiclePricing = function() {
+const selected = document.querySelector('input[name="p2p-vehicle-choice"]:checked')?.value || 'موتوسيكل';
+const tier = P2P_VEHICLE_TIERS[selected];
+document.getElementById('p2p-eta-preview').textContent = `${tier.eta} (${selected})`;
+document.getElementById('p2p-fee-preview').textContent = `${tier.price} ج.م`;
+};
+
+function initP2PMaps() {
+const pLat = parseFloat(document.getElementById('p2p-pickup-lat').value) || 31.2156;
+const pLng = parseFloat(document.getElementById('p2p-pickup-lng').value) || 30.0131;
+
+if (!p2pPickupMap) {
+p2pPickupMap = L.map('p2p-pickup-map').setView([pLat, pLng], 15);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(p2pPickupMap);
+const pIcon = L.divIcon({
+className: '',
+html: '<div class="mersal-map-pin" style="width:32px;height:32px;background:#F59E0B;">P</div>',
+iconSize: [32, 32], iconAnchor: [16, 16]
 });
-renderMartCatalog();
-};
-
-window.renderMartCatalog = function() {
-const grid = document.getElementById('mart-products-grid');
-if (!grid) return;
-const q = (document.getElementById('mart-search-input')?.value || '').trim().toLowerCase();
-const products = (state.martProducts || DEFAULT_MART_PRODUCTS).filter(p => {
-const matchCat = activeMartCategory === 'الكل' || p.category === activeMartCategory;
-const matchQ = !q || (p.name || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q);
-return matchCat && matchQ;
+p2pPickupMarker = L.marker([pLat, pLng], { draggable: true, icon: pIcon }).addTo(p2pPickupMap);
+p2pPickupMarker.bindPopup('<b>PICKUP (P)</b><br>موقع استلام الطرد من الراسل').openPopup();
+p2pPickupMarker.on('dragend', () => {
+const ll = p2pPickupMarker.getLatLng();
+document.getElementById('p2p-pickup-lat').value = ll.lat.toFixed(6);
+document.getElementById('p2p-pickup-lng').value = ll.lng.toFixed(6);
 });
-
-if (products.length === 0) {
-grid.innerHTML = `<div class="col-span-full bg-white p-10 rounded-3xl text-center text-xs font-bold text-slate-400">لا توجد منتجات مطابقة</div>`;
-return;
-}
-
-grid.innerHTML = products.map(p => {
-const qty = martCart[p.id] || 0;
-return `
-<div class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
-<div>
-<img src="${p.img}" alt="${p.name}" class="w-full h-32 object-cover bg-slate-100">
-<div class="p-3.5 space-y-1">
-<span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">${p.category}</span>
-<h4 class="font-black text-navy-900 text-xs sm:text-sm leading-snug line-clamp-2">${p.name}</h4>
-<p class="text-amber-600 font-black text-sm">${p.price} ج.م</p>
-</div>
-</div>
-<div class="px-3.5 pb-3.5">
-${qty === 0 ? `
-<button type="button" onclick="updateMartItemQty('${p.id}', 1)" class="w-full bg-navy-900 hover:bg-navy-800 text-gold-400 font-black text-xs py-2.5 rounded-xl transition">
-+ أضف للسلة
-</button>
-` : `
-<div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl p-1">
-<button type="button" onclick="updateMartItemQty('${p.id}', 1)" class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-black text-sm">+</button>
-<span class="font-black text-navy-900 text-xs">${qty}</span>
-<button type="button" onclick="updateMartItemQty('${p.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-red-600 border border-slate-200 font-black text-sm">-</button>
-</div>
-`}
-</div>
-</div>
-`;
-}).join('');
-updateMartCartTotals();
-};
-
-window.updateMartItemQty = function(prodId, delta) {
-const next = (martCart[prodId] || 0) + delta;
-if (next <= 0) delete martCart[prodId];
-else martCart[prodId] = next;
-renderMartCatalog();
-};
-
-window.clearMartCart = function() {
-martCart = {};
-renderMartCatalog();
-};
-
-window.updateMartCartTotals = function() {
-const listEl = document.getElementById('mart-cart-items-list');
-const badgeEl = document.getElementById('nav-mart-cart-badge');
-const allProducts = state.martProducts || DEFAULT_MART_PRODUCTS;
-const entries = Object.entries(martCart);
-
-let totalCount = 0;
-let subtotal = 0;
-
-if (entries.length === 0) {
-listEl.innerHTML = `<p class="text-center text-slate-400 py-6 font-bold">السلة فارغة.. اختر منتجات من المارت</p>`;
-badgeEl.classList.add('hidden');
+p2pPickupMap.on('click', (e) => {
+p2pPickupMarker.setLatLng(e.latlng);
+document.getElementById('p2p-pickup-lat').value = e.latlng.lat.toFixed(6);
+document.getElementById('p2p-pickup-lng').value = e.latlng.lng.toFixed(6);
+});
 } else {
-listEl.innerHTML = entries.map(([id, qty]) => {
-const prod = allProducts.find(x => x.id === id);
-if (!prod) return '';
-totalCount += qty;
-subtotal += prod.price * qty;
-return `
-<div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-<div class="truncate pl-2">
-<p class="font-extrabold text-navy-900 truncate">${prod.name}</p>
-<p class="text-[11px] text-emerald-700 font-bold">${prod.price} × ${qty} = ${prod.price * qty} ج.م</p>
-</div>
-<div class="flex items-center gap-1 shrink-0">
-<button type="button" onclick="updateMartItemQty('${id}', 1)" class="w-6 h-6 rounded bg-emerald-600 text-white font-black">+</button>
-<button type="button" onclick="updateMartItemQty('${id}', -1)" class="w-6 h-6 rounded bg-white border text-red-600 font-black">-</button>
-</div>
-</div>
-`;
-}).join('');
-badgeEl.textContent = totalCount;
-badgeEl.classList.remove('hidden');
+p2pPickupMap.invalidateSize();
 }
 
-const veh = document.getElementById('mart-vehicle-select')?.value || 'موتوسيكل';
-const deliveryFee = VEHICLE_TIERS[veh].price;
-document.getElementById('mart-subtotal-val').textContent = `${subtotal} ج.م`;
-document.getElementById('mart-grandtotal-val').textContent = `${subtotal + deliveryFee} ج.م`;
-};
+const dLat = parseFloat(document.getElementById('p2p-dropoff-lat').value) || 31.2180;
+const dLng = parseFloat(document.getElementById('p2p-dropoff-lng').value) || 30.0160;
 
-window.autofillMartCustomer = function(phoneVal) {
-const clean = (phoneVal || '').trim();
-const found = state.customers.find(c => c.phone === clean);
-if (found) {
-document.getElementById('mart-cust-name').value = found.name;
-if (found.addresses && found.addresses.length > 0) {
-document.getElementById('mart-cust-address').value = `${found.addresses[0].label}: ${found.addresses[0].details}`;
+if (!p2pDropoffMap) {
+p2pDropoffMap = L.map('p2p-dropoff-map').setView([dLat, dLng], 15);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(p2pDropoffMap);
+const dIcon = L.divIcon({
+className: '',
+html: '<div class="mersal-map-pin" style="width:32px;height:32px;background:#10B981;">D</div>',
+iconSize: [32, 32], iconAnchor: [16, 16]
+});
+p2pDropoffMarker = L.marker([dLat, dLng], { draggable: true, icon: dIcon }).addTo(p2pDropoffMap);
+p2pDropoffMarker.bindPopup('<b>DROP OFF (D)</b><br>موقع تسليم الطرد للمستلم').openPopup();
+p2pDropoffMarker.on('dragend', () => {
+const ll = p2pDropoffMarker.getLatLng();
+document.getElementById('p2p-dropoff-lat').value = ll.lat.toFixed(6);
+document.getElementById('p2p-dropoff-lng').value = ll.lng.toFixed(6);
+});
+p2pDropoffMap.on('click', (e) => {
+p2pDropoffMarker.setLatLng(e.latlng);
+document.getElementById('p2p-dropoff-lat').value = e.latlng.lat.toFixed(6);
+document.getElementById('p2p-dropoff-lng').value = e.latlng.lng.toFixed(6);
+});
+} else {
+p2pDropoffMap.invalidateSize();
 }
 }
-};
 
-window.locateMartGPS = function() {
+window.locateP2PPickupGPS = function() {
 if (!navigator.geolocation) return;
-const btn = document.getElementById('mart-gps-btn');
-btn.textContent = 'جاري تحديد موقعك...';
 navigator.geolocation.getCurrentPosition(
 (pos) => {
-document.getElementById('mart-lat').value = pos.coords.latitude.toFixed(6);
-document.getElementById('mart-lng').value = pos.coords.longitude.toFixed(6);
-btn.textContent = 'تم تحديد موقعك بدقة (GPS) ✅';
+const { latitude, longitude } = pos.coords;
+document.getElementById('p2p-pickup-lat').value = latitude.toFixed(6);
+document.getElementById('p2p-pickup-lng').value = longitude.toFixed(6);
+if (p2pPickupMap && p2pPickupMarker) {
+p2pPickupMap.setView([latitude, longitude], 17);
+p2pPickupMarker.setLatLng([latitude, longitude]);
+}
+showToast('تم تحديد موقع الاستلام (الراسل) بدقة 📍', 'success');
 },
-() => { btn.textContent = 'تعذر الوصول للـ GPS'; }
+() => showToast('يرجى تفعيل الـ GPS أو تحريك دبوس الاستلام (P)', 'info'),
+{ enableHighAccuracy: true, timeout: 10000 }
 );
 };
 
-window.submitMartCartOrder = async function(e) {
-e.preventDefault();
-const entries = Object.entries(martCart);
-if (entries.length === 0) {
-showToast('اختر منتجاً واحداً على الأقل من مِرسال مارت أولاً!', 'error');
-return;
+window.locateP2PDropoffGPS = function() {
+if (!navigator.geolocation) return;
+navigator.geolocation.getCurrentPosition(
+(pos) => {
+const { latitude, longitude } = pos.coords;
+document.getElementById('p2p-dropoff-lat').value = latitude.toFixed(6);
+document.getElementById('p2p-dropoff-lng').value = longitude.toFixed(6);
+if (p2pDropoffMap && p2pDropoffMarker) {
+p2pDropoffMap.setView([latitude, longitude], 17);
+p2pDropoffMarker.setLatLng([latitude, longitude]);
 }
+showToast('تم تحديد موقع التسليم (المستلم) بدقة 📍', 'success');
+},
+() => showToast('حرك الدبوس الأخضر (D) على مكان المستلم', 'info'),
+{ enableHighAccuracy: true, timeout: 10000 }
+);
+};
 
-const phone = document.getElementById('mart-cust-phone').value.trim();
-const name = document.getElementById('mart-cust-name').value.trim();
-const address = document.getElementById('mart-cust-address').value.trim();
-const vehicle = document.getElementById('mart-vehicle-select').value;
-const tier = VEHICLE_TIERS[vehicle];
+window.autofillP2PSender = function(phoneVal) {
+const clean = (phoneVal || '').trim();
+const found = state.customers.find(c => c.phone === clean);
+if (found) {
+document.getElementById('p2p-sender-name').value = found.name;
+if (found.addresses && found.addresses.length > 0) {
+document.getElementById('p2p-pickup-address').value = `${found.addresses[0].label}: ${found.addresses[0].details}`;
+}
+}
+};
 
-const existingCustomer = state.customers.find(c => c.phone === phone);
+window.handleCustomerP2POrder = async function(e) {
+e.preventDefault();
+const senderPhone = document.getElementById('p2p-sender-phone').value.trim();
+const senderName = document.getElementById('p2p-sender-name').value.trim();
+const pickupAddress = document.getElementById('p2p-pickup-address').value.trim();
+const recipientPhone = document.getElementById('p2p-recipient-phone').value.trim();
+const recipientName = document.getElementById('p2p-recipient-name').value.trim();
+const dropoffAddress = document.getElementById('p2p-dropoff-address').value.trim();
+const itemDesc = document.getElementById('p2p-item-details').value.trim();
+const isFragile = document.getElementById('p2p-fragile-check').checked;
+const payer = document.querySelector('input[name="p2p-payer-choice"]:checked')?.value || 'الراسل (عند الاستلام)';
+const vehicle = document.querySelector('input[name="p2p-vehicle-choice"]:checked')?.value || 'موتوسيكل';
+const tier = P2P_VEHICLE_TIERS[vehicle];
+
+const existingCustomer = state.customers.find(c => c.phone === senderPhone);
 if (existingCustomer && existingCustomer.banned) {
 showToast('عذراً، هذا الرقم محظور من استخدام المنصة.', 'error');
 return;
 }
 
-const allProducts = state.martProducts || DEFAULT_MART_PRODUCTS;
-let subtotal = 0;
-const lines = entries.map(([id, qty]) => {
-const prod = allProducts.find(x => x.id === id);
-if (!prod) return '';
-subtotal += prod.price * qty;
-return `${prod.name} (×${qty} = ${prod.price * qty} ج.م)`;
-}).filter(Boolean);
-
-const detailsText = `🛒 [مِرسال مارت] ${lines.join(' + ')} | إجمالي المشتريات: ${subtotal} ج.م`;
 const dailyMeta = generateNextDailyOrderMeta();
+const deliveryOtp = String(Math.floor(1000 + Math.random() * 9000));
+const fragileNote = isFragile ? ' [⚠️ قابل للكسر]' : '';
+const fullSummary = `📦 [طرد عميل لعميل] ${itemDesc}${fragileNote} | 💰 الدفع على: ${payer} | 📥 من: ${senderName} (${pickupAddress}) ➔ 📤 إلى: ${recipientName} (${dropoffAddress})`;
 
 const newOrder = {
+orderType: 'p2p',
 orderDateKey: dailyMeta.orderDateKey,
 dailyNumber: dailyMeta.dailyNumber,
 orderNumber: dailyMeta.orderNumber,
-customerName: name,
-customerPhone: phone,
-address: address,
-details: detailsText,
+customerName: senderName,
+customerPhone: senderPhone,
+address: `من (${pickupAddress}) إلى (${dropoffAddress})`,
+pickupAddress: pickupAddress,
+dropoffAddress: dropoffAddress,
+recipientName: recipientName,
+recipientPhone: recipientPhone,
+payer: payer,
+isFragile: isFragile,
+deliveryOtp: deliveryOtp,
+details: fullSummary,
 vehicle: vehicle,
 fee: tier.price,
+customCommission: tier.commission,
 eta: tier.eta,
-dropOffLat: parseFloat(document.getElementById('mart-lat').value) || 31.2156,
-dropOffLng: parseFloat(document.getElementById('mart-lng').value) || 30.0131,
+pickupLat: parseFloat(document.getElementById('p2p-pickup-lat').value) || 31.2156,
+pickupLng: parseFloat(document.getElementById('p2p-pickup-lng').value) || 30.0131,
+dropOffLat: parseFloat(document.getElementById('p2p-dropoff-lat').value) || 31.2180,
+dropOffLng: parseFloat(document.getElementById('p2p-dropoff-lng').value) || 30.0160,
 vendorLat: null,
 vendorLng: null,
 courierLat: null,
 courierLng: null,
+pickupPhoto: '',
+deliveryPhoto: '',
 status: 'available',
 courierId: '',
 courierCode: '',
@@ -2330,7 +2344,7 @@ createdAtStr: formatNowTimestamp(),
 createdAtMs: Date.now()
 };
 
-await upsertCustomerRecord(phone, name, 'عنوان المارت 📍', address);
+await upsertCustomerRecord(senderPhone, senderName, 'عنوان الاستلام 📦', pickupAddress);
 
 if (useCloudSync && currentUser) {
 await setDoc(getPublicDoc('orders', dailyMeta.docId), newOrder);
@@ -2339,15 +2353,15 @@ state.orders.unshift({ id: dailyMeta.docId, ...newOrder });
 saveFallbackState();
 }
 
-martCart = {};
 localStorage.setItem('mersal_last_customer_order_id', dailyMeta.docId);
+e.target.reset();
 playAlertChime();
-showToast(`تم إرسال طلب مِرسال مارت (${dailyMeta.orderNumber}) للطيارين! 🚀`, 'success');
+showToast(`تم نشر طلب الطرد (${dailyMeta.orderNumber}) للطيارين! كود الاستلام: ${deliveryOtp} 📦`, 'success');
 switchMainPage('customer');
 };
 
 // =====================================================================
-// CUSTOMER VEHICLE PRICING & MAP
+// CUSTOMER VEHICLE PRICING & MAP (STANDARD ORDERS)
 // =====================================================================
 window.updateCustomerVehiclePricing = function() {
 const selected = document.querySelector('input[name="cust-vehicle-choice"]:checked')?.value || 'موتوسيكل';
@@ -2421,7 +2435,7 @@ showToast('يرجى تفعيل الـ GPS أو تحريك الدبوس الأخ�
 };
 
 // =====================================================================
-// CUSTOMER PROFILE AUTO-SAVE, REORDER & RATING
+// CUSTOMER PROFILE AUTO-SAVE, CANCEL PENDING ORDER, REORDER & RATING
 // =====================================================================
 function loadSavedCustomerAutofill() {
 const raw = localStorage.getItem(LOCAL_PROFILE_KEY);
@@ -2431,25 +2445,25 @@ const profile = JSON.parse(raw);
 if (profile.phone) {
 const phoneEl = document.getElementById('cust-phone');
 const histEl = document.getElementById('myorders-phone-input');
-const martPhone = document.getElementById('mart-cust-phone');
+const p2pPhone = document.getElementById('p2p-sender-phone');
 if (phoneEl && !phoneEl.value) phoneEl.value = profile.phone;
 if (histEl && !histEl.value) histEl.value = profile.phone;
-if (martPhone && !martPhone.value) martPhone.value = profile.phone;
+if (p2pPhone && !p2pPhone.value) p2pPhone.value = profile.phone;
 }
 if (profile.name) {
 const nameEl = document.getElementById('cust-name');
-const martName = document.getElementById('mart-cust-name');
+const p2pName = document.getElementById('p2p-sender-name');
 if (nameEl && !nameEl.value) nameEl.value = profile.name;
-if (martName && !martName.value) martName.value = profile.name;
+if (p2pName && !p2pName.value) p2pName.value = profile.name;
 }
 if (profile.addresses && profile.addresses.length > 0) {
 const latest = profile.addresses[0];
 const addrEl = document.getElementById('cust-address');
 const lblEl = document.getElementById('cust-address-label');
-const martAddr = document.getElementById('mart-cust-address');
+const p2pAddr = document.getElementById('p2p-pickup-address');
 if (addrEl && !addrEl.value) addrEl.value = latest.details;
 if (lblEl) lblEl.value = latest.label;
-if (martAddr && !martAddr.value) martAddr.value = `${latest.label}: ${latest.details}`;
+if (p2pAddr && !p2pAddr.value) p2pAddr.value = `${latest.label}: ${latest.details}`;
 renderSavedAddressPills(profile.addresses);
 }
 document.getElementById('saved-profile-badge').classList.remove('hidden');
@@ -2551,6 +2565,17 @@ if (phone.length >= 8) renderCustomerHistoryByPhone(phone);
 window.reorderPreviousOrder = function(orderId) {
 const old = state.orders.find(o => o.id === orderId);
 if (!old) return;
+if (old.orderType === 'p2p') {
+switchMainPage('p2p');
+document.getElementById('p2p-sender-phone').value = old.customerPhone || '';
+document.getElementById('p2p-sender-name').value = old.customerName || '';
+document.getElementById('p2p-pickup-address').value = old.pickupAddress || '';
+document.getElementById('p2p-recipient-phone').value = old.recipientPhone || '';
+document.getElementById('p2p-recipient-name').value = old.recipientName || '';
+document.getElementById('p2p-dropoff-address').value = old.dropoffAddress || '';
+showToast(`تم تجهيز بيانات الطرد ${old.orderNumber} — اكتب الوصف واضغط إرسال 🔄`, 'info');
+return;
+}
 switchMainPage('customer');
 openCustomerStep('order');
 document.getElementById('cust-phone').value = old.customerPhone || '';
@@ -2578,7 +2603,7 @@ container.innerHTML = matches.map(o => {
 let statusBadge = `<span class="bg-sky-100 text-sky-800 font-extrabold text-xs px-3 py-1 rounded-full">📢 بانتظار قبول طيار</span>`;
 if (o.status === 'completed') statusBadge = `<span class="bg-emerald-100 text-emerald-800 font-extrabold text-xs px-3 py-1 rounded-full">✅ تم التسليم</span>`;
 else if (o.status === 'active') statusBadge = `<span class="bg-amber-100 text-amber-800 font-extrabold text-xs px-3 py-1 rounded-full">🛵 في الطريق مع الكابتن</span>`;
-else if (o.status === 'cancelled') statusBadge = `<span class="bg-red-100 text-red-800 font-extrabold text-xs px-3 py-1 rounded-full">❌ ملغي من الإدارة</span>`;
+else if (o.status === 'cancelled') statusBadge = `<span class="bg-red-100 text-red-800 font-extrabold text-xs px-3 py-1 rounded-full">❌ ملغي</span>`;
 
 return `
 <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -2589,9 +2614,13 @@ return `
 </div>
 <div class="space-y-1">
 <p class="text-xs text-slate-500 font-bold">${o.orderDateKey || ''} • الساعة ${o.createdAtStr} • وسيلة: ${o.vehicle || 'موتوسيكل'}</p>
-<p class="text-sm font-extrabold text-navy-900">📦 ${o.details}</p>
+<p class="text-sm font-extrabold text-navy-900">${o.details}</p>
 <p class="text-xs text-slate-600">📍 ${o.address}</p>
 ${o.courierName && o.status !== 'cancelled' ? `<p class="text-xs font-bold text-emerald-700">🛵 الكابتن: ${o.courierName}</p>` : ''}
+<div class="flex flex-wrap gap-1.5 pt-1">
+${o.pickupPhoto ? `<button type="button" onclick="openDocPreview('صورة الاستلام - أوردر ${o.orderNumber}', '${o.pickupPhoto}')" class="bg-amber-100 text-amber-900 text-[11px] font-black px-2.5 py-1 rounded-lg">📸 صورة الاستلام</button>` : ''}
+${o.deliveryPhoto ? `<button type="button" onclick="openDocPreview('صورة التسليم - أوردر ${o.orderNumber}', '${o.deliveryPhoto}')" class="bg-emerald-100 text-emerald-900 text-[11px] font-black px-2.5 py-1 rounded-lg">📸 صورة التسليم</button>` : ''}
+</div>
 </div>
 </div>
 <div class="flex flex-wrap items-center justify-between sm:flex-col sm:items-end gap-2 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-200">
@@ -2670,7 +2699,7 @@ showToast(`شكراً لك! تم تسجيل تقييمك (${selectedRatingStars}
 };
 
 // =====================================================================
-// DIRECT ORDER SUBMISSION
+// STANDARD DIRECT ORDER SUBMISSION
 // =====================================================================
 window.handleCustomerDirectOrder = async function(e) {
 e.preventDefault();
@@ -2697,6 +2726,7 @@ const dailyMeta = generateNextDailyOrderMeta();
 const fullAddress = `${addrLabel}: ${addrDetails}`;
 
 const newOrder = {
+orderType: 'standard',
 orderDateKey: dailyMeta.orderDateKey,
 dailyNumber: dailyMeta.dailyNumber,
 orderNumber: dailyMeta.orderNumber,
@@ -2706,10 +2736,13 @@ address: fullAddress,
 details: details,
 vehicle: vehicle,
 fee: tier.price,
+customCommission: STANDARD_COMMISSION_FEE,
 eta: tier.eta,
 referralCode: refCode,
 dropOffLat: dropOffLat,
 dropOffLng: dropOffLng,
+pickupLat: null,
+pickupLng: null,
 vendorLat: null,
 vendorLng: null,
 courierLat: null,
@@ -2767,6 +2800,24 @@ choiceScreen.classList.remove('hidden');
 window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
+window.cancelPendingOrderByCustomer = async function() {
+const lastOrderId = localStorage.getItem('mersal_last_customer_order_id');
+const ord = state.orders.find(o => o.id === lastOrderId && o.status === 'available');
+if (!ord) return;
+if (!confirm(`هل تريد إلغاء طلبك (${ord.orderNumber})؟`)) return;
+
+if (useCloudSync && currentUser) {
+await updateDoc(getPublicDoc('orders', ord.id), { status: 'cancelled' });
+} else {
+ord.status = 'cancelled';
+saveFallbackState();
+}
+showToast('تم إلغاء الطلب بنجاح', 'info');
+};
+
+// =====================================================================
+// CUSTOMER LIVE TRACKER WITH EMBEDDED LIVE PILOT MAP FOR ALL ORDERS
+// =====================================================================
 function renderCustomerLiveTracker() {
 const tracker = document.getElementById('customer-live-tracker');
 const savedProfileRaw = localStorage.getItem(LOCAL_PROFILE_KEY);
@@ -2786,20 +2837,108 @@ return;
 tracker.classList.remove('hidden');
 document.getElementById('tracker-order-id').textContent = activeOrder.orderNumber;
 document.getElementById('tracker-order-date').textContent = `${activeOrder.orderDateKey || ''} • ${activeOrder.createdAtStr}`;
+
+const otpBadge = document.getElementById('tracker-otp-badge');
+if (activeOrder.orderType === 'p2p' && activeOrder.deliveryOtp) {
+otpBadge.textContent = `كود الاستلام: ${activeOrder.deliveryOtp}`;
+otpBadge.classList.remove('hidden');
+} else {
+otpBadge.classList.add('hidden');
+}
+
 const titleEl = document.getElementById('tracker-status-title');
 const subEl = document.getElementById('tracker-status-sub');
 const actionsEl = document.getElementById('tracker-courier-actions');
+const cancelBtn = document.getElementById('tracker-cancel-btn');
+const shareRecBtn = document.getElementById('tracker-recipient-share-btn');
 
 if (activeOrder.status === 'available') {
 titleEl.textContent = `أوردرك اليوم (${activeOrder.orderNumber}) بانتظار قبول كابتن (${activeOrder.vehicle || 'موتوسيكل'})...`;
 subEl.textContent = `طلبك (${activeOrder.details}) معروض الآن أمام طيارين مِرسال وسيتم قبوله خلال لحظات.`;
 actionsEl.classList.add('hidden');
+cancelBtn.classList.remove('hidden');
 } else if (activeOrder.status === 'active') {
+cancelBtn.classList.add('hidden');
 titleEl.textContent = `الكابتن (${activeOrder.courierName}) في الطريق إليك بأوردر ${activeOrder.orderNumber}! 🛵`;
-subEl.textContent = `تم استلام طلبك وجاري التنفيذ — يمكنك التواصل مع الكابتن مباشرة: ${activeOrder.courierPhone}`;
+subEl.textContent = `يمكنك متابعة موقع الكابتن على الخريطة بالأسفل أو التواصل معه: ${activeOrder.courierPhone}`;
 actionsEl.classList.remove('hidden');
 document.getElementById('tracker-call-btn').href = `tel:${activeOrder.courierPhone}`;
 document.getElementById('tracker-wa-btn').href = `https://wa.me/${formatPhoneWA(activeOrder.courierPhone)}`;
+
+if (activeOrder.orderType === 'p2p' && activeOrder.recipientPhone) {
+const shareText = encodeURIComponent(
+`أهلاً يا ${activeOrder.recipientName} 📦\nتم إرسال طرد إليك عبر *مِرسال دليفري* (أوردر ${activeOrder.orderNumber}).\n🛵 *الكابتن:* ${activeOrder.courierName} (${activeOrder.courierPhone})\n🔑 *كود الاستلام الخاص بك:* ${activeOrder.deliveryOtp}`
+);
+shareRecBtn.href = `https://wa.me/${formatPhoneWA(activeOrder.recipientPhone)}?text=${shareText}`;
+shareRecBtn.classList.remove('hidden');
+} else {
+shareRecBtn.classList.add('hidden');
+}
+}
+
+setTimeout(() => renderCustomerLivePilotMap(activeOrder), 120);
+}
+
+function renderCustomerLivePilotMap(order) {
+const mapEl = document.getElementById('customer-live-pilot-map');
+if (!mapEl || mapEl.offsetParent === null) return;
+
+if (!customerLivePilotMap) {
+customerLivePilotMap = L.map('customer-live-pilot-map').setView([order.dropOffLat || 31.2156, order.dropOffLng || 30.0131], 14);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(customerLivePilotMap);
+customerLiveMarkersGroup = L.layerGroup().addTo(customerLivePilotMap);
+} else {
+customerLivePilotMap.invalidateSize();
+}
+
+customerLiveMarkersGroup.clearLayers();
+const bounds = [];
+
+// Drop-off location (D)
+if (order.dropOffLat && order.dropOffLng) {
+const dIcon = L.divIcon({
+className: '',
+html: '<div class="mersal-map-pin" style="width:30px;height:30px;background:#10B981;">D</div>',
+iconSize: [30, 30], iconAnchor: [15, 15]
+});
+L.marker([order.dropOffLat, order.dropOffLng], { icon: dIcon })
+.bindPopup('<b>موقع التسليم (D)</b>')
+.addTo(customerLiveMarkersGroup);
+bounds.push([order.dropOffLat, order.dropOffLng]);
+}
+
+// Pickup location for P2P (P)
+if (order.pickupLat && order.pickupLng) {
+const pIcon = L.divIcon({
+className: '',
+html: '<div class="mersal-map-pin" style="width:30px;height:30px;background:#F59E0B;">P</div>',
+iconSize: [30, 30], iconAnchor: [15, 15]
+});
+L.marker([order.pickupLat, order.pickupLng], { icon: pIcon })
+.bindPopup('<b>موقع الاستلام (P)</b>')
+.addTo(customerLiveMarkersGroup);
+bounds.push([order.pickupLat, order.pickupLng]);
+}
+
+// Assigned Pilot Live Location (C)
+if (order.status === 'active') {
+const assignedPilot = state.couriers.find(c => c.id === order.courierId);
+const cLat = (assignedPilot && assignedPilot.lat) || order.courierLat || 31.2165;
+const cLng = (assignedPilot && assignedPilot.lng) || order.courierLng || 30.0145;
+const cIcon = L.divIcon({
+className: '',
+html: '<div class="mersal-map-pin" style="width:34px;height:34px;background:#38BDF8;">C</div>',
+iconSize: [34, 34], iconAnchor: [17, 17]
+});
+L.marker([cLat, cLng], { icon: cIcon })
+.bindPopup(`<b>الكابتن ${order.courierName} (C)</b><br>في الطريق إليك الآن 🛵`)
+.addTo(customerLiveMarkersGroup)
+.openPopup();
+bounds.push([cLat, cLng]);
+}
+
+if (bounds.length > 0) {
+customerLivePilotMap.fitBounds(bounds, { padding: [30, 30], maxZoom: 16 });
 }
 }
 
@@ -2899,7 +3038,7 @@ lucide.createIcons();
 };
 
 // =====================================================================
-// COURIER PORTAL + EMBEDDED PILOT LIVE MAP
+// COURIER PORTAL: MANDATORY PICKUP & DELIVERY PHOTOS + P2P OTP + LIVE GPS
 // =====================================================================
 window.verifyCourierIdLogin = function(e) {
 e.preventDefault();
@@ -2986,6 +3125,32 @@ if (!pilot || pilot.approved === false) return null;
 return pilot;
 }
 
+window.updatePilotCurrentGPS = function() {
+if (!navigator.geolocation) return;
+const isMaster = isAdminMasterPilot();
+const courier = getAuthenticatedPilotObject();
+if (!courier) return;
+
+navigator.geolocation.getCurrentPosition(
+async (pos) => {
+const { latitude, longitude } = pos.coords;
+if (!isMaster) {
+if (useCloudSync && currentUser) {
+await updateDoc(getPublicDoc('couriers', courier.id), { lat: latitude, lng: longitude });
+} else {
+courier.lat = latitude;
+courier.lng = longitude;
+saveFallbackState();
+}
+}
+renderPilotActiveDeliveryMap();
+showToast('تم تحديث موقعك (C) ليظهر للعميل والإدارة 📍', 'success');
+},
+() => showToast('تعذر تحديد الموقع، يرجى تفعيل الـ GPS', 'info'),
+{ enableHighAccuracy: true, timeout: 10000 }
+);
+};
+
 function renderPilotActiveDeliveryMap() {
 const mapEl = document.getElementById('pilot-active-delivery-map');
 if (!mapEl || mapEl.offsetParent === null) return;
@@ -3009,7 +3174,6 @@ pilotActiveMap.invalidateSize();
 pilotMarkersGroup.clearLayers();
 const bounds = [];
 
-// Pilot's own location (C - Light Blue)
 if (currentCourier.lat && currentCourier.lng) {
 const cIcon = L.divIcon({
 className: '',
@@ -3023,6 +3187,17 @@ bounds.push([currentCourier.lat, currentCourier.lng]);
 }
 
 myActiveOrders.forEach(o => {
+if (o.pickupLat && o.pickupLng) {
+const pIcon = L.divIcon({
+className: '',
+html: '<div class="mersal-map-pin" style="width:32px;height:32px;background:#F59E0B;">P</div>',
+iconSize: [32, 32], iconAnchor: [16, 16]
+});
+L.marker([o.pickupLat, o.pickupLng], { icon: pIcon })
+.bindPopup(`<b>موقع الاستلام PICKUP (P)</b><br>${o.customerName} — ${o.pickupAddress || o.address}`)
+.addTo(pilotMarkersGroup);
+bounds.push([o.pickupLat, o.pickupLng]);
+}
 if (o.dropOffLat && o.dropOffLng) {
 const dIcon = L.divIcon({
 className: '',
@@ -3030,21 +3205,10 @@ html: '<div class="mersal-map-pin" style="width:34px;height:34px;background:#10B
 iconSize: [34, 34], iconAnchor: [17, 17]
 });
 L.marker([o.dropOffLat, o.dropOffLng], { icon: dIcon })
-.bindPopup(`<b>موقع العميل DROP OFF (D)</b><br>أوردر ${o.orderNumber} — ${o.customerName}<br>${o.address}`)
+.bindPopup(`<b>موقع التسليم DROP OFF (D)</b><br>${o.recipientName || o.customerName} — ${o.dropoffAddress || o.address}`)
 .addTo(pilotMarkersGroup)
 .openPopup();
 bounds.push([o.dropOffLat, o.dropOffLng]);
-}
-if (o.vendorLat && o.vendorLng) {
-const vIcon = L.divIcon({
-className: '',
-html: '<div class="mersal-map-pin" style="width:32px;height:32px;background:#DC2626;">V</div>',
-iconSize: [32, 32], iconAnchor: [16, 16]
-});
-L.marker([o.vendorLat, o.vendorLng], { icon: vIcon })
-.bindPopup(`<b>الفرع VENDOR (V)</b><br>أوردر ${o.orderNumber}`)
-.addTo(pilotMarkersGroup);
-bounds.push([o.vendorLat, o.vendorLng]);
 }
 });
 
@@ -3122,7 +3286,7 @@ statusBadge.className = 'text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-em
 document.getElementById('available-orders-count-pill').textContent = isMaster ? `${matchingOrders.length} متاح (جميع الوسائل)` : `${matchingOrders.length} متاح (${courierVehicle})`;
 document.getElementById('courier-vehicle-filter-hint').textContent = isMaster
 ? 'بصفتك الأدمن (6330)، تظهر لك جميع أوردرات المنصة بكل الوسائل'
-: `تظهر لك فقط أوردرات (${courierVehicle}) بسعر ${vCfg.price} ج.م للأوردر`;
+: `تظهر لك الأوردرات والطرود المطلوبة لوسيلتك (${courierVehicle})`;
 const grid = document.getElementById('live-available-orders-grid');
 
 if (isBlocked) {
@@ -3133,7 +3297,7 @@ grid.innerHTML = `
 <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
 <i data-lucide="coffee" class="w-7 h-7"></i>
 </div>
-<h4 class="font-extrabold text-slate-700 mb-1">لا توجد أوردرات معلقة حالياً</h4>
+<h4 class="font-extrabold text-slate-700 mb-1">لا توجد أوردرات أو طرود معلقة حالياً</h4>
 <p class="text-xs text-slate-500">بمجرد أن يطلب أي عميل أوردر سيظهر هنا فوراً.</p>
 </div>
 `;
@@ -3141,18 +3305,28 @@ grid.innerHTML = `
 grid.innerHTML = matchingOrders.map(order => {
 const ordVeh = order.vehicle || 'موتوسيكل';
 const ordTier = VEHICLE_TIERS[ordVeh] || VEHICLE_TIERS['موتوسيكل'];
+const isP2P = order.orderType === 'p2p';
 return `
-<div class="bg-white rounded-3xl border-2 border-emerald-400/80 p-5 shadow-md flex flex-col justify-between space-y-4">
+<div class="bg-white rounded-3xl border-2 ${isP2P ? 'border-amber-400' : 'border-emerald-400/80'} p-5 shadow-md flex flex-col justify-between space-y-4">
 <div>
 <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+<div class="flex items-center gap-1.5">
 <span class="bg-navy-900 text-gold-400 font-black text-base px-3.5 py-1 rounded-xl shadow-sm" dir="ltr">أوردر ${order.orderNumber}</span>
+${isP2P ? `<span class="bg-amber-100 text-amber-900 text-[11px] font-black px-2.5 py-1 rounded-lg">📦 طرد عميل لعميل</span>` : ''}
+</div>
 <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">${ordTier.icon} ${ordVeh} • ${order.createdAtStr}</span>
 </div>
 <div class="space-y-2 text-sm">
+${isP2P ? `
+<p class="text-xs font-black text-amber-800 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200">💰 الدفع على: ${order.payer}</p>
+<p class="text-xs text-slate-700"><b>📥 الاستلام من:</b> ${order.customerName} — ${order.pickupAddress}</p>
+<p class="text-xs text-slate-700"><b>📤 التسليم إلى:</b> ${order.recipientName} — ${order.dropoffAddress}</p>
+` : `
 <p class="font-extrabold text-navy-900"><i data-lucide="user" class="w-4 h-4 inline text-slate-400 ml-1"></i>${order.customerName}</p>
 <p class="text-xs text-slate-600 leading-relaxed"><i data-lucide="map-pin" class="w-4 h-4 inline text-red-500 ml-1"></i>${order.address}</p>
-<div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3 text-xs font-bold text-navy-900">
-📦 ${order.details}
+`}
+<div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-bold text-navy-900">
+${order.details}
 </div>
 </div>
 </div>
@@ -3163,7 +3337,7 @@ return `
 </div>
 <button onclick="acceptAvailableOrder('${order.id}')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm py-3.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
 <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-<span>قبول الأوردر الآن</span>
+<span>قبول ${isP2P ? 'الطرد' : 'الأوردر'} الآن</span>
 </button>
 </div>
 </div>
@@ -3171,7 +3345,7 @@ return `
 }).join('');
 }
 
-// Active Orders for this Courier
+// Active Orders for this Courier (WITH MANDATORY PICKUP & DELIVERY PHOTOS FOR P2P)
 const myOrdersSection = document.getElementById('courier-my-orders-section');
 const myOrdersGrid = document.getElementById('courier-my-orders-grid');
 const myActiveOrders = isMaster
@@ -3184,8 +3358,74 @@ myOrdersSection.classList.add('hidden');
 myOrdersSection.classList.remove('hidden');
 document.getElementById('courier-my-orders-count').textContent = myActiveOrders.length;
 myOrdersGrid.innerHTML = myActiveOrders.map(order => {
-const waGreeting = encodeURIComponent(`أهلاً بحضرتك يا ${order.customerName} 🛵\nمعاك ${order.courierName} (ID: ${order.courierCode || currentCourier.courierCode}) من مِرسال دليفري.\nاستلمت أوردر حضرتك اليوم (${order.orderNumber}) وجاري التوصيل إليك الآن!`);
+const isP2P = order.orderType === 'p2p';
+const waGreeting = encodeURIComponent(`أهلاً بحضرتك يا ${order.customerName} 🛵\nمعاك ${order.courierName} (ID: ${order.courierCode || currentCourier.courierCode}) من مِرسال دليفري.\nاستلمت طلب حضرتك اليوم (${order.orderNumber}) وجاري التنفيذ الآن!`);
 const canTransfer = isMaster || transfersLeft > 0;
+
+if (isP2P) {
+return `
+<div class="bg-white rounded-3xl border-2 border-amber-400 p-5 shadow-md space-y-3">
+<div class="flex items-center justify-between">
+<span class="bg-navy-900 text-gold-400 font-black text-base px-3.5 py-1 rounded-xl" dir="ltr">طرد ${order.orderNumber}</span>
+<span class="text-xs font-extrabold text-amber-900 bg-amber-100 px-2.5 py-1 rounded-full">💰 ${order.payer} (${order.fee} ج)</span>
+</div>
+
+<div class="text-xs space-y-1.5 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+<p><b>📥 الراسل:</b> ${order.customerName} (<span dir="ltr">${order.customerPhone}</span>) — ${order.pickupAddress}</p>
+<p><b>📤 المستلم:</b> ${order.recipientName} (<span dir="ltr">${order.recipientPhone}</span>) — ${order.dropoffAddress}</p>
+<p class="font-black text-navy-900 pt-1">${order.details}</p>
+</div>
+
+<!-- Step 1: GPS + Photo Proof at Pickup -->
+<div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-black text-amber-900">1️⃣ مرحلة الاستلام من الراسل:</span>
+<a href="https://www.google.com/maps/dir/?api=1&destination=${order.pickupLat || 31.2156},${order.pickupLng || 30.0131}" target="_blank" class="bg-amber-600 text-white text-[11px] font-black px-2.5 py-1 rounded-lg">🗺️ GPS الاستلام (P)</a>
+</div>
+${order.pickupPhoto ? `
+<div class="flex items-center justify-between text-xs text-emerald-700 font-black">
+<span>✅ تم تصوير وتأكيد استلام الطرد</span>
+<button type="button" onclick="openDocPreview('صورة الاستلام', '${order.pickupPhoto}')" class="underline">عرض الصورة</button>
+</div>
+` : `
+<div class="space-y-1.5">
+<label class="block text-[11px] font-bold text-slate-700">📸 صوّر الطرد عند الاستلام من الراسل (إجباري):</label>
+<input type="file" id="p2p-pickup-file-${order.id}" accept="image/*" capture="environment" class="w-full text-xs">
+<button type="button" onclick="confirmP2PPickupWithPhoto('${order.id}')" class="w-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-black py-2 rounded-xl">
+📸 رفع صورة الاستلام وتأكيد استلام الطرد
+</button>
+</div>
+`}
+</div>
+
+<!-- Step 2: GPS + Photo Proof + OTP at Delivery -->
+<div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-black text-emerald-900">2️⃣ مرحلة التسليم للمستلم:</span>
+<a href="https://www.google.com/maps/dir/?api=1&destination=${order.dropOffLat || 31.2180},${order.dropOffLng || 30.0160}" target="_blank" class="bg-emerald-700 text-white text-[11px] font-black px-2.5 py-1 rounded-lg">🗺️ GPS التسليم (D)</a>
+</div>
+<label class="block text-[11px] font-bold text-slate-700">📸 صوّر الطرد عند التسليم للمستلم (إجباري):</label>
+<input type="file" id="p2p-delivery-file-${order.id}" accept="image/*" capture="environment" class="w-full text-xs">
+<input type="text" id="p2p-otp-input-${order.id}" inputmode="numeric" maxlength="4" placeholder="أدخل كود الاستلام (4 أرقام) من المستلم" class="w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 text-xs font-black text-center outline-none" dir="ltr">
+<button type="button" onclick="confirmP2PDeliveryWithPhoto('${order.id}')" class="w-full bg-gold-400 hover:bg-gold-500 text-navy-900 text-xs font-black py-2.5 rounded-xl shadow">
+✅ تأكيد التسليم بالصورة والكود
+</button>
+</div>
+
+<div class="flex gap-2">
+<a href="https://wa.me/${formatPhoneWA(order.customerPhone)}?text=${waGreeting}" target="_blank" class="flex-1 bg-slate-800 text-white text-xs font-bold py-2 rounded-xl text-center">واتساب الراسل</a>
+<a href="https://wa.me/${formatPhoneWA(order.recipientPhone)}" target="_blank" class="flex-1 bg-emerald-600 text-white text-xs font-bold py-2 rounded-xl text-center">واتساب المستلم</a>
+</div>
+
+${canTransfer ? `
+<button onclick="transferOrderBackToPool('${order.id}')" class="w-full bg-slate-100 hover:bg-amber-100 text-slate-800 border border-slate-300 text-xs font-extrabold py-2 px-4 rounded-xl transition">
+🔄 تحويل الطرد لطيار آخر (${isMaster ? 'صلاحية أدمن' : `متبقي ${transfersLeft} محاولات`})
+</button>
+` : ''}
+</div>
+`;
+}
+
 return `
 <div class="bg-white rounded-3xl border-2 border-gold-400 p-5 shadow-md space-y-3">
 <div class="flex items-center justify-between">
@@ -3225,6 +3465,71 @@ ${canTransfer ? `
 }).join('');
 setTimeout(renderPilotActiveDeliveryMap, 120);
 }
+
+// Confirm P2P Parcel Pickup with Mandatory Photo
+window.confirmP2PPickupWithPhoto = async function(orderId) {
+const order = state.orders.find(o => o.id === orderId);
+if (!order) return;
+const fileInput = document.getElementById(`p2p-pickup-file-${orderId}`);
+if (!fileInput || !fileInput.files || !fileInput.files[0]) {
+showToast('يجب التقاط أو اختيار صورة للطرد عند الاستلام أولاً 📸', 'error');
+return;
+}
+const compressedPhoto = await compressImageToBase64(fileInput.files[0], 700, 0.72);
+const nowTime = formatNowTimestamp();
+
+if (useCloudSync && currentUser) {
+await updateDoc(getPublicDoc('orders', orderId), {
+pickupPhoto: compressedPhoto,
+pickupTimeStr: nowTime
+});
+} else {
+order.pickupPhoto = compressedPhoto;
+order.pickupTimeStr = nowTime;
+saveFallbackState();
+}
+showToast('تم حفظ صورة الاستلام وتأكيد استلام الطرد من الراسل 📸✅', 'success');
+};
+
+// Confirm P2P Parcel Delivery with Mandatory Photo + OTP
+window.confirmP2PDeliveryWithPhoto = async function(orderId) {
+const order = state.orders.find(o => o.id === orderId);
+if (!order) return;
+
+if (!order.pickupPhoto) {
+showToast('يجب تصوير الطرد عند الاستلام من الراسل أولاً!', 'error');
+return;
+}
+
+const fileInput = document.getElementById(`p2p-delivery-file-${orderId}`);
+if (!fileInput || !fileInput.files || !fileInput.files[0]) {
+showToast('يجب التقاط أو اختيار صورة للطرد عند التسليم للمستلم 📸', 'error');
+return;
+}
+
+const enteredOtp = (document.getElementById(`p2p-otp-input-${orderId}`)?.value || '').trim();
+if (order.deliveryOtp && enteredOtp !== order.deliveryOtp && !isAdminMasterPilot()) {
+showToast('كود الاستلام (4 أرقام) غير صحيح! اطلبه من المستلم.', 'error');
+return;
+}
+
+const compressedPhoto = await compressImageToBase64(fileInput.files[0], 700, 0.72);
+const deliveryTime = formatNowTimestamp();
+
+if (useCloudSync && currentUser) {
+await updateDoc(getPublicDoc('orders', orderId), {
+deliveryPhoto: compressedPhoto,
+status: 'completed',
+deliveryTimeStr: deliveryTime
+});
+} else {
+order.deliveryPhoto = compressedPhoto;
+order.status = 'completed';
+order.deliveryTimeStr = deliveryTime;
+saveFallbackState();
+}
+showToast('تم توثيق تسليم الطرد بالصورة والكود بنجاح! 🎉', 'success');
+};
 
 // Payments Log Table + Pilot Rates Customer
 const logOrders = isMaster ? state.orders.filter(o => o.status === 'completed') : myDeliveredOrders;
@@ -3299,8 +3604,9 @@ showToast('عذراً، تم قبول هذا الأوردر بواسطة كاب�
 return;
 }
 
+const orderCommissionRate = order.customCommission || (order.orderType === 'p2p' ? P2P_COMMISSION_FEE : STANDARD_COMMISSION_FEE);
 const isFreeTrial = isMaster || (courier.completedOrders || 0) < FREE_TRIAL_LIMIT;
-const commissionToCharge = isFreeTrial ? 0 : COMMISSION_FEE;
+const commissionToCharge = isFreeTrial ? 0 : orderCommissionRate;
 const newBalance = (courier.balance || 0) - commissionToCharge;
 const newCompletedCount = (courier.completedOrders || 0) + 1;
 const nowTime = formatNowTimestamp();
@@ -3353,7 +3659,7 @@ const msg = isMaster
 ? `تم استلام أوردر ${order.orderNumber} بواسطة الإدارة (6330)`
 : (isFreeTrial
 ? `مبروك! تم قبول أوردر ${order.orderNumber} (مجاني ضمن أول 8 أوردرات)`
-: `تم قبول أوردر ${order.orderNumber} وخصم 5 ج.م عمولة من محفظتك`);
+: `تم قبول أوردر ${order.orderNumber} وخصم ${commissionToCharge} ج.م عمولة من محفظتك`);
 showToast(msg, 'success');
 };
 
@@ -3384,6 +3690,7 @@ courierCode: '',
 courierName: '',
 courierPhone: '',
 pickupTimeStr: '',
+pickupPhoto: '',
 commissionCharged: 0,
 wasFreeTrialOrder: false
 });
@@ -3401,6 +3708,7 @@ order.courierCode = '';
 order.courierName = '';
 order.courierPhone = '';
 order.pickupTimeStr = '';
+order.pickupPhoto = '';
 order.commissionCharged = 0;
 order.wasFreeTrialOrder = false;
 
@@ -3540,17 +3848,17 @@ const baseUrl = window.location.href.split('?')[0].split('#')[0];
 const currentCourier = getAuthenticatedPilotObject();
 const refCode = (role === 'COURIER' && currentCourier) ? currentCourier.courierCode : '';
 const inviteUrl = refCode ? `${baseUrl}?ref=${refCode}` : baseUrl;
-const text = `أهلاً بيك في مِرسال دليفري 🚀 أسرع دليفري في المراغي والزوايدة والرحمة والنخل وخورشيد! اطلب أوردرك أو انضم كطيار (أول 8 أوردرات مجاناً + 40 ج.م مكافأة دعوة):\n${inviteUrl}`;
+const text = `أهلاً بيك في مِرسال دليفري 🚀 أسرع دليفري وتوصيل طرود في المراغي والزوايدة والرحمة والنخل وخورشيد! اطلب أوردرك أو انضم كطيار:\n${inviteUrl}`;
 window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
 };
 
 // =====================================================================
-// ADMIN DASHBOARD LOGIC (MART ITEMS + CSV EXPORT + APPROVE/BAN/REFUND)
+// ADMIN DASHBOARD LOGIC (P2P PHOTOS + CSV EXPORT + APPROVE/BAN/REFUND)
 // =====================================================================
 window.exportDailyReportCSV = function() {
-const headers = ['رقم الأوردر', 'التاريخ', 'الوقت', 'اسم العميل', 'موبايل العميل', 'العنوان', 'التفاصيل', 'الوسيلة', 'الكابتن', 'قيمة التوصيل', 'العمولة', 'الحالة'];
+const headers = ['رقم الأوردر', 'النوع', 'التاريخ', 'الوقت', 'اسم العميل', 'موبايل العميل', 'العنوان', 'التفاصيل', 'الوسيلة', 'الكابتن', 'قيمة التوصيل', 'العمولة', 'الحالة'];
 const rows = state.orders.map(o => [
-o.orderNumber, o.orderDateKey || '', o.createdAtStr || '', o.customerName, o.customerPhone,
+o.orderNumber, o.orderType === 'p2p' ? 'طرد P2P' : 'عادي', o.orderDateKey || '', o.createdAtStr || '', o.customerName, o.customerPhone,
 (o.address || '').replace(/,/g, ' '), (o.details || '').replace(/,/g, ' '), o.vehicle || '',
 o.courierName || 'غير معين', o.fee || 0, o.commissionCharged || 0, o.status
 ]);
@@ -3562,58 +3870,6 @@ link.download = `mersal_report_${getTodayDateKey()}.csv`;
 link.click();
 showToast('تم تحميل تقرير إكسل بنجاح 📊', 'success');
 };
-
-window.handleAdminAddMartItem = async function(e) {
-e.preventDefault();
-const name = document.getElementById('adm-mart-name').value.trim();
-const price = parseFloat(document.getElementById('adm-mart-price').value);
-const category = document.getElementById('adm-mart-cat').value;
-const img = await compressImageToBase64(document.getElementById('adm-mart-img').files[0], 500, 0.8);
-const itemId = 'mart_' + Date.now();
-const newItem = { id: itemId, name, price, category, img };
-
-if (useCloudSync && currentUser) {
-await setDoc(getPublicDoc('mart_products', itemId), newItem);
-} else {
-state.martProducts.unshift(newItem);
-saveFallbackState();
-}
-e.target.reset();
-showToast(`تم إضافة "${name}" إلى مِرسال مارت بنجاح! 🛒`, 'success');
-};
-
-window.deleteAdminMartItem = async function(itemId) {
-if (useCloudSync && currentUser) {
-await deleteDoc(getPublicDoc('mart_products', itemId));
-} else {
-state.martProducts = (state.martProducts || []).filter(p => p.id !== itemId);
-saveFallbackState();
-}
-showToast('تم حذف المنتج من المارت', 'info');
-};
-
-function renderAdminMartGrid() {
-const grid = document.getElementById('admin-mart-items-grid');
-if (!grid) return;
-const items = state.martProducts || DEFAULT_MART_PRODUCTS;
-grid.innerHTML = items.map(p => `
-<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
-<div>
-<img src="${p.img}" alt="${p.name}" class="w-full h-28 object-cover bg-slate-100">
-<div class="p-3">
-<span class="text-[10px] font-bold text-emerald-700">${p.category}</span>
-<h4 class="font-black text-navy-900 text-xs mt-0.5">${p.name}</h4>
-<p class="text-amber-600 font-black text-xs mt-1">${p.price} ج.م</p>
-</div>
-</div>
-<div class="px-3 pb-3">
-<button type="button" onclick="deleteAdminMartItem('${p.id}')" class="w-full bg-red-50 hover:bg-red-100 text-red-700 font-extrabold text-[11px] py-1.5 rounded-lg">
-🗑️ حذف المنتج
-</button>
-</div>
-</div>
-`).join('');
-}
 
 window.requestAdminAccess = function() {
 if (isAdminUnlocked || isAdminMasterPilot()) {
@@ -3654,17 +3910,17 @@ showToast('تم قفل لوحة الإدارة بنجاح 🔒', 'info');
 };
 
 window.switchAdminSubTab = function(subName) {
-['map', 'orders', 'mart', 'couriers', 'settlements', 'customers'].forEach(t => {
+['map', 'orders', 'couriers', 'settlements', 'customers'].forEach(t => {
 const panel = document.getElementById(`admin-subtab-${t}`);
 const btn = document.getElementById(`admin-tab-btn-${t}`);
 if (!panel || !btn) return;
 if (t === subName) {
 panel.classList.remove('hidden');
-if (t === 'orders' || t === 'mart') panel.classList.add('grid');
+if (t === 'orders') panel.classList.add('grid');
 btn.className = 'flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 bg-navy-900 text-white shadow-sm';
 } else {
 panel.classList.add('hidden');
-if (t === 'orders' || t === 'mart') panel.classList.remove('grid');
+if (t === 'orders') panel.classList.remove('grid');
 btn.className = 'flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-1.5';
 }
 });
@@ -3702,7 +3958,6 @@ assignSelect.innerHTML = `<option value="OPEN">📢 نشر متاح لطياري
 eligibleCouriers.map(c => `<option value="${c.id}">[ID: ${c.courierCode || '101'}] ${c.name} (${c.vehicle})</option>`).join('');
 
 renderAdminOrdersList();
-renderAdminMartGrid();
 renderAdminCouriersGrid();
 renderAdminSettlementsList();
 renderAdminCustomersTable();
@@ -3726,6 +3981,18 @@ adminMarkersGroup.clearLayers();
 const bounds = [];
 
 state.orders.filter(o => o.status === 'available' || o.status === 'active').forEach(o => {
+if (o.pickupLat && o.pickupLng) {
+const pIcon = L.divIcon({
+className: '',
+html: '<div class="mersal-map-pin" style="width:32px;height:32px;background:#F59E0B;">P</div>',
+iconSize: [32, 32], iconAnchor: [16, 16]
+});
+L.marker([o.pickupLat, o.pickupLng], { icon: pIcon })
+.bindPopup(`<b>PICKUP (P)</b><br>طرد: ${o.orderNumber}<br>الراسل: ${o.customerName}<br>${o.pickupAddress || ''}`)
+.addTo(adminMarkersGroup);
+bounds.push([o.pickupLat, o.pickupLng]);
+}
+
 if (o.dropOffLat && o.dropOffLng) {
 const dIcon = L.divIcon({
 className: '',
@@ -3733,7 +4000,7 @@ html: '<div class="mersal-map-pin" style="width:32px;height:32px;background:#10B
 iconSize: [32, 32], iconAnchor: [16, 16]
 });
 L.marker([o.dropOffLat, o.dropOffLng], { icon: dIcon })
-.bindPopup(`<b>DROP OFF (D)</b><br>أوردر: ${o.orderNumber}<br>العميل: ${o.customerName}<br>${o.address}`)
+.bindPopup(`<b>DROP OFF (D)</b><br>أوردر: ${o.orderNumber}<br>المستلم: ${o.recipientName || o.customerName}<br>${o.address}`)
 .addTo(adminMarkersGroup);
 bounds.push([o.dropOffLat, o.dropOffLng]);
 }
@@ -3813,7 +4080,7 @@ courierCode = courier.courierCode || '';
 courierName = courier.name;
 courierPhone = courier.phone;
 const isFree = (courier.completedOrders || 0) < FREE_TRIAL_LIMIT;
-commissionCharged = isFree ? 0 : COMMISSION_FEE;
+commissionCharged = isFree ? 0 : STANDARD_COMMISSION_FEE;
 wasFreeTrialOrder = isFree;
 
 if (useCloudSync && currentUser) {
@@ -3831,6 +4098,7 @@ courier.completedOrders = (courier.completedOrders || 0) + 1;
 await upsertCustomerRecord(phone, name, 'عنوان مسجل 📍', address);
 
 const orderObj = {
+orderType: 'standard',
 orderDateKey: dailyMeta.orderDateKey,
 dailyNumber: dailyMeta.dailyNumber,
 orderNumber: dailyMeta.orderNumber,
@@ -3840,9 +4108,12 @@ address,
 details,
 vehicle,
 fee,
+customCommission: STANDARD_COMMISSION_FEE,
 eta: VEHICLE_TIERS[vehicle].eta,
 dropOffLat: 31.2156,
 dropOffLng: 30.0131,
+pickupLat: null,
+pickupLng: null,
 vendorLat: null,
 vendorLng: null,
 courierLat: null,
@@ -3875,7 +4146,7 @@ showToast(`تم تسجيل أوردر اليوم (${dailyMeta.orderNumber}) بن
 
 window.setAdminOrderFilter = function(f) {
 adminOrderFilter = f;
-['all', 'available', 'active', 'completed', 'cancelled'].forEach(key => {
+['all', 'p2p', 'available', 'active', 'completed', 'cancelled'].forEach(key => {
 const btn = document.getElementById(`adm-filter-${key}`);
 if (btn) {
 btn.className = key === f
@@ -3889,7 +4160,8 @@ renderAdminOrdersList();
 function renderAdminOrdersList() {
 const container = document.getElementById('admin-orders-list');
 let list = state.orders;
-if (adminOrderFilter !== 'all') list = state.orders.filter(o => o.status === adminOrderFilter);
+if (adminOrderFilter === 'p2p') list = state.orders.filter(o => o.orderType === 'p2p');
+else if (adminOrderFilter !== 'all') list = state.orders.filter(o => o.status === adminOrderFilter);
 
 if (list.length === 0) {
 container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200/80">لا توجد أوردرات في هذا التصنيف</div>`;
@@ -3909,6 +4181,7 @@ return `
 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
 <div class="flex items-center gap-2">
 <span class="bg-navy-900 text-gold-400 font-black text-sm px-3 py-1 rounded-lg" dir="ltr">أوردر ${order.orderNumber}</span>
+${order.orderType === 'p2p' ? `<span class="bg-amber-100 text-amber-900 text-[11px] font-black px-2 py-0.5 rounded-lg">📦 طرد عميل لعميل</span>` : ''}
 <span class="text-[11px] font-bold text-slate-500">${order.orderDateKey || ''} • ${order.createdAtStr}</span>
 </div>
 <div class="flex items-center gap-2">
@@ -3928,10 +4201,14 @@ ${order.status !== 'cancelled' ? `
 (<span dir="ltr">${order.customerPhone}</span>)
 </p>
 <p class="text-slate-600 mt-0.5">📍 ${order.address}</p>
+<div class="flex flex-wrap gap-1.5 mt-1.5">
+${order.pickupPhoto ? `<button type="button" onclick="openDocPreview('صورة الاستلام - ${order.orderNumber}', '${order.pickupPhoto}')" class="bg-amber-100 text-amber-900 text-[11px] font-black px-2 py-0.5 rounded">📸 صورة الاستلام</button>` : ''}
+${order.deliveryPhoto ? `<button type="button" onclick="openDocPreview('صورة التسليم - ${order.orderNumber}', '${order.deliveryPhoto}')" class="bg-emerald-100 text-emerald-900 text-[11px] font-black px-2 py-0.5 rounded">📸 صورة التسليم</button>` : ''}
+</div>
 </div>
 <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-<p class="font-bold text-slate-800">📦 ${order.details}</p>
-<p class="text-slate-500 mt-1">الطيار: <strong class="text-navy-900">${order.courierName ? `${order.courierName} (ID: ${order.courierCode})` : 'بانتظار القبول'}</strong> • التوصيل: <strong class="text-emerald-700">${order.fee} ج</strong></p>
+<p class="font-bold text-slate-800">${order.details}</p>
+<p class="text-slate-500 mt-1">الطيار: <strong class="text-navy-900">${order.courierName ? `${order.courierName} (ID: ${order.courierCode})` : 'بانتظار القبول'}</strong> • التوصيل: <strong class="text-emerald-700">${order.fee} ج</strong> • عمولة: <strong>${order.commissionCharged || 0} ج</strong></p>
 <p class="text-[11px] text-slate-400 mt-0.5">استلام: ${order.pickupTimeStr || '-'} | تسليم: ${order.deliveryTimeStr || '-'}</p>
 </div>
 </div>
@@ -4197,7 +4474,7 @@ body.innerHTML = custOrders.map(o => `
 <span class="bg-navy-900 text-gold-400 font-black px-2.5 py-0.5 rounded-lg" dir="ltr">أوردر ${o.orderNumber}</span>
 <span class="font-bold text-slate-500">${o.orderDateKey || ''} • ${o.createdAtStr} • <b>${o.status}</b></span>
 </div>
-<p class="font-bold text-navy-900">📦 ${o.details}</p>
+<p class="font-bold text-navy-900">${o.details}</p>
 <p class="text-slate-600">📍 ${o.address}</p>
 <p class="text-slate-500">الكابتن: ${o.courierName || '-'} | التوصيل: ${o.fee} ج.م</p>
 </div>
@@ -4354,7 +4631,7 @@ window.switchMainPage = function(pageName) {
 document.getElementById('page-standalone-register').classList.add('hidden');
 document.getElementById('main-top-header').classList.remove('hidden');
 
-['customer', 'mart', 'myorders', 'courier', 'admin', 'support'].forEach(p => {
+['customer', 'p2p', 'myorders', 'courier', 'admin', 'support'].forEach(p => {
 const section = document.getElementById(`page-${p}`);
 const btn = document.getElementById(`nav-page-${p}`);
 if (section) {
@@ -4371,7 +4648,7 @@ btn.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-30
 });
 
 if (pageName === 'customer') openCustomerStep('choice');
-else if (pageName === 'mart') { loadSavedCustomerAutofill(); renderMartCatalog(); }
+else if (pageName === 'p2p') { loadSavedCustomerAutofill(); updateP2PVehiclePricing(); setTimeout(initP2PMaps, 120); }
 else if (pageName === 'myorders') renderCustomerPreviousOrdersAuto();
 else if (pageName === 'courier') renderCourierPortal();
 else if (pageName === 'admin') setTimeout(renderAdminDispatchMap, 120);
