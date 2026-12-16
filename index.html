@@ -86,6 +86,20 @@ font-size: 14px;
 </div>
 </div>
 
+<!-- Customer Profile & Orders History Modal (Opens when clicking Customer Name in Admin) -->
+<div id="customer-history-modal" onclick="this.classList.add('hidden'); this.classList.remove('flex')" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+<div class="bg-white rounded-3xl overflow-hidden shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col" onclick="event.stopPropagation()">
+<div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+<div>
+<h3 id="ch-modal-title" class="text-lg font-black text-gold-400">سجل أوردرات العميل</h3>
+<p id="ch-modal-sub" class="text-xs text-slate-300 mt-0.5"></p>
+</div>
+<button onclick="document.getElementById('customer-history-modal').classList.add('hidden'); document.getElementById('customer-history-modal').classList.remove('flex')" class="text-slate-300 hover:text-white font-bold text-lg">✕</button>
+</div>
+<div id="ch-modal-body" class="p-6 overflow-y-auto space-y-3 text-xs"></div>
+</div>
+</div>
+
 <!-- Admin PIN Modal (Secret Passcode: 6330) -->
 <div id="admin-pin-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
 <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 border border-slate-100 text-center">
@@ -176,7 +190,7 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- 3 Customer Navigation Tabs (الرئيسية للعملاء | طلباتي السابقة | دعم العملاء) -->
+<!-- 3 Customer Navigation Tabs -->
 <nav id="customer-nav-bar" class="flex items-center gap-1.5 bg-navy-800/90 p-1.5 rounded-2xl border border-slate-700/70 overflow-x-auto max-w-full order-3 lg:order-2 w-full lg:w-auto justify-between sm:justify-center">
 <button onclick="switchMainPage('customer')" id="nav-page-customer" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 bg-gold-400 text-navy-900 shadow-sm shrink-0">
 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -208,7 +222,7 @@ font-size: 14px;
 </header>
 
 <!-- ========================================================================= -->
-<!-- STANDALONE COURIER REGISTRATION FORM PAGE (WITH MANDATORY PHOTOS & 8 FREE) -->
+<!-- STANDALONE COURIER REGISTRATION FORM PAGE (REQUIRES ADMIN APPROVAL) -->
 <!-- ========================================================================= -->
 <section id="page-standalone-register" class="hidden max-w-xl mx-auto px-4 pt-6 pb-12 space-y-5">
 <div class="flex items-center justify-between bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
@@ -228,12 +242,12 @@ font-size: 14px;
 <i data-lucide="bike" class="w-3.5 h-3.5"></i> مِرسال دليفري
 </span>
 <span class="bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1 rounded-full">
-تفعيل فوري + 8 أوردرات مجاني 🎁
+تفعيل بعد المراجعة + 8 أوردرات مجاني 🎁
 </span>
 </div>
 <h2 class="text-2xl sm:text-3xl font-black text-navy-900">استمارة تسجيل طيار جديد</h2>
 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-أهلاً بك في فريق <strong>مِرسال دليفري</strong>! املأ بياناتك وارفع صور التوثيق بالأسفل وسيتم تفعيل حسابك فوراً وإعطاؤك <strong>رقم ID خاص بك</strong> للدخول إلى منطقة الطيارين واستقبال الأوردرات.
+أهلاً بك في فريق <strong>مِرسال دليفري</strong>! املأ بياناتك وارفع صور التوثيق بالأسفل، وسيقوم الأدمن بمراجعة أوراقك وتفعيل رقم الـ <strong>ID الخاص بك</strong> لبدء العمل فوراً.
 </p>
 <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs text-amber-900 font-semibold">
 - أول <strong>8 أوردرات مجاناً بالكامل</strong> للتجربة — وبعدها 5 ج.م عمولة فقط على الأوردر (الحد الأقصى للمحفظة -50 ج.م).
@@ -326,37 +340,36 @@ font-size: 14px;
 
 <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-gold-400 font-black text-base py-4 px-6 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
 <i data-lucide="send" class="w-5 h-5"></i>
-<span>إرسال وتفعيل حسابي الآن</span>
+<span>إرسال الطلب للمراجعة والتفعيل</span>
 </button>
 </form>
 </div>
 
-<!-- Instant Success & Assigned ID Card -->
-<div id="standalone-success-card" class="hidden bg-white rounded-3xl overflow-hidden shadow-xl border-2 border-emerald-500">
-<div class="h-3.5 bg-emerald-500"></div>
+<!-- Pending Admin Approval Card -->
+<div id="standalone-success-card" class="hidden bg-white rounded-3xl overflow-hidden shadow-xl border-2 border-amber-400">
+<div class="h-3.5 bg-amber-400"></div>
 <div class="p-6 sm:p-8 text-center space-y-5">
-<div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-<i data-lucide="check-circle-2" class="w-9 h-9"></i>
+<div class="w-16 h-16 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
+<i data-lucide="clock" class="w-9 h-9"></i>
 </div>
 <div class="space-y-1">
-<h3 id="st-success-name" class="text-2xl font-black text-navy-900">تم تسجيلك بنجاح يا كابتن!</h3>
-<p class="text-xs sm:text-sm text-slate-600">تمت إضافتك في القوى العاملة وتفعيل حسابك مع <strong>8 أوردرات مجانية</strong>.</p>
+<h3 id="st-success-name" class="text-2xl font-black text-navy-900">تم استلام طلبك بنجاح!</h3>
+<p class="text-xs sm:text-sm text-slate-600">طلبك الآن <strong>قيد المراجعة من الإدارة</strong> لاعتماد صور التوثيق وتفعيل حسابك.</p>
 </div>
 
 <div class="bg-navy-900 text-white rounded-2xl p-5 max-w-xs mx-auto border-2 border-gold-400 shadow-md">
-<p class="text-xs text-slate-300 font-bold mb-1">رقم الـ ID الخاص بك للدخول وفتح الشيفت:</p>
+<p class="text-xs text-slate-300 font-bold mb-1">رقم الـ ID المحجوز لحسابك:</p>
 <p id="st-assigned-id-display" class="text-4xl font-black text-gold-400 tracking-wider" dir="ltr">101</p>
-<p class="text-[11px] text-emerald-300 mt-1.5">احفظ هذا الرقم جيداً للدخول لمنطقة الطيارين</p>
+<p class="text-[11px] text-amber-300 mt-1.5">سيعمل هذا الرقم فور اعتمادك من الإدارة</p>
 </div>
 
 <div class="flex flex-col sm:flex-row gap-3 pt-2">
-<button type="button" onclick="enterCourierPortalWithAssignedId()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm py-3.5 px-5 rounded-2xl shadow transition flex items-center justify-center gap-2">
-<i data-lucide="log-in" class="w-5 h-5"></i>
-<span>دخول منطقة الطيارين الآن</span>
+<button type="button" onclick="backToHomeFromRegister()" class="flex-1 bg-navy-900 hover:bg-navy-800 text-gold-400 font-black text-sm py-3.5 px-5 rounded-2xl shadow transition flex items-center justify-center gap-2">
+<span>العودة للرئيسية</span>
 </button>
-<a id="st-success-wa-btn" href="#" target="_blank" class="flex-1 bg-slate-100 hover:bg-slate-200 text-navy-900 font-extrabold text-sm py-3.5 px-5 rounded-2xl transition flex items-center justify-center gap-2">
-<i data-lucide="message-circle" class="w-5 h-5 text-emerald-600"></i>
-<span>إرسال بياناتي لواتساب الإدارة</span>
+<a id="st-success-wa-btn" href="#" target="_blank" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm py-3.5 px-5 rounded-2xl transition flex items-center justify-center gap-2">
+<i data-lucide="message-circle" class="w-5 h-5"></i>
+<span>إرسال إشعار للإدارة على واتساب</span>
 </a>
 </div>
 </div>
@@ -463,18 +476,18 @@ font-size: 14px;
 <div class="w-15 h-15 p-3.5 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center group-hover:scale-110 transition">
 <i data-lucide="user-plus" class="w-7 h-7"></i>
 </div>
-<span class="bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1.5 rounded-full">تفعيل فوري + 8 أوردرات مجاني 🎁</span>
+<span class="bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1.5 rounded-full">تفعيل بعد المراجعة + 8 مجاني 🎁</span>
 </div>
 <div class="space-y-2 mt-5 relative z-10">
 <h3 class="text-xl sm:text-2xl font-black leading-snug text-navy-900">
 زوّد دخلك مع مِرسال.. <span class="text-gold-600">انضم لفريقنا</span>
 </h3>
 <p class="text-xs sm:text-sm text-slate-600 font-semibold leading-relaxed">
-معاك موتوسيكل، عجلة، أو على رجلك؟ سجّل بياناتك في دقيقة، استلم رقم الـ ID بتاعك فوراً، واشتغل أول 8 أوردرات بدون أي عمولة!
+معاك موتوسيكل، عجلة، أو على رجلك؟ سجّل بياناتك في دقيقة، وبعد اعتماد الإدارة لبياناتك هتشتغل أول 8 أوردرات بدون أي عمولة!
 </p>
 </div>
 <div class="pt-4 mt-2 flex items-center gap-2 text-amber-600 font-black text-sm relative z-10">
-<span>ابدأ التسجيل واستلم الـ ID</span>
+<span>ابدأ التسجيل الآن</span>
 <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition"></i>
 </div>
 </button>
@@ -560,7 +573,7 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- STEP 2: DIRECT ORDER FORM SCREEN (VEHICLE CHOICE + MAP PIN + GPS) -->
+<!-- STEP 2: DIRECT ORDER FORM SCREEN (VEHICLE CHOICE + MAP PIN + GPS + AUTO-SAVE ADDRESS) -->
 <div id="customer-order-screen" class="hidden space-y-5 max-w-2xl mx-auto">
 <div class="flex items-center justify-between bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-sm">
 <button type="button" onclick="openCustomerStep('choice')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-navy-900 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
@@ -584,7 +597,7 @@ font-size: 14px;
 </div>
 <div>
 <h3 class="text-xl sm:text-2xl font-black text-navy-900">اطلب دليفري الآن</h3>
-<p class="text-xs sm:text-sm text-slate-500">اختار وسيلة التوصيل وحدد مكانك بدبوس الخريطة</p>
+<p class="text-xs sm:text-sm text-slate-500">عنوانك بيتسجل تلقائياً أول ما تطلب عشان يظهرلك جاهز في المرات الجاية</p>
 </div>
 </div>
 
@@ -650,7 +663,7 @@ font-size: 14px;
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 <div>
 <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">رقم الموبايل (واتساب) *</label>
-<input type="tel" id="cust-phone" required placeholder="01xxxxxxxxx" onblur="lookupCustomerProfileByPhone(this.value)" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-base font-bold text-left focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none" dir="ltr">
+<input type="tel" id="cust-phone" required placeholder="01xxxxxxxxx" oninput="lookupCustomerProfileByPhone(this.value)" onblur="lookupCustomerProfileByPhone(this.value)" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-base font-bold text-left focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none" dir="ltr">
 </div>
 <div>
 <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">اسم حضرتك *</label>
@@ -662,7 +675,7 @@ font-size: 14px;
 <div class="flex items-center justify-between gap-2">
 <label class="text-xs sm:text-sm font-extrabold text-navy-900 flex items-center gap-1.5">
 <i data-lucide="map-pin" class="w-4 h-4 text-red-500"></i>
-<span>عنوان التوصيل</span>
+<span>عنوان التوصيل (يُحفظ تلقائياً)</span>
 </label>
 <select id="cust-address-label" class="text-xs sm:text-sm font-bold bg-white border border-slate-300 rounded-xl px-3 py-1.5 outline-none">
 <option value="البيت 🏠">البيت 🏠</option>
@@ -719,7 +732,7 @@ font-size: 14px;
 </section>
 
 <!-- ========================================================================= -->
-<!-- PAGE 2: COURIER PORTAL (LOCKED BY ID + VEHICLE FILTER + PAYMENTS + -50 BLOCK) -->
+<!-- PAGE 2: COURIER PORTAL (ADMIN APPROVAL GATE + 5 TRANSFER ATTEMPTS) -->
 <!-- ========================================================================= -->
 <section id="page-courier" class="hidden max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
 
@@ -732,7 +745,7 @@ font-size: 14px;
 <div class="space-y-1">
 <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-0.5 rounded-full">دخول خاص بكباتن مِرسال</span>
 <h2 class="text-2xl font-black text-navy-900">منطقة الطيارين</h2>
-<p class="text-xs sm:text-sm text-slate-500">أدخل رقم الـ <strong>ID</strong> الخاص بك لفتح الشيفت واستقبال الأوردرات</p>
+<p class="text-xs sm:text-sm text-slate-500">أدخل رقم الـ <strong>ID</strong> المعتمد الخاص بك لفتح الشيفت واستقبال الأوردرات</p>
 </div>
 
 <form onsubmit="verifyCourierIdLogin(event)" class="space-y-4">
@@ -762,7 +775,7 @@ font-size: 14px;
 <span id="portal-courier-vehicle-badge" class="text-xs font-extrabold bg-white/10 text-white px-3 py-0.5 rounded-full">🏍️ موتوسيكل</span>
 </div>
 <h2 id="portal-courier-welcome-name" class="text-xl sm:text-2xl font-black text-white">أهلاً بك يا كابتن</h2>
-<p class="text-xs text-slate-300">أول 8 أوردرات مجاناً بالكامل • وبعدها 5 جنيه عمولة (الإيقاف المؤقت عند -50 ج.م)</p>
+<p class="text-xs text-slate-300">أول 8 أوردرات مجاناً • 5 محاولات تحويل للأوردر • الإيقاف المؤقت عند -50 ج.م</p>
 </div>
 
 <!-- Wallet Status & Logout -->
@@ -772,10 +785,13 @@ font-size: 14px;
 <p id="portal-courier-balance-text" class="text-sm font-black text-gold-400">--</p>
 </div>
 <div class="px-2 border-r border-slate-700">
-<p class="text-[10px] text-slate-400">مكافآت الدعوات</p>
-<p id="portal-courier-ref-bonus" class="text-sm font-black text-sky-400">0 ج.م</p>
+<p class="text-[10px] text-slate-400">محاولات التحويل المتبقية</p>
+<p id="portal-courier-transfers-left" class="text-sm font-black text-amber-300">5 / 5</p>
 </div>
 <span id="portal-courier-status-badge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300">--</span>
+<button id="admin-quick-switch-btn" type="button" onclick="openAdminFromPilotPortal()" class="hidden bg-gold-400 hover:bg-gold-500 text-navy-900 text-xs font-black px-3 py-2 rounded-xl transition">
+لوحة الإدارة 👑
+</button>
 <button type="button" onclick="logoutCourierPortal()" class="bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 text-xs font-bold px-3 py-2 rounded-xl transition">
 خروج
 </button>
@@ -836,7 +852,7 @@ font-size: 14px;
 </div>
 </button>
 
-<!-- Card 3: Wallet & Settlement (Number 01120594162 Shown ONLY Here) -->
+<!-- Card 3: Wallet & Settlement -->
 <button type="button" onclick="openCourierStep('recharge')" class="group text-right bg-gradient-to-br from-navy-900 via-navy-800 to-slate-900 hover:from-navy-800 hover:to-navy-900 text-white rounded-3xl p-6 sm:p-7 shadow-xl border-2 border-navy-800 hover:border-gold-400 transition-all duration-300 flex flex-col justify-between min-h-[200px]">
 <div class="flex items-center justify-between w-full">
 <div class="w-13 h-13 p-3 rounded-2xl bg-gold-400 text-navy-900 flex items-center justify-center shadow-md group-hover:scale-110 transition">
@@ -878,7 +894,7 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- COURIER STEP 1: LIVE AVAILABLE & ACTIVE ORDERS SCREEN -->
+<!-- COURIER STEP 1: LIVE AVAILABLE & ACTIVE ORDERS SCREEN (WITH 5 TRANSFER ATTEMPTS) -->
 <div id="courier-orders-screen" class="hidden space-y-5">
 <div class="flex items-center justify-between bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-sm">
 <button type="button" onclick="openCourierStep('choice')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-navy-900 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
@@ -897,7 +913,7 @@ font-size: 14px;
 <div id="courier-my-orders-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 </div>
 
-<!-- LIVE AVAILABLE ORDERS FEED (FILTERED BY VEHICLE) -->
+<!-- LIVE AVAILABLE ORDERS FEED -->
 <div class="space-y-3">
 <div class="flex items-center gap-2.5 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
 <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
@@ -912,7 +928,7 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- COURIER STEP 2: PAYMENTS & ORDERS LOG (ONLY LAST DELIVERED ORDER SHOWS FULL CLIENT INFO) -->
+<!-- COURIER STEP 2: PAYMENTS & ORDERS LOG -->
 <div id="courier-payments-screen" class="hidden space-y-5">
 <div class="flex items-center justify-between bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-sm">
 <button type="button" onclick="openCourierStep('choice')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-navy-900 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
@@ -956,7 +972,7 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- COURIER STEP 3: WALLET SETTLEMENT (01120594162 ONLY HERE + SCREENSHOT) & 40 EGP REFERRAL -->
+<!-- COURIER STEP 3: WALLET SETTLEMENT -->
 <div id="courier-recharge-screen" class="hidden space-y-5 max-w-2xl mx-auto">
 <div class="flex items-center justify-between bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-sm">
 <button type="button" onclick="openCourierStep('choice')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-navy-900 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
@@ -1056,7 +1072,7 @@ font-size: 14px;
 </section>
 
 <!-- ========================================================================= -->
-<!-- PAGE 3: ADMIN DASHBOARD (MAP D/C/V + DOCS + SETTLEMENTS + STATS) -->
+<!-- PAGE 3: ADMIN DASHBOARD (APPROVE/DELETE PILOTS, BAN CUSTOMERS, CANCEL/REFUND ORDERS) -->
 <!-- ========================================================================= -->
 <section id="page-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
 
@@ -1069,7 +1085,7 @@ font-size: 14px;
 <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> momen.m.kamel.9@gmail.com
 </span>
 </div>
-<p class="text-xs text-slate-500 mt-0.5">متابعة حية للخريطة (D / C / V)، صور توثيق الطيارين، واعتماد توريدات المحفظة</p>
+<p class="text-xs text-slate-500 mt-0.5">اعتماد وحذف الطيارين، حظر العملاء وتصفح أوردراتهم، وإلغاء الأوردرات مع رد العمولة</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 <button onclick="copyCourierRegisterLink()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
@@ -1093,7 +1109,7 @@ font-size: 14px;
 <div>
 <p class="text-xs sm:text-sm font-bold text-slate-500 mb-1">العملاء المسجلين</p>
 <h3 id="kpi-total-customers" class="text-3xl font-black text-navy-900">0</h3>
-<p class="text-[11px] text-sky-600 font-semibold mt-1">عميل بعناوين محفوظة</p>
+<p class="text-[11px] text-sky-600 font-semibold mt-1">اضغط على اسم العميل لعرض أوردراته</p>
 </div>
 <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
 <i data-lucide="users" class="w-6 h-6"></i>
@@ -1115,7 +1131,7 @@ font-size: 14px;
 <div>
 <p class="text-xs sm:text-sm font-bold text-slate-500 mb-1">القوى العاملة (الطيارين)</p>
 <h3 id="kpi-total-couriers" class="text-3xl font-black text-navy-900">0</h3>
-<p id="kpi-active-couriers-sub" class="text-[11px] text-amber-600 font-semibold mt-1">0 نشط جاهز للعمل</p>
+<p id="kpi-active-couriers-sub" class="text-[11px] text-amber-600 font-semibold mt-1">0 معتمد • 0 بانتظار القبول</p>
 </div>
 <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
 <i data-lucide="bike" class="w-6 h-6"></i>
@@ -1146,7 +1162,7 @@ font-size: 14px;
 </button>
 <button onclick="switchAdminSubTab('couriers')" id="admin-tab-btn-couriers" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-2">
 <i data-lucide="shield-check" class="w-4 h-4"></i>
-<span>القوى العاملة والصور (ID)</span>
+<span>الطيارين والاعتماد (ID)</span>
 </button>
 <button onclick="switchAdminSubTab('settlements')" id="admin-tab-btn-settlements" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-2">
 <i data-lucide="credit-card" class="w-4 h-4"></i>
@@ -1154,11 +1170,11 @@ font-size: 14px;
 </button>
 <button onclick="switchAdminSubTab('customers')" id="admin-tab-btn-customers" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-2">
 <i data-lucide="address-book" class="w-4 h-4"></i>
-<span>قاعدة بيانات العملاء</span>
+<span>العملاء والحظر</span>
 </button>
 </nav>
 
-<!-- ADMIN SUB-TAB 0: LIVE DISPATCH MAP (DROP OFF = D Green, COURIER = C Light Blue, VENDOR = V Red) -->
+<!-- ADMIN SUB-TAB 0: LIVE DISPATCH MAP -->
 <div id="admin-subtab-map" class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
 <div class="flex flex-wrap items-center justify-between gap-3">
 <div>
@@ -1174,7 +1190,7 @@ font-size: 14px;
 <div id="admin-dispatch-map" class="w-full h-96 rounded-2xl border-2 border-slate-200 bg-slate-100"></div>
 </div>
 
-<!-- ADMIN SUB-TAB 1: ORDERS & MANUAL PHONE ORDER -->
+<!-- ADMIN SUB-TAB 1: ORDERS & CANCEL WITH COMMISSION REFUND -->
 <div id="admin-subtab-orders" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
 <div class="lg:col-span-5">
 <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 sticky top-24">
@@ -1247,18 +1263,19 @@ font-size: 14px;
 <div class="lg:col-span-7 space-y-3.5">
 <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
 <h3 class="font-extrabold text-navy-900 text-base">سجل الأوردرات (مرتبة حسب اليوم)</h3>
-<div class="flex items-center gap-1.5 text-xs">
+<div class="flex items-center gap-1.5 text-xs flex-wrap">
 <button onclick="setAdminOrderFilter('all')" id="adm-filter-all" class="px-3 py-1.5 rounded-lg font-bold bg-navy-900 text-white">الكل</button>
 <button onclick="setAdminOrderFilter('available')" id="adm-filter-available" class="px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600">متاح</button>
 <button onclick="setAdminOrderFilter('active')" id="adm-filter-active" class="px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600">جاري</button>
 <button onclick="setAdminOrderFilter('completed')" id="adm-filter-completed" class="px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600">مكتمل</button>
+<button onclick="setAdminOrderFilter('cancelled')" id="adm-filter-cancelled" class="px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600">ملغي</button>
 </div>
 </div>
 <div id="admin-orders-list" class="space-y-3"></div>
 </div>
 </div>
 
-<!-- ADMIN SUB-TAB 2: COURIERS WORKFORCE & DOCS -->
+<!-- ADMIN SUB-TAB 2: COURIERS WORKFORCE (ADMIN APPROVAL + DELETE PILOT) -->
 <div id="admin-subtab-couriers" class="hidden space-y-4">
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 <div class="lg:col-span-4">
@@ -1268,7 +1285,7 @@ font-size: 14px;
 <i data-lucide="user-plus" class="w-5 h-5"></i>
 </div>
 <div>
-<h3 class="text-base font-extrabold text-navy-900">إضافة طيار يدوياً</h3>
+<h3 class="text-base font-extrabold text-navy-900">إضافة طيار يدوياً (معتمد فوراً)</h3>
 <p class="text-xs text-slate-500">يأخذ ID تلقائياً + أول 8 أوردرات مجاناً</p>
 </div>
 </div>
@@ -1304,7 +1321,7 @@ font-size: 14px;
 
 <div class="lg:col-span-8 space-y-4">
 <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
-<h3 class="font-black text-navy-900 text-base">قائمة القوى العاملة وصور التوثيق</h3>
+<h3 class="font-black text-navy-900 text-base">طلبات انضمام الطيارين والقوى العاملة</h3>
 <input type="text" id="admin-courier-search-input" oninput="renderAdminCouriersGrid()" placeholder="🔍 ابحث برقم الـ ID أو رقم الموبايل أو الاسم..." class="w-full sm:w-80 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-bold focus:border-navy-900 outline-none">
 </div>
 <div id="admin-couriers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -1321,12 +1338,12 @@ font-size: 14px;
 <div id="admin-settlements-list" class="space-y-3"></div>
 </div>
 
-<!-- ADMIN SUB-TAB 4: REGISTERED CUSTOMERS DATABASE -->
+<!-- ADMIN SUB-TAB 4: REGISTERED CUSTOMERS DATABASE (CLICK NAME FOR ORDERS + BAN CUSTOMER) -->
 <div id="admin-subtab-customers" class="hidden bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6">
 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
 <div>
 <h3 class="text-lg font-black text-navy-900">قاعدة بيانات العملاء المسجلين</h3>
-<p class="text-xs text-slate-500">كل عميل طلب من مِرسال يُحفظ هنا تلقائياً مع عناوينه وعدد طلباته</p>
+<p class="text-xs text-slate-500">اضغط على اسم أي عميل لعرض جميع أوردراته وتقييمه، أو اضغط "حظر العميل" لمنعه من الطلب</p>
 </div>
 <div class="relative w-full sm:w-64">
 <input type="text" id="admin-customer-search" oninput="renderAdminCustomersTable()" placeholder="ابحث بالاسم أو رقم الموبايل..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold outline-none focus:border-navy-900">
@@ -1337,11 +1354,11 @@ font-size: 14px;
 <table class="w-full text-right border-collapse">
 <thead>
 <tr class="border-b border-slate-200 text-xs font-extrabold text-slate-500 bg-slate-50">
-<th class="py-3 px-4 rounded-tr-xl">اسم العميل</th>
+<th class="py-3 px-4 rounded-tr-xl">اسم العميل (اضغط لعرض أوردراته)</th>
 <th class="py-3 px-4">رقم الموبايل</th>
 <th class="py-3 px-4">العناوين المحفوظة</th>
 <th class="py-3 px-4">عدد الأوردرات</th>
-<th class="py-3 px-4 rounded-tl-xl">تواصل سريع</th>
+<th class="py-3 px-4 rounded-tl-xl">إجراءات (تواصل / حظر)</th>
 </tr>
 </thead>
 <tbody id="admin-customers-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -1351,7 +1368,7 @@ font-size: 14px;
 </section>
 
 <!-- ========================================================================= -->
-<!-- PAGE 4: CUSTOMER SUPPORT (دعم العملاء - PHONE NUMBER HIDDEN, WA ICON ONLY) -->
+<!-- PAGE 4: CUSTOMER SUPPORT -->
 <!-- ========================================================================= -->
 <section id="page-support" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
 <div class="bg-gradient-to-l from-navy-900 to-slate-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -1432,16 +1449,19 @@ import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot
 const OWNER_EMAIL = 'momen.m.kamel.9@gmail.com';
 const ADMIN_WHATSAPP = '201120594162';
 const ADMIN_PIN = '6330';
+const ADMIN_MASTER_SESSION_ID = 'ADMIN_MASTER_6330';
 const COMMISSION_FEE = 5;
 const FREE_TRIAL_LIMIT = 8; // First 8 orders free
 const WALLET_BLOCK_LIMIT = -50; // Auto block if balance <= -50 EGP
 const REFERRAL_REWARD = 40; // 40 EGP referral bonus
+const MAX_TRANSFER_ATTEMPTS = 5; // 5 transfer attempts per pilot
 const LOCAL_PROFILE_KEY = 'mersal_saved_customer_profile_v1';
 
 const VEHICLE_TIERS = {
 'ووكر': { price: 20, eta: '25 - 35 دقيقة', icon: '🚶' },
 'عجلة': { price: 25, eta: '15 - 25 دقيقة', icon: '🚲' },
-'موتوسيكل': { price: 35, eta: '10 - 15 دقيقة', icon: '🏍️' }
+'موتوسيكل': { price: 35, eta: '10 - 15 دقيقة', icon: '🏍️' },
+'الكل': { price: 35, eta: 'حسب وسيلة الطلب', icon: '👑' }
 };
 
 let db = null;
@@ -1542,7 +1562,7 @@ function generateNextCourierNumericId() {
 let maxId = 100;
 state.couriers.forEach(c => {
 const num = parseInt(c.courierCode, 10);
-if (!isNaN(num) && num > maxId) maxId = num;
+if (!isNaN(num) && num > maxId && num !== 6330) maxId = num;
 });
 return String(maxId + 1);
 }
@@ -1585,7 +1605,7 @@ if (el) el.textContent = generateNextDailyOrderMeta().orderNumber;
 }
 
 // =====================================================================
-// SECRET ADMIN ACCESS (5 TAPS ON LOGO OR ?page=admin)
+// SECRET ADMIN ACCESS (5 TAPS ON LOGO OR ?page=admin OR 6330)
 // =====================================================================
 window.handleBrandLogoTap = function() {
 logoTapCount++;
@@ -1597,6 +1617,11 @@ requestAdminAccess();
 } else {
 switchMainPage('customer');
 }
+};
+
+window.openAdminFromPilotPortal = function() {
+isAdminUnlocked = true;
+switchMainPage('admin');
 };
 
 function handleInitialUrlRoute() {
@@ -1676,6 +1701,7 @@ let initialSeedChecked = false;
 
 onSnapshot(getPublicCol('customers'), (snap) => {
 state.customers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+loadSavedCustomerAutofill();
 renderAdminStatsAndTables();
 });
 
@@ -1723,6 +1749,8 @@ phone: '01001234567',
 area: 'المراغي / الزوايدة',
 vehicle: 'موتوسيكل',
 nationalId: '29901010101010',
+approved: true,
+transferAttemptsUsed: 0,
 completedOrders: 0,
 balance: 0,
 referralBonus: 0,
@@ -1738,6 +1766,7 @@ name: 'أستاذة سارة محمود',
 phone: '01112223334',
 addresses: [{ label: 'البيت 🏠', details: 'المراغي - بجوار مسجد الرحمة' }],
 orderCount: 1,
+banned: false,
 updatedAtMs: Date.now()
 });
 
@@ -1775,7 +1804,7 @@ createdAtMs: Date.now()
 }
 
 function initLocalFallbackMode() {
-const saved = localStorage.getItem('mersal_fallback_db_v5');
+const saved = localStorage.getItem('mersal_fallback_db_v6');
 if (saved) {
 state = JSON.parse(saved);
 if (!state.settlements) state.settlements = [];
@@ -1787,7 +1816,8 @@ id: '01112223334',
 name: 'أستاذة سارة محمود',
 phone: '01112223334',
 addresses: [{ label: 'البيت 🏠', details: 'المراغي - بجوار مسجد الرحمة' }],
-orderCount: 1
+orderCount: 1,
+banned: false
 }],
 couriers: [{
 id: 'courier_101',
@@ -1797,6 +1827,8 @@ phone: '01001234567',
 area: 'المراغي / الزوايدة',
 vehicle: 'موتوسيكل',
 nationalId: '29901010101010',
+approved: true,
+transferAttemptsUsed: 0,
 completedOrders: 0,
 balance: 0,
 referralBonus: 0,
@@ -1846,7 +1878,7 @@ renderAdminStatsAndTables();
 
 function saveFallbackState() {
 if (!useCloudSync) {
-localStorage.setItem('mersal_fallback_db_v5', JSON.stringify(state));
+localStorage.setItem('mersal_fallback_db_v6', JSON.stringify(state));
 updateNextOrderPreviewBadge();
 renderCustomerLiveTracker();
 renderCustomerPreviousOrdersAuto();
@@ -1930,7 +1962,7 @@ showToast('يرجى تفعيل الـ GPS أو تحريك الدبوس الأخ�
 };
 
 // =====================================================================
-// CUSTOMER PROFILE & DIRECT ORDER SUBMISSION
+// CUSTOMER AUTO-SAVE ADDRESS, PROFILE LOOKUP & BAN CHECK
 // =====================================================================
 function loadSavedCustomerAutofill() {
 const raw = localStorage.getItem(LOCAL_PROFILE_KEY);
@@ -1938,14 +1970,21 @@ if (!raw) return;
 try {
 const profile = JSON.parse(raw);
 if (profile.phone) {
-document.getElementById('cust-phone').value = profile.phone;
-document.getElementById('myorders-phone-input').value = profile.phone;
+const phoneEl = document.getElementById('cust-phone');
+const histEl = document.getElementById('myorders-phone-input');
+if (phoneEl && !phoneEl.value) phoneEl.value = profile.phone;
+if (histEl && !histEl.value) histEl.value = profile.phone;
 }
-if (profile.name) document.getElementById('cust-name').value = profile.name;
+if (profile.name) {
+const nameEl = document.getElementById('cust-name');
+if (nameEl && !nameEl.value) nameEl.value = profile.name;
+}
 if (profile.addresses && profile.addresses.length > 0) {
 const latest = profile.addresses[0];
-document.getElementById('cust-address').value = latest.details;
-document.getElementById('cust-address-label').value = latest.label;
+const addrEl = document.getElementById('cust-address');
+const lblEl = document.getElementById('cust-address-label');
+if (addrEl && !addrEl.value) addrEl.value = latest.details;
+if (lblEl) lblEl.value = latest.label;
 renderSavedAddressPills(profile.addresses);
 }
 document.getElementById('saved-profile-badge').classList.remove('hidden');
@@ -1979,18 +2018,20 @@ showToast(`تم اختيار عنوان "${profile.addresses[index].label}"`, 'i
 };
 
 window.lookupCustomerProfileByPhone = function(phoneVal) {
-const cleanPhone = phoneVal.trim();
-if (cleanPhone.length < 8) return;
+const cleanPhone = (phoneVal || '').trim();
+if (cleanPhone.length < 10) return;
 const found = state.customers.find(c => c.phone === cleanPhone);
 if (found) {
+if (document.getElementById('cust-name').value !== found.name) {
 document.getElementById('cust-name').value = found.name;
+}
 if (found.addresses && found.addresses.length > 0) {
 document.getElementById('cust-address-label').value = found.addresses[0].label;
 document.getElementById('cust-address').value = found.addresses[0].details;
 renderSavedAddressPills(found.addresses);
 }
+localStorage.setItem(LOCAL_PROFILE_KEY, JSON.stringify(found));
 document.getElementById('saved-profile-badge').classList.remove('hidden');
-showToast(`أهلاً بعودتك يا ${found.name}! تم استرجاع عنوانك المحفوظ تلقائياً ✨`, 'success');
 }
 };
 
@@ -2010,6 +2051,7 @@ name: name.trim(),
 phone: cleanPhone,
 addresses: updatedAddresses,
 orderCount: (existing ? (existing.orderCount || 0) : 0) + 1,
+banned: existing ? Boolean(existing.banned) : false,
 updatedAtMs: Date.now()
 };
 
@@ -2052,11 +2094,10 @@ return;
 }
 
 container.innerHTML = matches.map(o => {
-const statusBadge = o.status === 'completed'
-? `<span class="bg-emerald-100 text-emerald-800 font-extrabold text-xs px-3 py-1 rounded-full">✅ تم التسليم</span>`
-: (o.status === 'active'
-? `<span class="bg-amber-100 text-amber-800 font-extrabold text-xs px-3 py-1 rounded-full">🛵 في الطريق مع الكابتن</span>`
-: `<span class="bg-sky-100 text-sky-800 font-extrabold text-xs px-3 py-1 rounded-full">📢 بانتظار قبول طيار</span>`);
+let statusBadge = `<span class="bg-sky-100 text-sky-800 font-extrabold text-xs px-3 py-1 rounded-full">📢 بانتظار قبول طيار</span>`;
+if (o.status === 'completed') statusBadge = `<span class="bg-emerald-100 text-emerald-800 font-extrabold text-xs px-3 py-1 rounded-full">✅ تم التسليم</span>`;
+else if (o.status === 'active') statusBadge = `<span class="bg-amber-100 text-amber-800 font-extrabold text-xs px-3 py-1 rounded-full">🛵 في الطريق مع الكابتن</span>`;
+else if (o.status === 'cancelled') statusBadge = `<span class="bg-red-100 text-red-800 font-extrabold text-xs px-3 py-1 rounded-full">❌ ملغي من الإدارة</span>`;
 
 return `
 <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -2069,7 +2110,7 @@ return `
 <p class="text-xs text-slate-500 font-bold">${o.orderDateKey || ''} • الساعة ${o.createdAtStr} • وسيلة: ${o.vehicle || 'موتوسيكل'}</p>
 <p class="text-sm font-extrabold text-navy-900">📦 ${o.details}</p>
 <p class="text-xs text-slate-600">📍 ${o.address}</p>
-${o.courierName ? `<p class="text-xs font-bold text-emerald-700">🛵 الكابتن: ${o.courierName} (${o.courierPhone})</p>` : ''}
+${o.courierName && o.status !== 'cancelled' ? `<p class="text-xs font-bold text-emerald-700">🛵 الكابتن: ${o.courierName} (${o.courierPhone})</p>` : ''}
 </div>
 </div>
 <div class="flex items-center justify-between sm:flex-col sm:items-end gap-2 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-200">
@@ -2095,6 +2136,13 @@ const dropOffLat = parseFloat(document.getElementById('cust-lat').value) || 31.2
 const dropOffLng = parseFloat(document.getElementById('cust-lng').value) || 30.0131;
 
 if (!phone || !name || !addrDetails || !details) return;
+
+// Check if Customer is Banned
+const existingCustomer = state.customers.find(c => c.phone === phone);
+if (existingCustomer && existingCustomer.banned) {
+showToast('عذراً، هذا الرقم محظور من استخدام المنصة. يرجى التواصل مع الإدارة.', 'error');
+return;
+}
 
 const dailyMeta = generateNextDailyOrderMeta();
 const fullAddress = `${addrLabel}: ${addrDetails}`;
@@ -2125,10 +2173,12 @@ courierPhone: '',
 pickupTimeStr: '',
 deliveryTimeStr: '',
 commissionCharged: 0,
+wasFreeTrialOrder: false,
 createdAtStr: formatNowTimestamp(),
 createdAtMs: Date.now()
 };
 
+// Save customer name & address immediately
 await upsertCustomerRecord(phone, name, addrLabel, addrDetails);
 
 if (useCloudSync && currentUser) {
@@ -2142,7 +2192,7 @@ localStorage.setItem('mersal_last_customer_order_id', dailyMeta.docId);
 document.getElementById('cust-details').value = '';
 openCustomerStep('choice');
 renderCustomerLiveTracker();
-showToast(`تم إرسال أوردر اليوم (${dailyMeta.orderNumber}) لطيارين (${vehicle}) بنجاح! 🚀`, 'success');
+showToast(`تم حفظ عنوانك وإرسال أوردر اليوم (${dailyMeta.orderNumber}) للطيارين! 🚀`, 'success');
 };
 
 window.openCustomerStep = function(stepName) {
@@ -2157,6 +2207,7 @@ orderScreen.classList.add('hidden');
 if (stepName === 'about') {
 aboutScreen.classList.remove('hidden');
 } else if (stepName === 'order') {
+loadSavedCustomerAutofill();
 updateNextOrderPreviewBadge();
 updateCustomerVehiclePricing();
 orderScreen.classList.remove('hidden');
@@ -2174,7 +2225,8 @@ const savedPhone = savedProfileRaw ? JSON.parse(savedProfileRaw).phone : '';
 const lastOrderId = localStorage.getItem('mersal_last_customer_order_id');
 
 const activeOrder = state.orders.find(o =>
-(o.id === lastOrderId || (savedPhone && o.customerPhone === savedPhone)) && o.status !== 'completed'
+(o.id === lastOrderId || (savedPhone && o.customerPhone === savedPhone)) &&
+(o.status === 'available' || o.status === 'active')
 );
 
 if (!activeOrder) {
@@ -2203,7 +2255,7 @@ document.getElementById('tracker-wa-btn').href = `https://wa.me/${formatPhoneWA(
 }
 
 // =====================================================================
-// COURIER REGISTRATION WITH MANDATORY PHOTOS & 8 FREE ORDERS
+// COURIER REGISTRATION (PENDING ADMIN APPROVAL)
 // =====================================================================
 window.toggleRegisterVehicleDocs = function() {
 const v = document.getElementById('st-reg-vehicle').value;
@@ -2248,14 +2300,12 @@ const displayName = rawName.startsWith('كابتن') ? rawName : `كابتن ${r
 const existingCourier = state.couriers.find(c => (c.phone || '').trim() === phone);
 
 let assignedCode = '';
-let targetDocId = '';
 
 if (existingCourier) {
 assignedCode = existingCourier.courierCode || '101';
-targetDocId = existingCourier.id;
 } else {
 assignedCode = generateNextCourierNumericId();
-targetDocId = 'courier_' + assignedCode + '_' + Date.now();
+const targetDocId = 'courier_' + assignedCode + '_' + Date.now();
 const courierObj = {
 courierCode: assignedCode,
 name: displayName,
@@ -2266,6 +2316,8 @@ nationalId: nid,
 referredBy: refCode,
 referralRewarded: false,
 referralBonus: 0,
+approved: false, // Must be approved by Admin first!
+transferAttemptsUsed: 0,
 completedOrders: 0,
 balance: 0,
 lat: 31.2165,
@@ -2282,40 +2334,47 @@ saveFallbackState();
 }
 }
 
-sessionStorage.setItem('mersal_auth_courier_doc_id', targetDocId);
-authenticatedCourierId = targetDocId;
-
 document.getElementById('standalone-form-card').classList.add('hidden');
 document.getElementById('standalone-success-card').classList.remove('hidden');
-document.getElementById('st-success-name').textContent = existingCourier
-? `أهلاً بعودتك يا ${existingCourier.name}!`
-: `مبروك يا ${displayName}! تم تفعيل حسابك 🎉`;
+document.getElementById('st-success-name').textContent = `تم إرسال طلبك بنجاح يا ${displayName}!`;
 document.getElementById('st-assigned-id-display').textContent = assignedCode;
 
 const waConfirmText = encodeURIComponent(
-`🛵 *تسجيل طيار جديد في مِرسال دليفري*\n🆔 *رقم الـ ID:* ${assignedCode}\n👤 *الاسم:* ${displayName}\n📞 *الموبايل:* ${phone}\n📍 *المنطقة:* ${area}\n🚲 *الوسيلة:* ${vehicle}\n✅ تم التفعيل التلقائي مع أول 8 أوردرات مجانية.`
+`🛵 *طلب انضمام طيار جديد في مِرسال دليفري*\n🆔 *رقم الـ ID المحجوز:* ${assignedCode}\n👤 *الاسم:* ${displayName}\n📞 *الموبايل:* ${phone}\n📍 *المنطقة:* ${area}\n🚲 *الوسيلة:* ${vehicle}\n⏳ بانتظار اعتمادك من لوحة الإدارة.`
 );
 document.getElementById('st-success-wa-btn').href = `https://wa.me/${ADMIN_WHATSAPP}?text=${waConfirmText}`;
 lucide.createIcons();
 };
 
-window.enterCourierPortalWithAssignedId = function() {
-document.getElementById('page-standalone-register').classList.add('hidden');
-document.getElementById('main-top-header').classList.remove('hidden');
-switchMainPage('courier');
-};
-
 // =====================================================================
-// COURIER PORTAL: VEHICLE-FILTERED ORDERS, PAYMENTS LOG, -50 EGP BLOCK
+// COURIER PORTAL: ADMIN APPROVAL CHECK + 5 TRANSFER ATTEMPTS + 6330 ADMIN ACCESS
 // =====================================================================
 window.verifyCourierIdLogin = function(e) {
 e.preventDefault();
 const enteredCode = document.getElementById('courier-gate-id-input').value.trim().replace('#', '');
 if (!enteredCode) return;
 
+// Admin Master Code 6330 grants full access everywhere
+if (enteredCode === ADMIN_PIN) {
+isAdminUnlocked = true;
+authenticatedCourierId = ADMIN_MASTER_SESSION_ID;
+sessionStorage.setItem('mersal_auth_courier_doc_id', ADMIN_MASTER_SESSION_ID);
+document.getElementById('courier-gate-id-input').value = '';
+renderCourierPortal();
+openCourierStep('choice');
+showToast('تم الدخول بصلاحية الأدمن العام (6330) 👑', 'success');
+return;
+}
+
 const matchedCourier = state.couriers.find(c => String(c.courierCode || '').trim() === enteredCode);
 if (!matchedCourier) {
 showToast(`رقم الـ ID (${enteredCode}) غير مسجل! تأكد من الرقم أو سجل في الفورم أولاً.`, 'error');
+return;
+}
+
+// Check if Admin has approved this pilot
+if (matchedCourier.approved === false) {
+showToast(`حسابك (ID: ${enteredCode}) بانتظار اعتماد الإدارة لأوراقك أولاً ⏳`, 'error');
 return;
 }
 
@@ -2344,8 +2403,36 @@ if (target) target.classList.remove('hidden');
 window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
+function isAdminMasterPilot() {
+return authenticatedCourierId === ADMIN_MASTER_SESSION_ID;
+}
+
 function isCourierBlockedByLimit(courier) {
+if (!courier || courier.id === ADMIN_MASTER_SESSION_ID) return false;
 return (courier.balance || 0) <= WALLET_BLOCK_LIMIT;
+}
+
+function getAuthenticatedPilotObject() {
+if (isAdminMasterPilot()) {
+return {
+id: ADMIN_MASTER_SESSION_ID,
+courierCode: '6330',
+name: 'الإدارة العامة (مؤمن)',
+phone: '01120594162',
+area: 'جميع المناطق',
+vehicle: 'الكل',
+approved: true,
+transferAttemptsUsed: 0,
+completedOrders: 0,
+balance: 0,
+referralBonus: 0,
+lat: 31.2165,
+lng: 30.0145
+};
+}
+const pilot = state.couriers.find(c => c.id === authenticatedCourierId);
+if (!pilot || pilot.approved === false) return null;
+return pilot;
 }
 
 function renderCourierPortal() {
@@ -2355,7 +2442,8 @@ if (homeBadge) homeBadge.textContent = allAvailable.length;
 
 const gateScreen = document.getElementById('courier-id-gate-screen');
 const workspace = document.getElementById('courier-authenticated-workspace');
-const currentCourier = state.couriers.find(c => c.id === authenticatedCourierId);
+const isMaster = isAdminMasterPilot();
+const currentCourier = getAuthenticatedPilotObject();
 
 if (!currentCourier) {
 gateScreen.classList.remove('hidden');
@@ -2366,15 +2454,20 @@ return;
 gateScreen.classList.add('hidden');
 workspace.classList.remove('hidden');
 
+const adminQuickBtn = document.getElementById('admin-quick-switch-btn');
+if (adminQuickBtn) adminQuickBtn.classList.toggle('hidden', !isMaster);
+
 const courierVehicle = currentCourier.vehicle || 'موتوسيكل';
 const vCfg = VEHICLE_TIERS[courierVehicle] || VEHICLE_TIERS['موتوسيكل'];
 
-// Filter available orders strictly by pilot's registered vehicle
-const matchingOrders = allAvailable.filter(o => (o.vehicle || 'موتوسيكل') === courierVehicle);
+const matchingOrders = isMaster
+? allAvailable
+: allAvailable.filter(o => (o.vehicle || 'موتوسيكل') === courierVehicle);
+
 const myDeliveredOrders = state.orders.filter(o => o.courierId === currentCourier.id && o.status === 'completed');
 
 const cardBadge = document.getElementById('courier-card-orders-badge');
-if (cardBadge) cardBadge.textContent = `${matchingOrders.length} متاح (${courierVehicle})`;
+if (cardBadge) cardBadge.textContent = isMaster ? `${matchingOrders.length} متاح (الكل)` : `${matchingOrders.length} متاح (${courierVehicle})`;
 const histBadge = document.getElementById('courier-card-history-badge');
 if (histBadge) histBadge.textContent = `${myDeliveredOrders.length} أوردر منفذ`;
 
@@ -2387,11 +2480,13 @@ const balanceText = document.getElementById('portal-courier-balance-text');
 const statusBadge = document.getElementById('portal-courier-status-badge');
 const freeLeft = Math.max(0, FREE_TRIAL_LIMIT - (currentCourier.completedOrders || 0));
 const isBlocked = isCourierBlockedByLimit(currentCourier);
+const transfersUsed = currentCourier.transferAttemptsUsed || 0;
+const transfersLeft = Math.max(0, MAX_TRANSFER_ATTEMPTS - transfersUsed);
 
-balanceText.textContent = freeLeft > 0
-? `${freeLeft} مجاني متبقي • ${currentCourier.balance || 0} ج`
-: `${currentCourier.balance || 0} ج.م`;
-document.getElementById('portal-courier-ref-bonus').textContent = `${currentCourier.referralBonus || 0} ج.م`;
+balanceText.textContent = isMaster
+? 'صلاحية أدمن مفتوحة 👑'
+: (freeLeft > 0 ? `${freeLeft} مجاني متبقي • ${currentCourier.balance || 0} ج` : `${currentCourier.balance || 0} ج.م`);
+document.getElementById('portal-courier-transfers-left').textContent = isMaster ? 'غير محدود' : `${transfersLeft} / ${MAX_TRANSFER_ATTEMPTS}`;
 document.getElementById('courier-wallet-tab-bal').textContent = `${currentCourier.balance || 0} ج.م`;
 
 const blockedAlert = document.getElementById('courier-blocked-alert');
@@ -2401,12 +2496,14 @@ statusBadge.textContent = '⛔ موقوف (-50 ج.م)';
 statusBadge.className = 'text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 border border-red-500/30';
 } else {
 blockedAlert.classList.add('hidden');
-statusBadge.textContent = '✅ الشيفت مفتوح';
+statusBadge.textContent = isMaster ? '👑 أدمن (6330)' : '✅ الشيفت مفتوح';
 statusBadge.className = 'text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
 }
 
-document.getElementById('available-orders-count-pill').textContent = `${matchingOrders.length} متاح (${courierVehicle})`;
-document.getElementById('courier-vehicle-filter-hint').textContent = `تظهر لك فقط أوردرات (${courierVehicle}) بسعر ${vCfg.price} ج.م للأوردر`;
+document.getElementById('available-orders-count-pill').textContent = isMaster ? `${matchingOrders.length} متاح (جميع الوسائل)` : `${matchingOrders.length} متاح (${courierVehicle})`;
+document.getElementById('courier-vehicle-filter-hint').textContent = isMaster
+? 'بصفتك الأدمن (6330)، تظهر لك جميع أوردرات المنصة بكل الوسائل'
+: `تظهر لك فقط أوردرات (${courierVehicle}) بسعر ${vCfg.price} ج.م للأوردر`;
 const grid = document.getElementById('live-available-orders-grid');
 
 if (isBlocked) {
@@ -2417,17 +2514,20 @@ grid.innerHTML = `
 <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
 <i data-lucide="coffee" class="w-7 h-7"></i>
 </div>
-<h4 class="font-extrabold text-slate-700 mb-1">لا توجد أوردرات معلقة لـ (${courierVehicle}) حالياً</h4>
-<p class="text-xs text-slate-500">بمجرد أن يطلب أي عميل أوردر (${courierVehicle}) سيظهر هنا فوراً.</p>
+<h4 class="font-extrabold text-slate-700 mb-1">لا توجد أوردرات معلقة حالياً</h4>
+<p class="text-xs text-slate-500">بمجرد أن يطلب أي عميل أوردر سيظهر هنا فوراً.</p>
 </div>
 `;
 } else {
-grid.innerHTML = matchingOrders.map(order => `
+grid.innerHTML = matchingOrders.map(order => {
+const ordVeh = order.vehicle || 'موتوسيكل';
+const ordTier = VEHICLE_TIERS[ordVeh] || VEHICLE_TIERS['موتوسيكل'];
+return `
 <div class="bg-white rounded-3xl border-2 border-emerald-400/80 p-5 shadow-md flex flex-col justify-between space-y-4">
 <div>
 <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
 <span class="bg-navy-900 text-gold-400 font-black text-base px-3.5 py-1 rounded-xl shadow-sm" dir="ltr">أوردر ${order.orderNumber}</span>
-<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">${vCfg.icon} ${courierVehicle} • ${order.createdAtStr}</span>
+<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">${ordTier.icon} ${ordVeh} • ${order.createdAtStr}</span>
 </div>
 <div class="space-y-2 text-sm">
 <p class="font-extrabold text-navy-900"><i data-lucide="user" class="w-4 h-4 inline text-slate-400 ml-1"></i>${order.customerName}</p>
@@ -2448,13 +2548,16 @@ grid.innerHTML = matchingOrders.map(order => `
 </button>
 </div>
 </div>
-`).join('');
+`;
+}).join('');
 }
 
-// Active Orders for this Courier
+// Active Orders for this Courier (with 5 Transfer Attempts button)
 const myOrdersSection = document.getElementById('courier-my-orders-section');
 const myOrdersGrid = document.getElementById('courier-my-orders-grid');
-const myActiveOrders = state.orders.filter(o => o.courierId === currentCourier.id && o.status === 'active');
+const myActiveOrders = isMaster
+? state.orders.filter(o => o.status === 'active')
+: state.orders.filter(o => o.courierId === currentCourier.id && o.status === 'active');
 
 if (myActiveOrders.length === 0) {
 myOrdersSection.classList.add('hidden');
@@ -2462,12 +2565,13 @@ myOrdersSection.classList.add('hidden');
 myOrdersSection.classList.remove('hidden');
 document.getElementById('courier-my-orders-count').textContent = myActiveOrders.length;
 myOrdersGrid.innerHTML = myActiveOrders.map(order => {
-const waGreeting = encodeURIComponent(`أهلاً بحضرتك يا ${order.customerName} 🛵\nمعاك كابتن ${order.courierName} (ID: ${currentCourier.courierCode}) من مِرسال دليفري.\nاستلمت أوردر حضرتك اليوم (${order.orderNumber}) وجاري التوصيل إليك الآن!`);
+const waGreeting = encodeURIComponent(`أهلاً بحضرتك يا ${order.customerName} 🛵\nمعاك ${order.courierName} (ID: ${order.courierCode || currentCourier.courierCode}) من مِرسال دليفري.\nاستلمت أوردر حضرتك اليوم (${order.orderNumber}) وجاري التوصيل إليك الآن!`);
+const canTransfer = isMaster || transfersLeft > 0;
 return `
 <div class="bg-white rounded-3xl border-2 border-gold-400 p-5 shadow-md space-y-3">
 <div class="flex items-center justify-between">
 <span class="bg-navy-900 text-gold-400 font-black text-base px-3.5 py-1 rounded-xl" dir="ltr">أوردر ${order.orderNumber}</span>
-<span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">🛵 جاري التوصيل معك</span>
+<span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">🛵 جاري التوصيل (${order.courierName})</span>
 </div>
 <div class="text-sm space-y-1">
 <p class="font-extrabold text-navy-900">${order.customerName} — <span dir="ltr" class="text-emerald-700">${order.customerPhone}</span></p>
@@ -2487,19 +2591,29 @@ ${order.vendorLat ? '📍 تم تسجيل الفرع (V)' : '📍 لقد وصل�
 <button onclick="markOrderCompletedByCourier('${order.id}')" class="w-full bg-gold-400 hover:bg-gold-500 text-navy-900 text-xs font-black py-3 px-4 rounded-xl transition">
 ✅ تم التسليم بنجاح
 </button>
+${canTransfer ? `
+<button onclick="transferOrderBackToPool('${order.id}')" class="w-full bg-slate-100 hover:bg-amber-100 text-slate-800 border border-slate-300 text-xs font-extrabold py-2.5 px-4 rounded-xl transition">
+🔄 تحويل الطلب لطيار آخر (${isMaster ? 'صلاحية أدمن' : `متبقي ${transfersLeft} من ${MAX_TRANSFER_ATTEMPTS} محاولات`})
+</button>
+` : `
+<div class="w-full text-center text-[11px] font-bold text-red-600 bg-red-50 py-2 rounded-xl border border-red-200">
+استنفدت الـ 5 محاولات لتحويل الأوردرات
+</div>
+`}
 </div>
 </div>
 `;
 }).join('');
 }
 
-// Payments Log Table (ONLY Last Delivered Order Shows Client Address/Details)
-const totalEarnings = myDeliveredOrders.reduce((s, o) => s + (o.fee || 0), 0);
+// Payments Log Table
+const logOrders = isMaster ? state.orders.filter(o => o.status === 'completed') : myDeliveredOrders;
+const totalEarnings = logOrders.reduce((s, o) => s + (o.fee || 0), 0);
 document.getElementById('courier-total-earnings-val').textContent = `${totalEarnings} ج.م`;
 
 const lastBox = document.getElementById('courier-last-order-box');
-if (myDeliveredOrders.length > 0) {
-const lastOrd = myDeliveredOrders[0];
+if (logOrders.length > 0) {
+const lastOrd = logOrders[0];
 lastBox.classList.remove('hidden');
 document.getElementById('courier-last-order-content').innerHTML = `
 <div>رقم الأوردر: <b>${lastOrd.orderNumber}</b> | العميل: <b>${lastOrd.customerName}</b></div>
@@ -2511,17 +2625,18 @@ lastBox.classList.add('hidden');
 }
 
 const tbody = document.getElementById('courier-payments-tbody');
-tbody.innerHTML = myDeliveredOrders.length === 0
+tbody.innerHTML = logOrders.length === 0
 ? `<tr><td colspan="5" class="py-6 text-center text-slate-400">لم تقم بتوصيل أي أوردرات بعد</td></tr>`
-: myDeliveredOrders.map((o, idx) => {
+: logOrders.map((o, idx) => {
 const generalArea = (o.address || '').split('-')[0].trim();
 const commLabel = (o.commissionCharged || 0) === 0
 ? '<span class="text-emerald-600">مجاني 🎁</span>'
 : `<span class="text-red-600">-${o.commissionCharged} ج.م عمولة</span>`;
+const showFullAddr = isMaster || idx === 0;
 return `
 <tr>
 <td class="py-3 px-3 font-black text-navy-900" dir="ltr">${o.orderNumber} ${idx === 0 ? '<span class="text-[10px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">الأخير</span>' : ''}</td>
-<td class="py-3 px-3 text-slate-700">${idx === 0 ? o.address : generalArea + ' (مخفي للخصوصية)'}</td>
+<td class="py-3 px-3 text-slate-700">${showFullAddr ? o.address : generalArea + ' (مخفي للخصوصية)'}</td>
 <td class="py-3 px-3 text-slate-600">${o.pickupTimeStr || o.createdAtStr || '-'}</td>
 <td class="py-3 px-3 text-slate-600">${o.deliveryTimeStr || '-'}</td>
 <td class="py-3 px-3">${o.fee} ج.م (${commLabel})</td>
@@ -2530,7 +2645,7 @@ return `
 }).join('');
 
 // Pilot Settlements History
-const mySettlements = state.settlements.filter(s => s.courierId === currentCourier.id);
+const mySettlements = isMaster ? state.settlements : state.settlements.filter(s => s.courierId === currentCourier.id);
 document.getElementById('pilot-settlements-history').innerHTML = mySettlements.length === 0
 ? '<p class="text-slate-400">لا توجد طلبات توريد سابقة</p>'
 : mySettlements.map(s => `
@@ -2546,10 +2661,11 @@ lucide.createIcons();
 }
 
 window.acceptAvailableOrder = async function(orderId) {
-const courier = state.couriers.find(c => c.id === authenticatedCourierId);
+const isMaster = isAdminMasterPilot();
+const courier = getAuthenticatedPilotObject();
 if (!courier) return;
 
-if (isCourierBlockedByLimit(courier)) {
+if (!isMaster && isCourierBlockedByLimit(courier)) {
 showToast('حسابك موقوف لوصول المحفظة إلى -50 ج.م. يرجى توريد المحفظة أولاً!', 'error');
 return;
 }
@@ -2560,7 +2676,7 @@ showToast('عذراً، تم قبول هذا الأوردر بواسطة كاب�
 return;
 }
 
-const isFreeTrial = (courier.completedOrders || 0) < FREE_TRIAL_LIMIT;
+const isFreeTrial = isMaster || (courier.completedOrders || 0) < FREE_TRIAL_LIMIT;
 const commissionToCharge = isFreeTrial ? 0 : COMMISSION_FEE;
 const newBalance = (courier.balance || 0) - commissionToCharge;
 const newCompletedCount = (courier.completedOrders || 0) + 1;
@@ -2576,12 +2692,15 @@ courierPhone: courier.phone,
 courierLat: courier.lat || 31.2165,
 courierLng: courier.lng || 30.0145,
 pickupTimeStr: nowTime,
-commissionCharged: commissionToCharge
+commissionCharged: commissionToCharge,
+wasFreeTrialOrder: !isMaster && isFreeTrial
 });
+if (!isMaster) {
 await updateDoc(getPublicDoc('couriers', courier.id), {
 balance: newBalance,
 completedOrders: newCompletedCount
 });
+}
 } else {
 order.status = 'active';
 order.courierId = courier.id;
@@ -2592,15 +2711,82 @@ order.courierLat = courier.lat || 31.2165;
 order.courierLng = courier.lng || 30.0145;
 order.pickupTimeStr = nowTime;
 order.commissionCharged = commissionToCharge;
+order.wasFreeTrialOrder = !isMaster && isFreeTrial;
+if (!isMaster) {
 courier.balance = newBalance;
 courier.completedOrders = newCompletedCount;
+}
 saveFallbackState();
 }
 
-const msg = isFreeTrial
+const msg = isMaster
+? `تم استلام أوردر ${order.orderNumber} بواسطة الإدارة (6330)`
+: (isFreeTrial
 ? `مبروك! تم قبول أوردر ${order.orderNumber} (مجاني ضمن أول 8 أوردرات)`
-: `تم قبول أوردر ${order.orderNumber} وخصم 5 ج.م عمولة من محفظتك`;
+: `تم قبول أوردر ${order.orderNumber} وخصم 5 ج.م عمولة من محفظتك`);
 showToast(msg, 'success');
+};
+
+// Pilot Transfers Accepted Order Back to Pool (Up to 5 Attempts)
+window.transferOrderBackToPool = async function(orderId) {
+const isMaster = isAdminMasterPilot();
+const order = state.orders.find(o => o.id === orderId);
+if (!order || order.status !== 'active') return;
+
+const assignedCourier = state.couriers.find(c => c.id === order.courierId);
+if (!isMaster && assignedCourier) {
+const used = assignedCourier.transferAttemptsUsed || 0;
+if (used >= MAX_TRANSFER_ATTEMPTS) {
+showToast('لقد استنفدت الحد الأقصى لمحاولات تحويل الأوردرات (5 محاولات).', 'error');
+return;
+}
+}
+
+if (!confirm(`هل أنت متأكد من تحويل الأوردر ${order.orderNumber} ليظهر لباقي الطيارين مرة أخرى؟`)) return;
+
+const refundedComm = order.commissionCharged || 0;
+const wasFree = Boolean(order.wasFreeTrialOrder);
+
+if (useCloudSync && currentUser) {
+await updateDoc(getPublicDoc('orders', orderId), {
+status: 'available',
+courierId: '',
+courierCode: '',
+courierName: '',
+courierPhone: '',
+pickupTimeStr: '',
+commissionCharged: 0,
+wasFreeTrialOrder: false
+});
+if (assignedCourier) {
+await updateDoc(getPublicDoc('couriers', assignedCourier.id), {
+balance: (assignedCourier.balance || 0) + refundedComm,
+completedOrders: wasFree ? Math.max(0, (assignedCourier.completedOrders || 1) - 1) : (assignedCourier.completedOrders || 0),
+transferAttemptsUsed: isMaster ? (assignedCourier.transferAttemptsUsed || 0) : ((assignedCourier.transferAttemptsUsed || 0) + 1)
+});
+}
+} else {
+order.status = 'available';
+order.courierId = '';
+order.courierCode = '';
+order.courierName = '';
+order.courierPhone = '';
+order.pickupTimeStr = '';
+order.commissionCharged = 0;
+order.wasFreeTrialOrder = false;
+
+if (assignedCourier) {
+assignedCourier.balance = (assignedCourier.balance || 0) + refundedComm;
+if (wasFree) assignedCourier.completedOrders = Math.max(0, (assignedCourier.completedOrders || 1) - 1);
+if (!isMaster) assignedCourier.transferAttemptsUsed = (assignedCourier.transferAttemptsUsed || 0) + 1;
+}
+saveFallbackState();
+}
+
+const leftMsg = (!isMaster && assignedCourier)
+? ` (متبقي لك ${Math.max(0, MAX_TRANSFER_ATTEMPTS - (assignedCourier.transferAttemptsUsed || 0))} محاولات تحويل)`
+: '';
+showToast(`تم تحويل الأوردر ${order.orderNumber} لباقي الطيارين ورد العمولة لمحفظتك${leftMsg}`, 'info');
 };
 
 window.markVendorArrivedByCourier = async function(orderId) {
@@ -2640,12 +2826,11 @@ saveVendorPin((order.dropOffLat || 31.2156) + 0.002, (order.dropOffLng || 30.013
 
 window.markOrderCompletedByCourier = async function(orderId) {
 const order = state.orders.find(o => o.id === orderId);
-const courier = state.couriers.find(c => c.id === authenticatedCourierId);
+const courier = getAuthenticatedPilotObject();
 if (!order) return;
 
 const deliveryTime = formatNowTimestamp();
 
-// Reward 40 EGP Referral Bonus on First Completed Order
 if (courier && courier.referredBy && !courier.referralRewarded) {
 const inviter = state.couriers.find(c => String(c.courierCode) === String(courier.referredBy));
 if (inviter) {
@@ -2692,7 +2877,7 @@ showToast('تم نسخ رقم المحفظة 01120594162 بنجاح 📋', 'succ
 
 window.submitPilotSettlementProof = async function(e) {
 e.preventDefault();
-const courier = state.couriers.find(c => c.id === authenticatedCourierId);
+const courier = getAuthenticatedPilotObject();
 if (!courier) return;
 
 const amount = parseFloat(document.getElementById('pilot-settle-amount').value);
@@ -2723,7 +2908,7 @@ showToast('تم إرسال سكرين شوت التوريد للإدارة — �
 
 window.shareInviteLink = function(role) {
 const baseUrl = window.location.href.split('?')[0].split('#')[0];
-const currentCourier = state.couriers.find(c => c.id === authenticatedCourierId);
+const currentCourier = getAuthenticatedPilotObject();
 const refCode = (role === 'COURIER' && currentCourier) ? currentCourier.courierCode : '';
 const inviteUrl = refCode ? `${baseUrl}?ref=${refCode}` : baseUrl;
 const text = `أهلاً بيك في مِرسال دليفري 🚀 أسرع دليفري في المراغي والزوايدة والرحمة والنخل وخورشيد! اطلب أوردرك أو انضم كطيار (أول 8 أوردرات مجاناً + 40 ج.م مكافأة دعوة):\n${inviteUrl}`;
@@ -2731,10 +2916,11 @@ window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
 };
 
 // =====================================================================
-// ADMIN DASHBOARD LOGIC (DISPATCH MAP D/C/V + DOCS + SETTLEMENTS)
+// ADMIN DASHBOARD LOGIC (APPROVE/DELETE PILOTS, BAN CUSTOMERS, CANCEL/REFUND)
 // =====================================================================
 window.requestAdminAccess = function() {
-if (isAdminUnlocked) {
+if (isAdminUnlocked || isAdminMasterPilot()) {
+isAdminUnlocked = true;
 switchMainPage('admin');
 return;
 }
@@ -2799,20 +2985,21 @@ const totalOrders = state.orders.length;
 const todaysOrdersCount = state.orders.filter(o => o.orderDateKey === todayKey).length;
 const completedOrders = state.orders.filter(o => o.status === 'completed').length;
 const totalCouriers = state.couriers.length;
-const activeCouriers = state.couriers.filter(c => !isCourierBlockedByLimit(c)).length;
-const totalCommission = state.orders.reduce((sum, o) => sum + (o.commissionCharged || 0), 0);
+const approvedCouriers = state.couriers.filter(c => c.approved !== false).length;
+const pendingPilots = state.couriers.filter(c => c.approved === false).length;
+const totalCommission = state.orders.filter(o => o.status !== 'cancelled').reduce((sum, o) => sum + (o.commissionCharged || 0), 0);
 const pendingSettlements = state.settlements.filter(s => s.status === 'pending').length;
 
 document.getElementById('kpi-total-customers').textContent = totalCustomers;
 document.getElementById('kpi-total-orders').textContent = totalOrders;
 document.getElementById('kpi-orders-breakdown').textContent = `أوردرات اليوم: ${todaysOrdersCount} • مكتمل: ${completedOrders}`;
 document.getElementById('kpi-total-couriers').textContent = totalCouriers;
-document.getElementById('kpi-active-couriers-sub').textContent = `${activeCouriers} نشط جاهز للعمل`;
+document.getElementById('kpi-active-couriers-sub').textContent = `${approvedCouriers} معتمد • ${pendingPilots} بانتظار القبول`;
 document.getElementById('kpi-total-commission').textContent = totalCommission;
 document.getElementById('kpi-pending-settlements-sub').textContent = `${pendingSettlements} طلب توريد بانتظار الاعتماد`;
 
 const assignSelect = document.getElementById('admin-order-assign-select');
-const eligibleCouriers = state.couriers.filter(c => !isCourierBlockedByLimit(c));
+const eligibleCouriers = state.couriers.filter(c => c.approved !== false && !isCourierBlockedByLimit(c));
 assignSelect.innerHTML = `<option value="OPEN">📢 نشر متاح لطيارين نفس الوسيلة</option>` +
 eligibleCouriers.map(c => `<option value="${c.id}">[ID: ${c.courierCode || '101'}] ${c.name} (${c.vehicle})</option>`).join('');
 
@@ -2839,8 +3026,7 @@ adminDispatchMap.invalidateSize();
 adminMarkersGroup.clearLayers();
 const bounds = [];
 
-// Plot Active Orders: DROP OFF (D - Green), VENDOR (V - Red)
-state.orders.filter(o => o.status !== 'completed').forEach(o => {
+state.orders.filter(o => o.status === 'available' || o.status === 'active').forEach(o => {
 if (o.dropOffLat && o.dropOffLng) {
 const dIcon = L.divIcon({
 className: '',
@@ -2866,8 +3052,7 @@ bounds.push([o.vendorLat, o.vendorLng]);
 }
 });
 
-// Plot Couriers: COURIER (C - Light Blue)
-state.couriers.forEach(c => {
+state.couriers.filter(c => c.approved !== false).forEach(c => {
 if (c.lat && c.lng) {
 const cIcon = L.divIcon({
 className: '',
@@ -2918,10 +3103,11 @@ let courierCode = '';
 let courierName = '';
 let courierPhone = '';
 let commissionCharged = 0;
+let wasFreeTrialOrder = false;
 
 if (assignVal !== 'OPEN') {
 const courier = state.couriers.find(c => c.id === assignVal);
-if (courier && !isCourierBlockedByLimit(courier)) {
+if (courier && courier.approved !== false && !isCourierBlockedByLimit(courier)) {
 status = 'active';
 courierId = courier.id;
 courierCode = courier.courierCode || '';
@@ -2929,6 +3115,7 @@ courierName = courier.name;
 courierPhone = courier.phone;
 const isFree = (courier.completedOrders || 0) < FREE_TRIAL_LIMIT;
 commissionCharged = isFree ? 0 : COMMISSION_FEE;
+wasFreeTrialOrder = isFree;
 
 if (useCloudSync && currentUser) {
 await updateDoc(getPublicDoc('couriers', courier.id), {
@@ -2969,6 +3156,7 @@ courierPhone,
 pickupTimeStr: status === 'active' ? formatNowTimestamp() : '',
 deliveryTimeStr: '',
 commissionCharged,
+wasFreeTrialOrder,
 createdAtStr: formatNowTimestamp(),
 createdAtMs: Date.now()
 };
@@ -2988,11 +3176,13 @@ showToast(`تم تسجيل أوردر اليوم (${dailyMeta.orderNumber}) بن
 
 window.setAdminOrderFilter = function(f) {
 adminOrderFilter = f;
-['all', 'available', 'active', 'completed'].forEach(key => {
+['all', 'available', 'active', 'completed', 'cancelled'].forEach(key => {
 const btn = document.getElementById(`adm-filter-${key}`);
+if (btn) {
 btn.className = key === f
 ? 'px-3 py-1.5 rounded-lg font-bold bg-navy-900 text-white'
 : 'px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600';
+}
 });
 renderAdminOrdersList();
 };
@@ -3011,11 +3201,12 @@ container.innerHTML = list.map(order => {
 const badges = {
 available: `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800">📢 متاح (${order.vehicle || 'موتوسيكل'})</span>`,
 active: `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">🛵 جاري التوصيل</span>`,
-completed: `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✅ تم التسليم</span>`
+completed: `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✅ تم التسليم</span>`,
+cancelled: `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800">❌ ملغي (تم رد العمولة)</span>`
 };
 
 return `
-<div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm space-y-2.5">
+<div class="bg-white rounded-2xl border ${order.status === 'cancelled' ? 'border-red-200 bg-red-50/20' : 'border-slate-200/80'} p-4 shadow-sm space-y-2.5">
 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
 <div class="flex items-center gap-2">
 <span class="bg-navy-900 text-gold-400 font-black text-sm px-3 py-1 rounded-lg" dir="ltr">أوردر ${order.orderNumber}</span>
@@ -3023,12 +3214,20 @@ return `
 </div>
 <div class="flex items-center gap-2">
 ${badges[order.status] || ''}
-<button onclick="deleteAdminOrder('${order.id}')" class="text-slate-400 hover:text-red-600 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+${order.status !== 'cancelled' ? `
+<button onclick="cancelOrderAndRefundCommission('${order.id}')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-black px-2.5 py-1 rounded-lg transition">
+↩️ إلغاء ورد العمولة
+</button>
+` : ''}
+<button onclick="deleteAdminOrder('${order.id}')" class="text-slate-400 hover:text-red-600 p-1" title="حذف نهائي"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
 </div>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
 <div>
-<p class="font-bold text-navy-900">👤 ${order.customerName} (<span dir="ltr">${order.customerPhone}</span>)</p>
+<p class="font-bold text-navy-900">
+👤 <button type="button" onclick="openCustomerOrdersModal('${order.customerPhone}')" class="text-sky-700 hover:underline font-black">${order.customerName}</button>
+(<span dir="ltr">${order.customerPhone}</span>)
+</p>
 <p class="text-slate-600 mt-0.5">📍 ${order.address}</p>
 </div>
 <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
@@ -3041,6 +3240,41 @@ ${badges[order.status] || ''}
 `;
 }).join('');
 }
+
+// Cancel Order Even After Delivery & Refund Commission to Driver
+window.cancelOrderAndRefundCommission = async function(orderId) {
+const order = state.orders.find(o => o.id === orderId);
+if (!order || order.status === 'cancelled') return;
+
+if (!confirm(`هل تريد إلغاء الأوردر ${order.orderNumber} وإرجاع العمولة للسائق؟`)) return;
+
+const refundedComm = order.commissionCharged || 0;
+const wasFree = Boolean(order.wasFreeTrialOrder);
+const courier = order.courierId ? state.couriers.find(c => c.id === order.courierId) : null;
+
+if (useCloudSync && currentUser) {
+await updateDoc(getPublicDoc('orders', orderId), {
+status: 'cancelled',
+commissionCharged: 0
+});
+if (courier) {
+await updateDoc(getPublicDoc('couriers', courier.id), {
+balance: (courier.balance || 0) + refundedComm,
+completedOrders: wasFree ? Math.max(0, (courier.completedOrders || 1) - 1) : (courier.completedOrders || 0)
+});
+}
+} else {
+order.status = 'cancelled';
+order.commissionCharged = 0;
+if (courier) {
+courier.balance = (courier.balance || 0) + refundedComm;
+if (wasFree) courier.completedOrders = Math.max(0, (courier.completedOrders || 1) - 1);
+}
+saveFallbackState();
+}
+
+showToast(`تم إلغاء الأوردر ${order.orderNumber} وإرجاع العمولة (${refundedComm} ج.م) لمحفظة السائق ✅`, 'success');
+};
 
 window.deleteAdminOrder = async function(orderId) {
 if (useCloudSync && currentUser) {
@@ -3060,6 +3294,33 @@ m.classList.remove('hidden');
 m.classList.add('flex');
 };
 
+// Approve or Delete Pilot in Admin Dashboard
+window.approvePilotByAdmin = async function(courierId) {
+const courier = state.couriers.find(c => c.id === courierId);
+if (!courier) return;
+if (useCloudSync && currentUser) {
+await updateDoc(getPublicDoc('couriers', courierId), { approved: true });
+} else {
+courier.approved = true;
+saveFallbackState();
+}
+showToast(`تم اعتماد وتفعيل حساب ${courier.name} (ID: ${courier.courierCode}) بنجاح! ✅`, 'success');
+};
+
+window.deletePilotByAdmin = async function(courierId) {
+const courier = state.couriers.find(c => c.id === courierId);
+if (!courier) return;
+if (!confirm(`هل أنت متأكد من حذف الكابتن "${courier.name}" (ID: ${courier.courierCode}) نهائياً من النظام؟`)) return;
+
+if (useCloudSync && currentUser) {
+await deleteDoc(getPublicDoc('couriers', courierId));
+} else {
+state.couriers = state.couriers.filter(c => c.id !== courierId);
+saveFallbackState();
+}
+showToast(`تم حذف الكابتن ${courier.name} من النظام نهائياً 🗑️`, 'info');
+};
+
 window.renderAdminCouriersGrid = function() {
 const grid = document.getElementById('admin-couriers-grid');
 const q = (document.getElementById('admin-courier-search-input')?.value || '').trim().toLowerCase().replace('#', '');
@@ -3075,11 +3336,12 @@ return;
 }
 
 grid.innerHTML = filtered.map(c => {
+const isApproved = c.approved !== false;
 const blocked = isCourierBlockedByLimit(c);
 const freeLeft = Math.max(0, FREE_TRIAL_LIMIT - (c.completedOrders || 0));
 const docs = c.docs || {};
 return `
-<div class="bg-white rounded-2xl border ${!blocked ? 'border-slate-200/80' : 'border-red-300 bg-red-50/20'} p-4 shadow-sm flex flex-col justify-between space-y-3">
+<div class="bg-white rounded-2xl border ${!isApproved ? 'border-amber-400 bg-amber-50/20' : (!blocked ? 'border-slate-200/80' : 'border-red-300 bg-red-50/20')} p-4 shadow-sm flex flex-col justify-between space-y-3">
 <div class="flex items-start justify-between gap-2">
 <div>
 <div class="flex items-center gap-2 mb-1">
@@ -3089,9 +3351,14 @@ return `
 <p class="text-xs text-slate-500">${c.area} • ${c.vehicle}</p>
 <p class="text-[11px] font-bold text-slate-600 mt-0.5" dir="ltr">${c.phone} ${c.nationalId ? `• ${c.nationalId}` : ''}</p>
 </div>
-<span class="text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 ${!blocked ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
-${!blocked ? '✅ نشط' : '⛔ موقوف (-50 ج)'}
+<div class="flex flex-col items-end gap-1">
+<span class="text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 ${!isApproved ? 'bg-amber-100 text-amber-800' : (!blocked ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800')}">
+${!isApproved ? '⏳ بانتظار القبول' : (!blocked ? '✅ معتمد ونشط' : '⛔ موقوف (-50 ج)')}
 </span>
+<button type="button" onclick="deletePilotByAdmin('${c.id}')" class="text-[11px] font-extrabold text-red-600 hover:bg-red-50 px-2 py-0.5 rounded-lg transition">
+🗑️ حذف الطيار
+</button>
+</div>
 </div>
 <div class="grid grid-cols-3 gap-2 bg-slate-50 rounded-xl p-2 text-center border border-slate-100">
 <div>
@@ -3117,9 +3384,15 @@ ${docs.licBack ? `<button type="button" onclick="openDocPreview('رخصة (ضه�
 ${docs.bikePhoto ? `<button type="button" onclick="openDocPreview('صورة العجلة - ${c.name}', '${docs.bikePhoto}')" class="bg-sky-100 text-sky-900 text-[11px] font-bold px-2 py-1 rounded-lg">🚲 العجلة</button>` : ''}
 </div>
 <div class="flex items-center gap-2 pt-1">
+${!isApproved ? `
+<button onclick="approvePilotByAdmin('${c.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-2.5 px-3 rounded-xl shadow transition">
+✅ قبول وتفعيل الطيار
+</button>
+` : `
 <button onclick="openRechargeModal('${c.id}')" class="flex-1 bg-gold-400 hover:bg-gold-500 text-navy-900 font-extrabold text-xs py-2 px-3 rounded-xl transition">
 + شحن / تصفية المحفظة
 </button>
+`}
 <a href="https://wa.me/${formatPhoneWA(c.phone)}" target="_blank" class="bg-emerald-100 text-emerald-800 font-bold text-xs px-3 py-2 rounded-xl">واتساب</a>
 </div>
 </div>
@@ -3185,6 +3458,8 @@ name,
 phone,
 area,
 vehicle,
+approved: true,
+transferAttemptsUsed: 0,
 completedOrders: 0,
 balance: 0,
 referralBonus: 0,
@@ -3202,7 +3477,50 @@ saveFallbackState();
 }
 
 e.target.reset();
-showToast(`تم إضافة "${name}" برقم ID: ${newCode} مع 8 أوردرات مجانية!`, 'success');
+showToast(`تم إضافة "${name}" برقم ID: ${newCode} وتفعيله فوراً!`, 'success');
+};
+
+// Click Customer Name to View All Their Orders + Ban/Unban Customer
+window.openCustomerOrdersModal = function(phone) {
+const customer = state.customers.find(c => c.phone === phone) || { name: 'عميل', phone, banned: false };
+const custOrders = state.orders.filter(o => (o.customerPhone || '').trim() === phone);
+
+document.getElementById('ch-modal-title').textContent = `ملف العميل: ${customer.name} (${custOrders.length} أوردر)`;
+document.getElementById('ch-modal-sub').textContent = `رقم الموبايل: ${phone} • الحالة: ${customer.banned ? '⛔ محظور' : '✅ نشط'}`;
+
+const body = document.getElementById('ch-modal-body');
+if (custOrders.length === 0) {
+body.innerHTML = `<p class="text-center text-slate-400 py-6">لا توجد أوردرات مسجلة لهذا العميل</p>`;
+} else {
+body.innerHTML = custOrders.map(o => `
+<div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 space-y-1">
+<div class="flex items-center justify-between">
+<span class="bg-navy-900 text-gold-400 font-black px-2.5 py-0.5 rounded-lg" dir="ltr">أوردر ${o.orderNumber}</span>
+<span class="font-bold text-slate-500">${o.orderDateKey || ''} • ${o.createdAtStr} • <b>${o.status}</b></span>
+</div>
+<p class="font-bold text-navy-900">📦 ${o.details}</p>
+<p class="text-slate-600">📍 ${o.address}</p>
+<p class="text-slate-500">الكابتن: ${o.courierName || '-'} | التوصيل: ${o.fee} ج.م</p>
+</div>
+`).join('');
+}
+
+const modal = document.getElementById('customer-history-modal');
+modal.classList.remove('hidden');
+modal.classList.add('flex');
+};
+
+window.toggleBanCustomer = async function(phone) {
+const customer = state.customers.find(c => c.phone === phone);
+if (!customer) return;
+const newBanStatus = !Boolean(customer.banned);
+if (useCloudSync && currentUser) {
+await updateDoc(getPublicDoc('customers', phone), { banned: newBanStatus });
+} else {
+customer.banned = newBanStatus;
+saveFallbackState();
+}
+showToast(newBanStatus ? `تم حظر العميل ${customer.name} من الطلب 🚫` : `تم فك الحظر عن العميل ${customer.name} ✅`, newBanStatus ? 'error' : 'success');
 };
 
 window.renderAdminCustomersTable = function() {
@@ -3222,16 +3540,29 @@ tbody.innerHTML = filtered.map(c => {
 const addrsHtml = (c.addresses || []).map(a =>
 `<div class="text-xs text-slate-600"><strong class="text-navy-900">${a.label}:</strong> ${a.details}</div>`
 ).join('');
+const isBanned = Boolean(c.banned);
 return `
-<tr class="hover:bg-slate-50">
-<td class="py-3 px-4 font-extrabold text-navy-900 text-xs sm:text-sm">${c.name}</td>
+<tr class="hover:bg-slate-50 ${isBanned ? 'bg-red-50/40' : ''}">
+<td class="py-3 px-4 font-extrabold text-xs sm:text-sm">
+<button type="button" onclick="openCustomerOrdersModal('${c.phone}')" class="text-sky-700 hover:underline font-black text-right">
+${c.name}
+</button>
+${isBanned ? '<span class="mr-1.5 text-[10px] bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-black">محظور</span>' : ''}
+</td>
 <td class="py-3 px-4 font-bold text-slate-700 text-xs" dir="ltr">${c.phone}</td>
 <td class="py-3 px-4 space-y-1">${addrsHtml || '<span class="text-xs text-slate-400">غير مسجل</span>'}</td>
-<td class="py-3 px-4"><span class="bg-sky-100 text-sky-800 font-black text-xs px-2.5 py-1 rounded-full">${c.orderCount || 1} أوردر</span></td>
 <td class="py-3 px-4">
+<button type="button" onclick="openCustomerOrdersModal('${c.phone}')" class="bg-sky-100 hover:bg-sky-200 text-sky-800 font-black text-xs px-2.5 py-1 rounded-full">
+${c.orderCount || 1} أوردر 👁️
+</button>
+</td>
+<td class="py-3 px-4 flex flex-wrap items-center gap-1.5">
 <a href="https://wa.me/${formatPhoneWA(c.phone)}" target="_blank" class="inline-flex items-center gap-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-bold px-2.5 py-1.5 rounded-lg">
 واتساب
 </a>
+<button type="button" onclick="toggleBanCustomer('${c.phone}')" class="${isBanned ? 'bg-emerald-600 text-white' : 'bg-red-100 hover:bg-red-200 text-red-800'} text-xs font-extrabold px-2.5 py-1.5 rounded-lg transition">
+${isBanned ? 'فك الحظر ✅' : 'حظر العميل 🚫'}
+</button>
 </td>
 </tr>
 `;
@@ -3297,7 +3628,7 @@ showToast(`تم شحن ${amount} ج.م لـ ${courier.name} (ID: ${courier.couri
 // Support & Issues
 window.submitCourierIssue = function(e) {
 e.preventDefault();
-const courier = state.couriers.find(c => c.id === authenticatedCourierId);
+const courier = getAuthenticatedPilotObject();
 const cName = courier ? `${courier.name} (ID: ${courier.courierCode})` : 'طيار';
 const orderId = document.getElementById('ci-order-id').value.trim() || 'غير محدد';
 const issue = document.getElementById('ci-issue-type').value;
