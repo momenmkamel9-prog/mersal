@@ -86,7 +86,7 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- Customer Profile & Orders History Modal (Opens when clicking Customer Name in Admin) -->
+<!-- Customer Profile & Orders History Modal -->
 <div id="customer-history-modal" onclick="this.classList.add('hidden'); this.classList.remove('flex')" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
 <div class="bg-white rounded-3xl overflow-hidden shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col" onclick="event.stopPropagation()">
 <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
@@ -97,6 +97,31 @@ font-size: 14px;
 <button onclick="document.getElementById('customer-history-modal').classList.add('hidden'); document.getElementById('customer-history-modal').classList.remove('flex')" class="text-slate-300 hover:text-white font-bold text-lg">✕</button>
 </div>
 <div id="ch-modal-body" class="p-6 overflow-y-auto space-y-3 text-xs"></div>
+</div>
+</div>
+
+<!-- Rating Modal (Mutual Rating: Customer <-> Pilot) -->
+<div id="rating-modal" onclick="this.classList.add('hidden'); this.classList.remove('flex')" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+<div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 border border-slate-100 text-center space-y-4" onclick="event.stopPropagation()">
+<div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
+<i data-lucide="star" class="w-7 h-7"></i>
+</div>
+<div>
+<h3 id="rating-modal-title" class="text-lg font-black text-navy-900">تقييم الخدمة</h3>
+<p id="rating-modal-sub" class="text-xs text-slate-500 mt-1">اختر التقييم من 1 إلى 5 نجوم</p>
+</div>
+<div class="flex items-center justify-center gap-2 text-2xl" id="rating-stars-row">
+<button type="button" onclick="selectRatingStar(1)" class="r-star px-2 py-1 rounded-xl border border-slate-200 hover:bg-amber-50">1 ⭐</button>
+<button type="button" onclick="selectRatingStar(2)" class="r-star px-2 py-1 rounded-xl border border-slate-200 hover:bg-amber-50">2 ⭐</button>
+<button type="button" onclick="selectRatingStar(3)" class="r-star px-2 py-1 rounded-xl border border-slate-200 hover:bg-amber-50">3 ⭐</button>
+<button type="button" onclick="selectRatingStar(4)" class="r-star px-2 py-1 rounded-xl border border-slate-200 hover:bg-amber-50">4 ⭐</button>
+<button type="button" onclick="selectRatingStar(5)" class="r-star px-2 py-1 rounded-xl border-2 border-amber-400 bg-amber-50 font-black">5 ⭐</button>
+</div>
+<input type="text" id="rating-note-input" placeholder="ملاحظة اختيارية (مثال: سريع ومحترم)..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs outline-none">
+<div class="flex gap-2">
+<button type="button" onclick="document.getElementById('rating-modal').classList.add('hidden'); document.getElementById('rating-modal').classList.remove('flex')" class="flex-1 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100">إلغاء</button>
+<button type="button" onclick="submitRatingAction()" class="flex-1 py-2.5 rounded-xl text-xs font-black text-navy-900 bg-gold-400 hover:bg-gold-500 shadow">تأكيد التقييم</button>
+</div>
 </div>
 </div>
 
@@ -119,7 +144,7 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- Wallet Recharge Modal (With Instant Search by ID or Phone) -->
+<!-- Wallet Recharge Modal -->
 <div id="recharge-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
 <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-100">
 <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
@@ -170,7 +195,7 @@ font-size: 14px;
 </div>
 
 <!-- ========================================================================= -->
-<!-- TOP NAVIGATION HEADER (EXACT ORIGINAL DESIGN + WHATSAPP ICON ONLY) -->
+<!-- TOP NAVIGATION HEADER (EXACT ORIGINAL DESIGN + MART TAB) -->
 <!-- ========================================================================= -->
 <header id="main-top-header" class="bg-navy-900 text-white shadow-lg sticky top-0 z-40 border-b border-navy-800">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -186,28 +211,36 @@ font-size: 14px;
 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-ring"></span> متصل لحظياً
 </span>
 </div>
-<p class="text-[11px] sm:text-xs text-slate-300">أسرع دليفري في منطقتنا</p>
+<p class="text-[11px] sm:text-xs text-slate-300">أسرع دليفري ومارت في منطقتنا</p>
 </div>
 </div>
 
-<!-- 3 Customer Navigation Tabs -->
+<!-- Customer Navigation Tabs -->
 <nav id="customer-nav-bar" class="flex items-center gap-1.5 bg-navy-800/90 p-1.5 rounded-2xl border border-slate-700/70 overflow-x-auto max-w-full order-3 lg:order-2 w-full lg:w-auto justify-between sm:justify-center">
-<button onclick="switchMainPage('customer')" id="nav-page-customer" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 bg-gold-400 text-navy-900 shadow-sm shrink-0">
-<i data-lucide="shopping-bag" class="w-4 h-4"></i>
-<span>الرئيسية (للعملاء)</span>
+<button onclick="switchMainPage('customer')" id="nav-page-customer" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-gold-400 text-navy-900 shadow-sm shrink-0">
+<i data-lucide="home" class="w-4 h-4"></i>
+<span>الرئيسية</span>
 </button>
-<button onclick="switchMainPage('myorders')" id="nav-page-myorders" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-navy-700/70 transition flex items-center gap-2 shrink-0">
+<button onclick="switchMainPage('mart')" id="nav-page-mart" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-navy-700/70 transition flex items-center gap-1.5 shrink-0">
+<i data-lucide="shopping-cart" class="w-4 h-4 text-emerald-400"></i>
+<span>مِرسال مارت</span>
+<span id="nav-mart-cart-badge" class="hidden bg-emerald-500 text-navy-950 text-[10px] font-black px-1.5 rounded-full">0</span>
+</button>
+<button onclick="switchMainPage('myorders')" id="nav-page-myorders" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-navy-700/70 transition flex items-center gap-1.5 shrink-0">
 <i data-lucide="receipt" class="w-4 h-4 text-gold-400"></i>
 <span>طلباتي السابقة</span>
 </button>
-<button onclick="switchMainPage('support')" id="nav-page-support" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-navy-700/70 transition flex items-center gap-2 shrink-0">
+<button onclick="switchMainPage('support')" id="nav-page-support" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-navy-700/70 transition flex items-center gap-1.5 shrink-0">
 <i data-lucide="headphones" class="w-4 h-4 text-sky-400"></i>
-<span>دعم العملاء</span>
+<span>الدعم</span>
 </button>
 </nav>
 
-<!-- Right Actions: PWA Install + Direct WhatsApp Icon Only (Number Hidden) -->
+<!-- Right Actions: Sound Toggle + PWA Install + Direct WhatsApp Icon Only -->
 <div class="flex items-center gap-2 order-2 lg:order-3">
+<button id="sound-toggle-btn" onclick="toggleAudioAlerts()" title="تفعيل/إيقاف التنبيهات الصوتية" class="bg-navy-800 hover:bg-navy-700 text-gold-400 border border-slate-700 p-2.5 rounded-xl transition flex items-center justify-center">
+<i data-lucide="volume-2" class="w-4 h-4"></i>
+</button>
 <button id="pwa-install-btn" onclick="triggerPWAInstall()" class="hidden bg-navy-800 hover:bg-navy-700 text-gold-400 border border-gold-400/40 font-extrabold text-xs px-3 py-2.5 rounded-xl shadow transition items-center gap-1.5">
 <i data-lucide="download" class="w-4 h-4"></i>
 <span class="hidden sm:inline">تثبيت التطبيق</span>
@@ -233,7 +266,6 @@ font-size: 14px;
 <span class="text-xs font-black text-navy-900">انضم لفريق مِرسال</span>
 </div>
 
-<!-- Form Header Banner -->
 <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-slate-200">
 <div class="h-3.5 bg-gradient-to-l from-gold-400 via-amber-500 to-navy-900"></div>
 <div class="p-6 sm:p-8 space-y-3">
@@ -255,17 +287,16 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- Registration Form Card -->
 <div id="standalone-form-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200">
 <form id="standalone-courier-form" onsubmit="handleStandaloneCourierRegistration(event)" class="space-y-5">
 <div>
 <label class="block text-sm font-extrabold text-navy-900 mb-1.5">الاسم بالكامل (ثلاثي) <span class="text-red-500">*</span></label>
-<input type="text" id="st-reg-name" required placeholder="اكتب اسمك الثلاثي هنا" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-semibold focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none">
+<input type="text" id="st-reg-name" required placeholder="اكتب اسمك الثلاثي هنا" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-semibold focus:border-navy-900 outline-none">
 </div>
 
 <div>
 <label class="block text-sm font-extrabold text-navy-900 mb-1.5">رقم الموبايل (واتساب) <span class="text-red-500">*</span></label>
-<input type="tel" id="st-reg-phone" required placeholder="01xxxxxxxxx" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold text-left focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none" dir="ltr">
+<input type="tel" id="st-reg-phone" required placeholder="01xxxxxxxxx" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold text-left focus:border-navy-900 outline-none" dir="ltr">
 </div>
 
 <div>
@@ -279,19 +310,18 @@ font-size: 14px;
 
 <div>
 <label class="block text-sm font-extrabold text-navy-900 mb-1.5">المنطقة السكنية / الشارع <span class="text-red-500">*</span></label>
-<input type="text" id="st-reg-area" required placeholder="مثال: المراغي / الزوايدة / الرحمة / النخل / خورشيد" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-semibold focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none">
+<input type="text" id="st-reg-area" required placeholder="مثال: المراغي / الزوايدة / الرحمة / النخل / خورشيد" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-semibold focus:border-navy-900 outline-none">
 </div>
 
 <div>
 <label class="block text-sm font-extrabold text-navy-900 mb-1.5">الرقم القومي (14 رقم للتوثيق والأمان) <span class="text-red-500">*</span></label>
-<input type="text" id="st-reg-nid" required maxlength="14" minlength="14" inputmode="numeric" placeholder="اكتب الـ 14 رقم الموجودين في البطاقة" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold text-left focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none" dir="ltr">
+<input type="text" id="st-reg-nid" required maxlength="14" minlength="14" inputmode="numeric" placeholder="اكتب الـ 14 رقم الموجودين في البطاقة" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold text-left focus:border-navy-900 outline-none" dir="ltr">
 </div>
 
-<!-- Mandatory Document Uploads -->
 <div class="border-t border-slate-100 pt-4 space-y-3">
 <h4 class="text-xs sm:text-sm font-black text-navy-900 flex items-center gap-1.5">
 <i data-lucide="camera" class="w-4 h-4 text-amber-600"></i>
-<span>صور الإثبات والتوثيق (تظهر للإدارة فقط):</span>
+<span>صور الإثبات والتوثيق (تُضغط تلقائياً وتظهر للإدارة فقط):</span>
 </h4>
 
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -305,7 +335,6 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- Motorcycle Docs -->
 <div id="st-docs-motorcycle" class="space-y-3">
 <div class="bg-amber-50/60 p-3 rounded-2xl border border-dashed border-amber-300">
 <label class="block text-xs font-extrabold text-navy-900 mb-1">صورة الموتوسيكل (المكنة) <span class="text-red-500">*</span></label>
@@ -323,7 +352,6 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- Bicycle Docs -->
 <div id="st-docs-bicycle" class="hidden">
 <div class="bg-sky-50/60 p-3 rounded-2xl border border-dashed border-sky-300">
 <label class="block text-xs font-extrabold text-navy-900 mb-1">صورة العجلة <span class="text-red-500">*</span></label>
@@ -332,7 +360,6 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- Optional Referral Code -->
 <div>
 <label class="block text-xs font-bold text-slate-600 mb-1">كود دعوة الكابتن اللي دعاك (اختياري — يكسب 40 ج.م)</label>
 <input type="text" id="st-reg-ref" placeholder="مثال: 101" class="w-full rounded-2xl border border-slate-300 px-4 py-2.5 text-xs font-bold text-left outline-none" dir="ltr">
@@ -345,7 +372,6 @@ font-size: 14px;
 </form>
 </div>
 
-<!-- Pending Admin Approval Card -->
 <div id="standalone-success-card" class="hidden bg-white rounded-3xl overflow-hidden shadow-xl border-2 border-amber-400">
 <div class="h-3.5 bg-amber-400"></div>
 <div class="p-6 sm:p-8 text-center space-y-5">
@@ -377,11 +403,11 @@ font-size: 14px;
 </section>
 
 <!-- ========================================================================= -->
-<!-- PAGE 1: CUSTOMER PORTAL & ORDER NOW (4 LARGE CARDS ON HOME SCREEN) -->
+<!-- PAGE 1: CUSTOMER PORTAL & ORDER NOW (SAME DESIGN + MERSAL MART CARD) -->
 <!-- ========================================================================= -->
 <main id="page-customer" class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
 
-<!-- Live Active Order Tracker for the Current Customer -->
+<!-- Live Active Order Tracker -->
 <div id="customer-live-tracker" class="hidden bg-gradient-to-l from-emerald-950 via-navy-900 to-navy-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl border-2 border-gold-400/70">
 <div class="flex flex-wrap items-center justify-between gap-4">
 <div class="flex items-center gap-4">
@@ -413,7 +439,7 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- STEP 0: 4 LARGE CHOICE CARDS (2x2 GRID) -->
+<!-- STEP 0: HOME CHOICE CARDS -->
 <div id="customer-choice-screen" class="space-y-5 py-2 sm:py-5">
 <div class="text-center space-y-1.5">
 <span class="inline-flex items-center gap-1.5 bg-navy-900 text-gold-400 px-3.5 py-1 rounded-full text-xs font-extrabold shadow-sm">
@@ -424,8 +450,8 @@ font-size: 14px;
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-<!-- Card 1: Order Now (Gold) -->
-<button type="button" onclick="openCustomerStep('order')" class="group text-right bg-gradient-to-br from-gold-400 via-amber-400 to-gold-500 hover:from-gold-500 hover:to-amber-500 text-navy-900 rounded-3xl p-7 sm:p-8 shadow-xl border-2 border-gold-500 transition-all duration-300 flex flex-col justify-between min-h-[240px] relative overflow-hidden">
+<!-- Card 1: Order Delivery Now -->
+<button type="button" onclick="openCustomerStep('order')" class="group text-right bg-gradient-to-br from-gold-400 via-amber-400 to-gold-500 hover:from-gold-500 hover:to-amber-500 text-navy-900 rounded-3xl p-7 sm:p-8 shadow-xl border-2 border-gold-500 transition-all duration-300 flex flex-col justify-between min-h-[235px] relative overflow-hidden">
 <div class="absolute -left-10 -bottom-10 w-44 h-44 bg-white/25 rounded-full blur-2xl group-hover:bg-white/35 transition"></div>
 <div class="flex items-center justify-between w-full relative z-10">
 <div class="w-15 h-15 p-3.5 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center shadow-md group-hover:scale-110 transition">
@@ -447,8 +473,31 @@ font-size: 14px;
 </div>
 </button>
 
-<!-- Card 2: Who is Mersal Delivery? (Navy) -->
-<button type="button" onclick="openCustomerStep('about')" class="group text-right bg-gradient-to-br from-navy-900 via-navy-800 to-slate-900 hover:from-navy-800 hover:to-navy-900 text-white rounded-3xl p-7 sm:p-8 shadow-xl border-2 border-navy-800 hover:border-gold-400 transition-all duration-300 flex flex-col justify-between min-h-[240px] relative overflow-hidden">
+<!-- Card 2: Mersal Mart (Shop Market Items with Photos!) -->
+<button type="button" onclick="switchMainPage('mart')" class="group text-right bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 hover:from-emerald-600 hover:to-teal-800 text-white rounded-3xl p-7 sm:p-8 shadow-xl border-2 border-emerald-400 transition-all duration-300 flex flex-col justify-between min-h-[235px] relative overflow-hidden">
+<div class="absolute -left-10 -bottom-10 w-44 h-44 bg-white/15 rounded-full blur-2xl group-hover:bg-white/25 transition"></div>
+<div class="flex items-center justify-between w-full relative z-10">
+<div class="w-15 h-15 p-3.5 rounded-2xl bg-navy-900 text-emerald-400 flex items-center justify-center shadow-md group-hover:scale-110 transition">
+<i data-lucide="shopping-cart" class="w-7 h-7"></i>
+</div>
+<span class="bg-navy-900 text-gold-400 text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">تسوق بالصور 🛒</span>
+</div>
+<div class="space-y-2 mt-5 relative z-10">
+<h3 class="text-2xl sm:text-3xl font-black leading-snug text-white">
+مِرسال مارت <span class="text-gold-300 text-lg font-extrabold">| Mersal Mart</span>
+</h3>
+<p class="text-xs sm:text-sm text-emerald-50 font-bold leading-relaxed">
+اختار طلبات السوبر ماركت، الألبان، الخضار، والصيدلية بالصور والأسعار واضحة وأضفها للسلة بضغطة واحدة!
+</p>
+</div>
+<div class="pt-4 mt-2 flex items-center gap-2 text-gold-300 font-black text-sm relative z-10">
+<span>ادخل مِرسال مارت واختار طلباتك</span>
+<i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition"></i>
+</div>
+</button>
+
+<!-- Card 3: Who is Mersal Delivery? -->
+<button type="button" onclick="openCustomerStep('about')" class="group text-right bg-gradient-to-br from-navy-900 via-navy-800 to-slate-900 hover:from-navy-800 hover:to-navy-900 text-white rounded-3xl p-7 sm:p-8 shadow-xl border-2 border-navy-800 hover:border-gold-400 transition-all duration-300 flex flex-col justify-between min-h-[235px] relative overflow-hidden">
 <div class="absolute -left-10 -bottom-10 w-44 h-44 bg-gold-400/10 rounded-full blur-2xl group-hover:bg-gold-400/20 transition"></div>
 <div class="flex items-center justify-between w-full relative z-10">
 <div class="w-15 h-15 p-3.5 rounded-2xl bg-gold-400/15 border border-gold-400/30 text-gold-400 flex items-center justify-center group-hover:scale-110 transition">
@@ -470,52 +519,33 @@ font-size: 14px;
 </div>
 </button>
 
-<!-- Card 3: Join Our Team (New Couriers Registration) -->
-<button type="button" onclick="openStandaloneRegisterView()" class="group text-right bg-white hover:bg-amber-50/40 text-navy-900 rounded-3xl p-7 sm:p-8 shadow-xl border-2 border-gold-400/80 hover:border-gold-500 transition-all duration-300 flex flex-col justify-between min-h-[240px] relative overflow-hidden">
-<div class="flex items-center justify-between w-full relative z-10">
-<div class="w-15 h-15 p-3.5 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center group-hover:scale-110 transition">
-<i data-lucide="user-plus" class="w-7 h-7"></i>
+<!-- Card 4: Join Our Team & Pilots Area Combined Split -->
+<div class="grid grid-cols-1 gap-4">
+<button type="button" onclick="openStandaloneRegisterView()" class="group text-right bg-white hover:bg-amber-50/40 text-navy-900 rounded-3xl p-5 shadow-lg border-2 border-gold-400/80 hover:border-gold-500 transition flex items-center justify-between gap-4">
+<div>
+<span class="bg-emerald-100 text-emerald-800 text-[11px] font-black px-2.5 py-0.5 rounded-full">8 أوردرات مجاني 🎁</span>
+<h3 class="text-lg font-black text-navy-900 mt-1">زوّد دخلك.. <span class="text-gold-600">انضم لفريقنا</span></h3>
+<p class="text-xs text-slate-500 font-semibold">سجّل بياناتك وارفع صورك لبدء العمل كطيار</p>
 </div>
-<span class="bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1.5 rounded-full">تفعيل بعد المراجعة + 8 مجاني 🎁</span>
-</div>
-<div class="space-y-2 mt-5 relative z-10">
-<h3 class="text-xl sm:text-2xl font-black leading-snug text-navy-900">
-زوّد دخلك مع مِرسال.. <span class="text-gold-600">انضم لفريقنا</span>
-</h3>
-<p class="text-xs sm:text-sm text-slate-600 font-semibold leading-relaxed">
-معاك موتوسيكل، عجلة، أو على رجلك؟ سجّل بياناتك في دقيقة، وبعد اعتماد الإدارة لبياناتك هتشتغل أول 8 أوردرات بدون أي عمولة!
-</p>
-</div>
-<div class="pt-4 mt-2 flex items-center gap-2 text-amber-600 font-black text-sm relative z-10">
-<span>ابدأ التسجيل الآن</span>
-<i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition"></i>
+<div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+<i data-lucide="user-plus" class="w-5 h-5"></i>
 </div>
 </button>
 
-<!-- Card 4: Pilots Area (Open Shift) -->
-<button type="button" onclick="switchMainPage('courier')" class="group text-right bg-gradient-to-br from-navy-950 via-navy-900 to-slate-900 hover:from-navy-900 hover:to-navy-800 text-white rounded-3xl p-7 sm:p-8 shadow-xl border-2 border-emerald-500/40 hover:border-emerald-400 transition-all duration-300 flex flex-col justify-between min-h-[240px] relative overflow-hidden">
-<div class="flex items-center justify-between w-full relative z-10">
-<div class="w-15 h-15 p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center group-hover:scale-110 transition">
-<i data-lucide="send" class="w-7 h-7"></i>
+<button type="button" onclick="switchMainPage('courier')" class="group text-right bg-navy-950 hover:bg-navy-900 text-white rounded-3xl p-5 shadow-lg border-2 border-emerald-500/40 hover:border-emerald-400 transition flex items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-extrabold text-emerald-400">للطيارين المسجلين 🏍️</span>
+<span id="home-available-orders-badge" class="bg-emerald-500 text-navy-950 font-black px-2 py-0.2 rounded-full text-[11px]">0</span>
 </div>
-<span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-extrabold px-3 py-1.5 rounded-full flex items-center gap-1.5">
-<span>للطيارين المسجلين 🏍️</span>
-<span id="home-available-orders-badge" class="bg-emerald-500 text-navy-950 font-black px-1.5 py-0.2 rounded-full text-[11px]">0</span>
-</span>
+<h3 class="text-lg font-black text-white mt-0.5">منطقة الطيارين <span class="text-gold-400">(افتح شيفتك)</span></h3>
+<p class="text-xs text-slate-300">ادخل برقم الـ ID وشوف الأوردرات والخريطة</p>
 </div>
-<div class="space-y-2 mt-5 relative z-10">
-<h3 class="text-xl sm:text-2xl font-black leading-snug text-white">
-منطقة الطيارين <span class="text-emerald-400">(افتح شيفتك الآن)</span>
-</h3>
-<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-خاص بكباتن مِرسال المعتمدين: ابدأ الشيفت، شوف خريطة التوصيل، واسحب الأوردرات المتاحة ليك
-</p>
-</div>
-<div class="pt-4 mt-2 flex items-center gap-2 text-emerald-400 font-extrabold text-sm relative z-10">
-<span>ادخل برقم الـ ID وابدأ الشيفت</span>
-<i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition"></i>
+<div class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+<i data-lucide="send" class="w-5 h-5"></i>
 </div>
 </button>
+</div>
 </div>
 </div>
 
@@ -539,7 +569,6 @@ font-size: 14px;
 </h2>
 <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
 إحنا فريق من شباب منطقتك (المراغي، الزوايدة، الرحمة، النخل، وخورشيد)، وجاهزين نقضي كل مشاويرك وطلبات بيتك بأمانة وسرعة.
-<strong class="text-gold-400">اختار وسيلة التوصيل المناسبة لمشوارك</strong> وحدد مكانك بدبوس الخريطة!
 </p>
 <div class="grid grid-cols-3 gap-3 pt-2">
 <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 text-center">
@@ -573,7 +602,7 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- STEP 2: DIRECT ORDER FORM SCREEN (VEHICLE CHOICE + MAP PIN + GPS + AUTO-SAVE ADDRESS) -->
+<!-- STEP 2: DIRECT ORDER FORM SCREEN -->
 <div id="customer-order-screen" class="hidden space-y-5 max-w-2xl mx-auto">
 <div class="flex items-center justify-between bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-sm">
 <button type="button" onclick="openCustomerStep('choice')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-navy-900 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
@@ -602,7 +631,6 @@ font-size: 14px;
 </div>
 
 <form id="customer-order-form" onsubmit="handleCustomerDirectOrder(event)" class="space-y-5">
-<!-- Vehicle Tier Selector -->
 <div>
 <label class="block text-xs sm:text-sm font-extrabold text-navy-900 mb-2">اختار وسيلة التوصيل المطلوبة *</label>
 <div class="grid grid-cols-3 gap-2.5">
@@ -663,11 +691,11 @@ font-size: 14px;
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 <div>
 <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">رقم الموبايل (واتساب) *</label>
-<input type="tel" id="cust-phone" required placeholder="01xxxxxxxxx" oninput="lookupCustomerProfileByPhone(this.value)" onblur="lookupCustomerProfileByPhone(this.value)" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-base font-bold text-left focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none" dir="ltr">
+<input type="tel" id="cust-phone" required placeholder="01xxxxxxxxx" oninput="lookupCustomerProfileByPhone(this.value)" onblur="lookupCustomerProfileByPhone(this.value)" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-base font-bold text-left focus:border-navy-900 outline-none" dir="ltr">
 </div>
 <div>
 <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">اسم حضرتك *</label>
-<input type="text" id="cust-name" required placeholder="مثال: أستاذ أحمد" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-base font-semibold focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none">
+<input type="text" id="cust-name" required placeholder="مثال: أستاذ أحمد" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-base font-semibold focus:border-navy-900 outline-none">
 </div>
 </div>
 
@@ -691,7 +719,7 @@ font-size: 14px;
 
 <div>
 <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">اكتب تفاصيل طلبك *</label>
-<textarea id="cust-details" rows="3" required placeholder="مثال: 1 علبة لبن جهينة + 2 جبنة فيتا + رغيف عيش فينو من سوبر ماركت..." class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm sm:text-base focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none"></textarea>
+<textarea id="cust-details" rows="3" required placeholder="مثال: 1 علبة لبن جهينة + 2 جبنة فيتا + رغيف عيش فينو من سوبر ماركت..." class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm sm:text-base focus:border-navy-900 outline-none"></textarea>
 </div>
 
 <div>
@@ -709,13 +737,101 @@ font-size: 14px;
 </main>
 
 <!-- ========================================================================= -->
-<!-- PAGE 1.5: CUSTOMER PREVIOUS ORDERS & ORDER NUMBER LOOKUP (طلباتي السابقة) -->
+<!-- PAGE 1.2: MERSAL MART (مِرسال مارت - SHOP BY PHOTO & CATEGORY) -->
+<!-- ========================================================================= -->
+<section id="page-mart" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+<!-- Mart Header Banner -->
+<div class="bg-gradient-to-l from-emerald-900 via-navy-900 to-navy-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-emerald-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div>
+<span class="inline-flex items-center gap-1.5 bg-gold-400 text-navy-900 text-xs font-black px-3 py-1 rounded-full">
+🛒 تسوق بالصور والأسعار
+</span>
+<h2 class="text-2xl sm:text-3xl font-black mt-2">مِرسال مارت <span class="text-gold-400">| Mersal Mart</span></h2>
+<p class="text-slate-300 text-xs sm:text-sm mt-1">اختر منتجات السوبر ماركت، الألبان، الخضار، والصيدلية بالصور وأرسل سلتك فوراً لأقرب طيار!</p>
+</div>
+<div class="w-full md:w-72">
+<input type="text" id="mart-search-input" oninput="renderMartCatalog()" placeholder="🔍 ابحث عن منتج (لبن، جبنة، بنادول...)" class="w-full rounded-2xl bg-white/10 border border-white/20 text-white placeholder-slate-300 px-4 py-3 text-xs sm:text-sm font-bold outline-none focus:border-gold-400">
+</div>
+</div>
+
+<!-- Mart Categories Filter Bar -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1" id="mart-categories-bar">
+<button type="button" onclick="setMartCategory('الكل')" data-cat="الكل" class="mart-cat-btn px-4 py-2.5 rounded-2xl text-xs font-black bg-navy-900 text-gold-400 shadow shrink-0">الكل 🛍️</button>
+<button type="button" onclick="setMartCategory('ألبان وأجبان')" data-cat="ألبان وأجبان" class="mart-cat-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 shrink-0">ألبان وأجبان 🥛</button>
+<button type="button" onclick="setMartCategory('بقالة ومخبوزات')" data-cat="بقالة ومخبوزات" class="mart-cat-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 shrink-0">بقالة ومخبوزات 🥖</button>
+<button type="button" onclick="setMartCategory('خضار وفاكهة')" data-cat="خضار وفاكهة" class="mart-cat-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 shrink-0">خضار وفاكهة 🥬</button>
+<button type="button" onclick="setMartCategory('صيدلية وعناية')" data-cat="صيدلية وعناية" class="mart-cat-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 shrink-0">صيدلية وعناية 💊</button>
+<button type="button" onclick="setMartCategory('مشروبات وسناكس')" data-cat="مشروبات وسناكس" class="mart-cat-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 shrink-0">مشروبات وسناكس 🥤</button>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Products Grid (8 Cols) -->
+<div class="lg:col-span-8">
+<div id="mart-products-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
+</div>
+
+<!-- Mart Cart & Checkout Sidebar (4 Cols) -->
+<div class="lg:col-span-4">
+<div class="bg-white rounded-3xl border-2 border-emerald-500 shadow-xl p-5 sticky top-24 space-y-4">
+<div class="flex items-center justify-between border-b border-slate-100 pb-3">
+<h3 class="text-base font-black text-navy-900 flex items-center gap-2">
+<i data-lucide="shopping-bag" class="w-5 h-5 text-emerald-600"></i>
+<span>سلة مشترياتك</span>
+</h3>
+<button type="button" onclick="clearMartCart()" class="text-[11px] font-bold text-red-500 hover:underline">تفريغ السلة</button>
+</div>
+
+<div id="mart-cart-items-list" class="space-y-2.5 max-h-60 overflow-y-auto text-xs">
+<p class="text-center text-slate-400 py-6 font-bold">السلة فارغة.. اختر منتجات من المارت</p>
+</div>
+
+<div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5 text-xs">
+<div class="flex justify-between font-bold text-slate-600">
+<span>إجمالي المنتجات:</span>
+<span id="mart-subtotal-val">0 ج.م</span>
+</div>
+<div class="flex justify-between font-bold text-slate-600">
+<span>توصيل مِرسال:</span>
+<select id="mart-vehicle-select" onchange="updateMartCartTotals()" class="bg-white border border-slate-300 rounded-lg px-2 py-0.5 font-extrabold text-navy-900 outline-none">
+<option value="ووكر">ووكر (20 ج.م)</option>
+<option value="عجلة">عجلة (25 ج.م)</option>
+<option value="موتوسيكل" selected>موتوسيكل (35 ج.م)</option>
+</select>
+</div>
+<div class="flex justify-between font-black text-sm text-navy-900 pt-1.5 border-t border-slate-200">
+<span>الإجمالي الكلي:</span>
+<span id="mart-grandtotal-val" class="text-emerald-700">35 ج.م</span>
+</div>
+</div>
+
+<!-- Quick Checkout Fields (Autofilled from Saved Profile) -->
+<form onsubmit="submitMartCartOrder(event)" class="space-y-3 pt-1">
+<input type="tel" id="mart-cust-phone" required placeholder="رقم موبايلك *" onblur="autofillMartCustomer(this.value)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-bold text-left outline-none" dir="ltr">
+<input type="text" id="mart-cust-name" required placeholder="اسم حضرتك *" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-semibold outline-none">
+<input type="text" id="mart-cust-address" required placeholder="عنوان التوصيل بالتفصيل *" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-semibold outline-none">
+<button type="button" onclick="locateMartGPS()" id="mart-gps-btn" class="w-full bg-slate-100 hover:bg-slate-200 text-navy-900 font-extrabold text-xs py-2 rounded-xl transition">
+📍 تحديد موقعي الحالي (GPS)
+</button>
+<input type="hidden" id="mart-lat" value="31.2156">
+<input type="hidden" id="mart-lng" value="30.0131">
+<button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm py-3.5 px-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+<i data-lucide="check-circle-2" class="w-5 h-5"></i>
+<span>تأكيد طلب المارت الآن</span>
+</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ========================================================================= -->
+<!-- PAGE 1.5: CUSTOMER PREVIOUS ORDERS + REORDER + RATE PILOT -->
 <!-- ========================================================================= -->
 <section id="page-myorders" class="hidden max-w-4xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
 <div class="bg-gradient-to-l from-navy-900 via-navy-800 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
 <span class="text-xs font-extrabold bg-gold-400/20 text-gold-300 border border-gold-400/30 px-3 py-1 rounded-full">سجل طلباتك في مِرسال</span>
 <h2 class="text-2xl sm:text-3xl font-black mt-2">طلباتي السابقة والحالية</h2>
-<p class="text-slate-300 text-xs sm:text-sm mt-1">أدخل رقم موبايلك لعرض جميع أوردراتك السابقة ومعرفة رقم كل طلب وحالته.</p>
+<p class="text-slate-300 text-xs sm:text-sm mt-1">أعد طلب أي أوردر سابق بضغطة واحدة، أو قيّم الكابتن بعد التوصيل.</p>
 </div>
 
 <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
@@ -723,7 +839,7 @@ font-size: 14px;
 <input type="tel" id="myorders-phone-input" required placeholder="اكتب رقم موبايلك (مثال: 01xxxxxxxxx)" class="flex-1 rounded-2xl border border-slate-300 px-4 py-3 text-base font-bold text-left outline-none focus:border-navy-900" dir="ltr">
 <button type="submit" class="bg-navy-900 hover:bg-navy-800 text-gold-400 font-black text-sm px-6 py-3.5 rounded-2xl shadow transition flex items-center justify-center gap-2">
 <i data-lucide="search" class="w-4 h-4"></i>
-<span>عرض أوردراتي ورقم الطلب</span>
+<span>عرض أوردراتي</span>
 </button>
 </form>
 
@@ -732,7 +848,7 @@ font-size: 14px;
 </section>
 
 <!-- ========================================================================= -->
-<!-- PAGE 2: COURIER PORTAL (ADMIN APPROVAL GATE + 5 TRANSFER ATTEMPTS) -->
+<!-- PAGE 2: COURIER PORTAL (LIVE MAP IN ACTIVE ORDER + 5 TRANSFER ATTEMPTS) -->
 <!-- ========================================================================= -->
 <section id="page-courier" class="hidden max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
 
@@ -785,7 +901,7 @@ font-size: 14px;
 <p id="portal-courier-balance-text" class="text-sm font-black text-gold-400">--</p>
 </div>
 <div class="px-2 border-r border-slate-700">
-<p class="text-[10px] text-slate-400">محاولات التحويل المتبقية</p>
+<p class="text-[10px] text-slate-400">محاولات التحويل</p>
 <p id="portal-courier-transfers-left" class="text-sm font-black text-amber-300">5 / 5</p>
 </div>
 <span id="portal-courier-status-badge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300">--</span>
@@ -812,7 +928,6 @@ font-size: 14px;
 <!-- COURIER STEP 0: 4 CHOICE CARDS -->
 <div id="courier-choice-screen" class="space-y-5 py-1 sm:py-3">
 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-<!-- Card 1: Available & Active Orders -->
 <button type="button" onclick="openCourierStep('orders')" class="group text-right bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 hover:from-emerald-600 hover:to-teal-800 text-white rounded-3xl p-6 sm:p-7 shadow-xl border-2 border-emerald-400 transition-all duration-300 flex flex-col justify-between min-h-[200px]">
 <div class="flex items-center justify-between w-full">
 <div class="w-13 h-13 p-3 rounded-2xl bg-white text-emerald-700 flex items-center justify-center shadow-md group-hover:scale-110 transition">
@@ -821,9 +936,9 @@ font-size: 14px;
 <span id="courier-card-orders-badge" class="bg-navy-900 text-gold-400 text-xs font-black px-3 py-1.5 rounded-full shadow">0 متاح لوسيلتك</span>
 </div>
 <div class="space-y-1.5 mt-4">
-<h4 class="text-xl font-black leading-snug">الأوردرات المتاحة الآن</h4>
+<h4 class="text-xl font-black leading-snug">الأوردرات المتاحة وخريطة التوصيل</h4>
 <p class="text-xs text-emerald-50 font-semibold leading-relaxed">
-شاهد طلبات العملاء الخاصة بوسيلتك واقبل الأوردر المناسب ليك فوراً.
+اقبل الأوردر وشوف موقع العميل مباشرة على الخريطة داخل شاشتك!
 </p>
 </div>
 <div class="pt-3 flex items-center gap-2 text-white font-black text-sm">
@@ -832,7 +947,6 @@ font-size: 14px;
 </div>
 </button>
 
-<!-- Card 2: Payments & Orders History -->
 <button type="button" onclick="openCourierStep('payments')" class="group text-right bg-white hover:bg-amber-50/40 text-navy-900 rounded-3xl p-6 sm:p-7 shadow-xl border-2 border-gold-400 transition-all duration-300 flex flex-col justify-between min-h-[200px]">
 <div class="flex items-center justify-between w-full">
 <div class="w-13 h-13 p-3 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center group-hover:scale-110 transition">
@@ -852,7 +966,6 @@ font-size: 14px;
 </div>
 </button>
 
-<!-- Card 3: Wallet & Settlement -->
 <button type="button" onclick="openCourierStep('recharge')" class="group text-right bg-gradient-to-br from-navy-900 via-navy-800 to-slate-900 hover:from-navy-800 hover:to-navy-900 text-white rounded-3xl p-6 sm:p-7 shadow-xl border-2 border-navy-800 hover:border-gold-400 transition-all duration-300 flex flex-col justify-between min-h-[200px]">
 <div class="flex items-center justify-between w-full">
 <div class="w-13 h-13 p-3 rounded-2xl bg-gold-400 text-navy-900 flex items-center justify-center shadow-md group-hover:scale-110 transition">
@@ -872,7 +985,6 @@ font-size: 14px;
 </div>
 </button>
 
-<!-- Card 4: Report Road Problem -->
 <button type="button" onclick="openCourierStep('issue')" class="group text-right bg-white hover:bg-red-50/40 text-navy-900 rounded-3xl p-6 sm:p-7 shadow-xl border-2 border-red-200 hover:border-red-500 transition-all duration-300 flex flex-col justify-between min-h-[200px]">
 <div class="flex items-center justify-between w-full">
 <div class="w-13 h-13 p-3 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center group-hover:scale-110 transition">
@@ -894,7 +1006,7 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- COURIER STEP 1: LIVE AVAILABLE & ACTIVE ORDERS SCREEN (WITH 5 TRANSFER ATTEMPTS) -->
+<!-- COURIER STEP 1: LIVE AVAILABLE & ACTIVE ORDERS WITH EMBEDDED CUSTOMER LOCATION MAP -->
 <div id="courier-orders-screen" class="hidden space-y-5">
 <div class="flex items-center justify-between bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-sm">
 <button type="button" onclick="openCourierStep('choice')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-navy-900 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
@@ -904,12 +1016,26 @@ font-size: 14px;
 <span id="available-orders-count-pill" class="bg-emerald-600 text-white text-xs font-black px-3.5 py-1.5 rounded-full">0 متاح</span>
 </div>
 
-<!-- My Active Deliveries -->
-<div id="courier-my-orders-section" class="hidden space-y-3">
+<!-- My Active Deliveries + Embedded Map Showing Customer Location -->
+<div id="courier-my-orders-section" class="hidden space-y-4">
 <div class="flex items-center gap-2">
-<h3 class="font-black text-navy-900 text-base sm:text-lg">🔥 أوردراتك الحالية (جاري التوصيل)</h3>
+<h3 class="font-black text-navy-900 text-base sm:text-lg">🔥 أوردراتك الحالية ولوكيشن العميل</h3>
 <span id="courier-my-orders-count" class="bg-amber-100 text-amber-800 text-xs font-extrabold px-2.5 py-0.5 rounded-full">0</span>
 </div>
+
+<!-- Embedded Pilot Live Map -->
+<div class="bg-white rounded-3xl p-4 border-2 border-sky-400 shadow-md space-y-2">
+<div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold">
+<span class="text-navy-900">🗺️ خريطة موقع العميل (DROP OFF) ومكانك الحالي:</span>
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-emerald-500 text-white inline-flex items-center justify-center text-[10px]">D</span> العميل</span>
+<span class="flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-sky-400 text-white inline-flex items-center justify-center text-[10px]">C</span> مكانك</span>
+<span class="flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-red-600 text-white inline-flex items-center justify-center text-[10px]">V</span> الفرع</span>
+</div>
+</div>
+<div id="pilot-active-delivery-map" class="w-full h-64 rounded-2xl border border-slate-200 bg-slate-100"></div>
+</div>
+
 <div id="courier-my-orders-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 </div>
 
@@ -949,7 +1075,6 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- Last Delivered Order Details -->
 <div id="courier-last-order-box" class="hidden bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
 <p class="text-xs font-black text-amber-900 mb-1">📌 بيانات آخر أوردر تم توصيله:</p>
 <div id="courier-last-order-content" class="text-xs text-slate-700 font-semibold space-y-1"></div>
@@ -963,7 +1088,7 @@ font-size: 14px;
 <th class="py-3 px-3 font-black">المنطقة</th>
 <th class="py-3 px-3 font-black">وقت الاستلام</th>
 <th class="py-3 px-3 font-black">وقت التسليم</th>
-<th class="py-3 px-3 font-black">التوصيل / العمولة</th>
+<th class="py-3 px-3 font-black">التوصيل / التقييم</th>
 </tr>
 </thead>
 <tbody id="courier-payments-tbody" class="divide-y divide-slate-100 text-xs font-bold"></tbody>
@@ -982,7 +1107,6 @@ font-size: 14px;
 <span class="text-xs sm:text-sm font-black text-navy-900">المحفظة والتوريد والدعوات</span>
 </div>
 
-<!-- Wallet Number Box (Shown ONLY to Pilots) -->
 <div class="bg-navy-900 text-white rounded-3xl p-6 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
 <div>
 <p class="text-xs text-slate-300">رصيد محفظتك الحالي</p>
@@ -998,7 +1122,6 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- Upload Settlement Screenshot Form -->
 <div class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-gold-400 shadow-lg space-y-4">
 <h3 class="text-lg font-black text-navy-900">إرسال إثبات توريد المحفظة (سكرين شوت)</h3>
 <form onsubmit="submitPilotSettlementProof(event)" class="space-y-4">
@@ -1020,7 +1143,6 @@ font-size: 14px;
 <div id="pilot-settlements-history" class="space-y-2 pt-2 border-t border-slate-100 text-xs"></div>
 </div>
 
-<!-- Referral 40 EGP Box -->
 <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
 <div>
 <h4 class="font-black text-navy-900 text-sm sm:text-base">🎁 ادعُ صديقك واكسب 40 ج.م مكافأة!</h4>
@@ -1072,7 +1194,7 @@ font-size: 14px;
 </section>
 
 <!-- ========================================================================= -->
-<!-- PAGE 3: ADMIN DASHBOARD (APPROVE/DELETE PILOTS, BAN CUSTOMERS, CANCEL/REFUND ORDERS) -->
+<!-- PAGE 3: ADMIN DASHBOARD (MART MANAGEMENT + CSV EXPORT + ALL CONTROLS) -->
 <!-- ========================================================================= -->
 <section id="page-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
 
@@ -1085,20 +1207,24 @@ font-size: 14px;
 <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> momen.m.kamel.9@gmail.com
 </span>
 </div>
-<p class="text-xs text-slate-500 mt-0.5">اعتماد وحذف الطيارين، حظر العملاء وتصفح أوردراتهم، وإلغاء الأوردرات مع رد العمولة</p>
+<p class="text-xs text-slate-500 mt-0.5">إدارة المارت، اعتماد وحذف الطيارين، حظر العملاء وتقييماتهم، وتصدير تقارير اليوم</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
-<button onclick="copyCourierRegisterLink()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
+<button onclick="exportDailyReportCSV()" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
+<i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+<span>تصدير تقرير إكسل (CSV)</span>
+</button>
+<button onclick="copyCourierRegisterLink()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
 <i data-lucide="share-2" class="w-4 h-4"></i>
-<span>نسخ رابط فورم تسجيل الطيارين</span>
+<span>رابط فورم الطيارين</span>
 </button>
-<button onclick="openRechargeModal()" class="bg-gold-400 hover:bg-gold-500 text-navy-900 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
+<button onclick="openRechargeModal()" class="bg-gold-400 hover:bg-gold-500 text-navy-900 font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
 <i data-lucide="wallet" class="w-4 h-4"></i>
-<span>شحن رصيد طيار</span>
+<span>شحن رصيد</span>
 </button>
-<button onclick="lockAdminDashboard()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5">
+<button onclick="lockAdminDashboard()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3 py-2.5 rounded-xl transition flex items-center gap-1.5">
 <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-<span>قفل الإدارة</span>
+<span>قفل</span>
 </button>
 </div>
 </div>
@@ -1152,23 +1278,27 @@ font-size: 14px;
 
 <!-- Admin Sub-Tabs -->
 <nav class="flex bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-sm overflow-x-auto">
-<button onclick="switchAdminSubTab('map')" id="admin-tab-btn-map" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-navy-900 text-white shadow-sm">
+<button onclick="switchAdminSubTab('map')" id="admin-tab-btn-map" class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 bg-navy-900 text-white shadow-sm">
 <i data-lucide="map" class="w-4 h-4 text-gold-400"></i>
-<span>خريطة التتبع (D / C / V)</span>
+<span>خريطة التتبع</span>
 </button>
-<button onclick="switchAdminSubTab('orders')" id="admin-tab-btn-orders" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+<button onclick="switchAdminSubTab('orders')" id="admin-tab-btn-orders" class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-1.5">
 <i data-lucide="list-ordered" class="w-4 h-4"></i>
-<span>متابعة الأوردرات</span>
+<span>الأوردرات</span>
 </button>
-<button onclick="switchAdminSubTab('couriers')" id="admin-tab-btn-couriers" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+<button onclick="switchAdminSubTab('mart')" id="admin-tab-btn-mart" class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-1.5">
+<i data-lucide="shopping-cart" class="w-4 h-4"></i>
+<span>إدارة المارت</span>
+</button>
+<button onclick="switchAdminSubTab('couriers')" id="admin-tab-btn-couriers" class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-1.5">
 <i data-lucide="shield-check" class="w-4 h-4"></i>
-<span>الطيارين والاعتماد (ID)</span>
+<span>الطيارين (ID)</span>
 </button>
-<button onclick="switchAdminSubTab('settlements')" id="admin-tab-btn-settlements" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+<button onclick="switchAdminSubTab('settlements')" id="admin-tab-btn-settlements" class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-1.5">
 <i data-lucide="credit-card" class="w-4 h-4"></i>
-<span>توريدات المحافظ</span>
+<span>التوريدات</span>
 </button>
-<button onclick="switchAdminSubTab('customers')" id="admin-tab-btn-customers" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+<button onclick="switchAdminSubTab('customers')" id="admin-tab-btn-customers" class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-1.5">
 <i data-lucide="address-book" class="w-4 h-4"></i>
 <span>العملاء والحظر</span>
 </button>
@@ -1190,7 +1320,7 @@ font-size: 14px;
 <div id="admin-dispatch-map" class="w-full h-96 rounded-2xl border-2 border-slate-200 bg-slate-100"></div>
 </div>
 
-<!-- ADMIN SUB-TAB 1: ORDERS & CANCEL WITH COMMISSION REFUND -->
+<!-- ADMIN SUB-TAB 1: ORDERS -->
 <div id="admin-subtab-orders" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
 <div class="lg:col-span-5">
 <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 sticky top-24">
@@ -1275,7 +1405,48 @@ font-size: 14px;
 </div>
 </div>
 
-<!-- ADMIN SUB-TAB 2: COURIERS WORKFORCE (ADMIN APPROVAL + DELETE PILOT) -->
+<!-- ADMIN SUB-TAB 1.5: MERSAL MART PRODUCT MANAGER -->
+<div id="admin-subtab-mart" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+<div class="lg:col-span-4">
+<div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+<h3 class="text-base font-black text-navy-900 mb-3">إضافة منتج جديد لمِرسال مارت</h3>
+<form onsubmit="handleAdminAddMartItem(event)" class="space-y-3.5">
+<div>
+<label class="block text-xs font-bold text-slate-700 mb-1">اسم المنتج والوزن *</label>
+<input type="text" id="adm-mart-name" required placeholder="مثال: لبن جهينة كامل الدسم 1 لتر" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none">
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-bold text-slate-700 mb-1">السعر (ج.م) *</label>
+<input type="number" id="adm-mart-price" required min="1" step="0.5" placeholder="45" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold outline-none">
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-700 mb-1">القسم *</label>
+<select id="adm-mart-cat" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-bold bg-slate-50 outline-none">
+<option value="ألبان وأجبان">ألبان وأجبان</option>
+<option value="بقالة ومخبوزات">بقالة ومخبوزات</option>
+<option value="خضار وفاكهة">خضار وفاكهة</option>
+<option value="صيدلية وعناية">صيدلية وعناية</option>
+<option value="مشروبات وسناكس">مشروبات وسناكس</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-700 mb-1">صورة المنتج (من جهازك) *</label>
+<input type="file" id="adm-mart-img" accept="image/*" required class="w-full text-xs py-2 px-3 rounded-xl border border-slate-300">
+</div>
+<button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 px-4 rounded-xl shadow text-sm">
++ إضافة المنتج للمارت
+</button>
+</form>
+</div>
+</div>
+<div class="lg:col-span-8">
+<div id="admin-mart-items-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
+</div>
+</div>
+
+<!-- ADMIN SUB-TAB 2: COURIERS WORKFORCE -->
 <div id="admin-subtab-couriers" class="hidden space-y-4">
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 <div class="lg:col-span-4">
@@ -1338,7 +1509,7 @@ font-size: 14px;
 <div id="admin-settlements-list" class="space-y-3"></div>
 </div>
 
-<!-- ADMIN SUB-TAB 4: REGISTERED CUSTOMERS DATABASE (CLICK NAME FOR ORDERS + BAN CUSTOMER) -->
+<!-- ADMIN SUB-TAB 4: REGISTERED CUSTOMERS DATABASE -->
 <div id="admin-subtab-customers" class="hidden bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6">
 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
 <div>
@@ -1357,7 +1528,7 @@ font-size: 14px;
 <th class="py-3 px-4 rounded-tr-xl">اسم العميل (اضغط لعرض أوردراته)</th>
 <th class="py-3 px-4">رقم الموبايل</th>
 <th class="py-3 px-4">العناوين المحفوظة</th>
-<th class="py-3 px-4">عدد الأوردرات</th>
+<th class="py-3 px-4">الأوردرات والتقييم</th>
 <th class="py-3 px-4 rounded-tl-xl">إجراءات (تواصل / حظر)</th>
 </tr>
 </thead>
@@ -1422,17 +1593,17 @@ font-size: 14px;
 </details>
 <details class="group bg-slate-50 rounded-2xl p-4 border border-slate-100">
 <summary class="font-extrabold text-navy-900 text-sm cursor-pointer list-none flex justify-between items-center">
-<span>🎁 إزاي أكسب 40 ج.م من نظام الدعوات؟</span>
+<span>🛒 إزاي أطلب من مِرسال مارت؟</span>
 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
 </summary>
-<p class="text-xs text-slate-600 mt-2 leading-relaxed">شارك رابط مِرسال مع أصحابك، وأول ما يطلبوا أول أوردر بينزل لك <strong>40 ج.م مكافأة</strong>.</p>
+<p class="text-xs text-slate-600 mt-2 leading-relaxed">ادخل على تبويب <strong>"مِرسال مارت"</strong> واختار المنتجات بالصور والكميات وهتوصلك لحد باب البيت.</p>
 </details>
 <details class="group bg-slate-50 rounded-2xl p-4 border border-slate-100">
 <summary class="font-extrabold text-navy-900 text-sm cursor-pointer list-none flex justify-between items-center">
-<span>🧾 إزاي أراجع طلباتي السابقة ورقم الطلب؟</span>
+<span>🧾 إزاي أعيد طلب أوردر سابق أو أقيّم الكابتن؟</span>
 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
 </summary>
-<p class="text-xs text-slate-600 mt-2 leading-relaxed">اضغط على خانة <strong>"طلباتي السابقة"</strong> في الشريط العلوي واكتب رقم موبايلك، وهتظهرلك كل أوردراتك بأرقامها وحالتها.</p>
+<p class="text-xs text-slate-600 mt-2 leading-relaxed">من خانة <strong>"طلباتي السابقة"</strong> تقدر تضغط <strong>"إعادة طلب 🔄"</strong> أو تقيّم الكابتن بالنجوم.</p>
 </details>
 </div>
 </div>
@@ -1451,10 +1622,10 @@ const ADMIN_WHATSAPP = '201120594162';
 const ADMIN_PIN = '6330';
 const ADMIN_MASTER_SESSION_ID = 'ADMIN_MASTER_6330';
 const COMMISSION_FEE = 5;
-const FREE_TRIAL_LIMIT = 8; // First 8 orders free
-const WALLET_BLOCK_LIMIT = -50; // Auto block if balance <= -50 EGP
-const REFERRAL_REWARD = 40; // 40 EGP referral bonus
-const MAX_TRANSFER_ATTEMPTS = 5; // 5 transfer attempts per pilot
+const FREE_TRIAL_LIMIT = 8;
+const WALLET_BLOCK_LIMIT = -50;
+const REFERRAL_REWARD = 40;
+const MAX_TRANSFER_ATTEMPTS = 5;
 const LOCAL_PROFILE_KEY = 'mersal_saved_customer_profile_v1';
 
 const VEHICLE_TIERS = {
@@ -1463,6 +1634,27 @@ const VEHICLE_TIERS = {
 'موتوسيكل': { price: 35, eta: '10 - 15 دقيقة', icon: '🏍️' },
 'الكل': { price: 35, eta: 'حسب وسيلة الطلب', icon: '👑' }
 };
+
+// Built-in Visual SVG Thumbnails for Mersal Mart Catalog
+function makeMartImg(bg, emoji, label) {
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220"><rect width="300" height="220" fill="${bg}"/><circle cx="150" cy="95" r="58" fill="#ffffff" opacity="0.22"/><text x="150" y="115" font-size="68" text-anchor="middle">${emoji}</text><text x="150" y="190" font-size="20" font-weight="bold" fill="#ffffff" font-family="Arial, sans-serif" text-anchor="middle">${label}</text></svg>`;
+return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+const DEFAULT_MART_PRODUCTS = [
+{ id: 'm1', name: 'لبن جهينة كامل الدسم 1 لتر', price: 46, category: 'ألبان وأجبان', img: makeMartImg('#0284C7', '🥛', 'لبن 1 لتر') },
+{ id: 'm2', name: 'جبنة فيتا رودس / دومتي 500 جم', price: 42, category: 'ألبان وأجبان', img: makeMartImg('#0EA5E9', '🧀', 'جبنة فيتا') },
+{ id: 'm3', name: 'طبق بيض أحمر بلدي (30 بيضة)', price: 155, category: 'ألبان وأجبان', img: makeMartImg('#D97706', '🥚', 'طبق بيض') },
+{ id: 'm4', name: 'عيش فينو طازج (10 أرغفة)', price: 20, category: 'بقالة ومخبوزات', img: makeMartImg('#B45309', '🥖', 'عيش فينو') },
+{ id: 'm5', name: 'أرز مصري فاخر 1 كيلو', price: 32, category: 'بقالة ومخبوزات', img: makeMartImg('#0F172A', '🍚', 'أرز 1 كيلو') },
+{ id: 'm6', name: 'زيت طهي 800 مل + سكر 1 كيلو', price: 95, category: 'بقالة ومخبوزات', img: makeMartImg('#CA8A04', '🧴', 'زيت وسكر') },
+{ id: 'm7', name: 'طماطم بلدي طازجة 1 كيلو', price: 15, category: 'خضار وفاكهة', img: makeMartImg('#DC2626', '🍅', 'طماطم 1 ك') },
+{ id: 'm8', name: 'بطاطس تحمير 2 كيلو + بصل 1 كيلو', price: 40, category: 'خضار وفاكهة', img: makeMartImg('#92400E', '🥔', 'بطاطس وبصل') },
+{ id: 'm9', name: 'موز بلدي 1 كيلو + تفاح 1 كيلو', price: 65, category: 'خضار وفاكهة', img: makeMartImg('#16A34A', '🍌', 'فواكه طازجة') },
+{ id: 'm10', name: 'بنادول إكسترا (شريط مسكن)', price: 35, category: 'صيدلية وعناية', img: makeMartImg('#1D4ED8', '💊', 'بنادول إكسترا') },
+{ id: 'm11', name: 'مطهر + قطن طبي + شاش معقم', price: 55, category: 'صيدلية وعناية', img: makeMartImg('#0D9488', '🩹', 'إسعافات أولية') },
+{ id: 'm12', name: 'مياه معدنية 1.5 لتر + عصير', price: 22, category: 'مشروبات وسناكس', img: makeMartImg('#0369A1', '🥤', 'مياه وعصير') }
+];
 
 let db = null;
 let auth = null;
@@ -1473,24 +1665,97 @@ let state = {
 customers: [],
 couriers: [],
 orders: [],
-settlements: []
+settlements: [],
+martProducts: [...DEFAULT_MART_PRODUCTS]
 };
 
+let martCart = {};
+let activeMartCategory = 'الكل';
 let isAdminUnlocked = false;
 let adminOrderFilter = 'all';
 let authenticatedCourierId = sessionStorage.getItem('mersal_auth_courier_doc_id') || '';
 let logoTapCount = 0;
 let logoTapTimer = null;
 let deferredPWAPrompt = null;
+let soundEnabled = true;
+let lastKnownOrdersCount = -1;
 
 let custOrderMap = null;
 let custOrderMarker = null;
 let adminDispatchMap = null;
 let adminMarkersGroup = null;
+let pilotActiveMap = null;
+let pilotMarkersGroup = null;
+
+let activeRatingTarget = null;
+let selectedRatingStars = 5;
 
 const appId = typeof __app_id !== 'undefined' ? __app_id : 'mersal-delivery-app';
 const getPublicCol = (colName) => collection(db, 'artifacts', appId, 'public', 'data', colName);
 const getPublicDoc = (colName, docId) => doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
+
+// =====================================================================
+// AUDIO ALERTS (WEB AUDIO API CHIME FOR NEW ORDERS & ADMIN EVENTS)
+// =====================================================================
+function playAlertChime() {
+if (!soundEnabled) return;
+try {
+const ctx = new (window.AudioContext || window.webkitAudioContext)();
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = 'sine';
+osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+osc.frequency.setValueAtTime(880, ctx.currentTime + 0.14); // A5
+gain.gain.setValueAtTime(0.18, ctx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start();
+osc.stop(ctx.currentTime + 0.46);
+} catch (e) {}
+}
+
+window.toggleAudioAlerts = function() {
+soundEnabled = !soundEnabled;
+const btn = document.getElementById('sound-toggle-btn');
+btn.innerHTML = soundEnabled
+? '<i data-lucide="volume-2" class="w-4 h-4"></i>'
+: '<i data-lucide="volume-x" class="w-4 h-4 text-slate-400"></i>';
+lucide.createIcons();
+if (soundEnabled) playAlertChime();
+showToast(soundEnabled ? 'تم تفعيل التنبيهات الصوتية 🔔' : 'تم كتم التنبيهات الصوتية 🔇', 'info');
+};
+
+// =====================================================================
+// AUTOMATIC IMAGE COMPRESSION BEFORE UPLOAD
+// =====================================================================
+function compressImageToBase64(file, maxWidth = 800, quality = 0.72) {
+return new Promise((resolve) => {
+if (!file) return resolve('');
+const reader = new FileReader();
+reader.onload = (e) => {
+const img = new Image();
+img.onload = () => {
+const canvas = document.createElement('canvas');
+let w = img.width;
+let h = img.height;
+if (w > maxWidth) {
+h = Math.round((h * maxWidth) / w);
+w = maxWidth;
+}
+canvas.width = w;
+canvas.height = h;
+const ctx = canvas.getContext('2d');
+ctx.drawImage(img, 0, 0, w, h);
+resolve(canvas.toDataURL('image/jpeg', quality));
+};
+img.onerror = () => resolve(e.target.result);
+img.src = e.target.result;
+};
+reader.onerror = () => resolve('');
+reader.readAsDataURL(file);
+});
+}
 
 // =====================================================================
 // PWA SETUP (TALABAT-STYLE APP ICON WITH LETTER م)
@@ -1540,24 +1805,11 @@ document.getElementById('pwa-install-btn').classList.add('hidden');
 }
 };
 
-function fileToBase64(file) {
-return new Promise((resolve) => {
-if (!file) return resolve('');
-const reader = new FileReader();
-reader.onload = (e) => resolve(e.target.result);
-reader.onerror = () => resolve('');
-reader.readAsDataURL(file);
-});
-}
-
 function formatNowTimestamp() {
 const now = new Date();
 return now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
 }
 
-// =====================================================================
-// SEQUENTIAL COURIER ID GENERATOR (101, 102, 103...)
-// =====================================================================
 function generateNextCourierNumericId() {
 let maxId = 100;
 state.couriers.forEach(c => {
@@ -1567,9 +1819,6 @@ if (!isNaN(num) && num > maxId && num !== 6330) maxId = num;
 return String(maxId + 1);
 }
 
-// =====================================================================
-// DAILY RESETTING ORDER NUMBERING (#1, #2, #3... PER DAY)
-// =====================================================================
 function getTodayDateKey() {
 const now = new Date();
 const yyyy = now.getFullYear();
@@ -1604,9 +1853,6 @@ const el = document.getElementById('next-order-num-preview');
 if (el) el.textContent = generateNextDailyOrderMeta().orderNumber;
 }
 
-// =====================================================================
-// SECRET ADMIN ACCESS (5 TAPS ON LOGO OR ?page=admin OR 6330)
-// =====================================================================
 window.handleBrandLogoTap = function() {
 logoTapCount++;
 clearTimeout(logoTapTimer);
@@ -1643,12 +1889,14 @@ openStandaloneRegisterView();
 requestAdminAccess();
 } else if (pageParam === 'courier' || hashVal === 'courier') {
 switchMainPage('courier');
+} else if (pageParam === 'mart' || hashVal === 'mart') {
+switchMainPage('mart');
 }
 }
 
 window.openStandaloneRegisterView = function() {
 document.getElementById('main-top-header').classList.add('hidden');
-['customer', 'myorders', 'courier', 'admin', 'support'].forEach(p => {
+['customer', 'mart', 'myorders', 'courier', 'admin', 'support'].forEach(p => {
 const sec = document.getElementById(`page-${p}`);
 if (sec) sec.classList.add('hidden');
 });
@@ -1718,9 +1966,16 @@ renderAdminStatsAndTables();
 });
 
 onSnapshot(getPublicCol('orders'), (snap) => {
-state.orders = snap.docs
+const newOrders = snap.docs
 .map(d => ({ id: d.id, ...d.data() }))
 .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+
+if (lastKnownOrdersCount !== -1 && newOrders.length > lastKnownOrdersCount) {
+playAlertChime();
+}
+lastKnownOrdersCount = newOrders.length;
+state.orders = newOrders;
+
 updateNextOrderPreviewBadge();
 renderCustomerLiveTracker();
 renderCustomerPreviousOrdersAuto();
@@ -1734,6 +1989,13 @@ state.settlements = snap.docs
 .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
 renderCourierPortal();
 renderAdminStatsAndTables();
+});
+
+onSnapshot(getPublicCol('mart_products'), (snap) => {
+const cloudProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+state.martProducts = cloudProducts.length > 0 ? cloudProducts : [...DEFAULT_MART_PRODUCTS];
+renderMartCatalog();
+renderAdminMartGrid();
 });
 }
 
@@ -1754,6 +2016,8 @@ transferAttemptsUsed: 0,
 completedOrders: 0,
 balance: 0,
 referralBonus: 0,
+ratingSum: 5,
+ratingCount: 1,
 lat: 31.2165,
 lng: 30.0145,
 docs: {},
@@ -1767,47 +2031,19 @@ phone: '01112223334',
 addresses: [{ label: 'البيت 🏠', details: 'المراغي - بجوار مسجد الرحمة' }],
 orderCount: 1,
 banned: false,
+ratingSum: 5,
+ratingCount: 1,
 updatedAtMs: Date.now()
-});
-
-const demoDocId = `${todayKey}_ORD_1_demo`;
-const ordRef = doc(getPublicCol('orders'), demoDocId);
-await setDoc(ordRef, {
-orderDateKey: todayKey,
-dailyNumber: 1,
-orderNumber: '#1',
-customerName: 'أستاذة سارة محمود',
-customerPhone: '01112223334',
-address: 'البيت 🏠: المراغي - بجوار مسجد الرحمة',
-details: 'طلب سوبر ماركت (علبة لبن + جبنة + عيش فينو)',
-vehicle: 'موتوسيكل',
-fee: 35,
-eta: '10 - 15 دقيقة',
-dropOffLat: 31.2156,
-dropOffLng: 30.0131,
-vendorLat: null,
-vendorLng: null,
-courierLat: null,
-courierLng: null,
-status: 'available',
-courierId: '',
-courierCode: '',
-courierName: '',
-courierPhone: '',
-pickupTimeStr: '',
-deliveryTimeStr: '',
-commissionCharged: 0,
-createdAtStr: formatNowTimestamp(),
-createdAtMs: Date.now()
 });
 } catch (e) {}
 }
 
 function initLocalFallbackMode() {
-const saved = localStorage.getItem('mersal_fallback_db_v6');
+const saved = localStorage.getItem('mersal_fallback_db_v7');
 if (saved) {
 state = JSON.parse(saved);
 if (!state.settlements) state.settlements = [];
+if (!state.martProducts || state.martProducts.length === 0) state.martProducts = [...DEFAULT_MART_PRODUCTS];
 } else {
 const todayKey = getTodayDateKey();
 state = {
@@ -1817,7 +2053,9 @@ name: 'أستاذة سارة محمود',
 phone: '01112223334',
 addresses: [{ label: 'البيت 🏠', details: 'المراغي - بجوار مسجد الرحمة' }],
 orderCount: 1,
-banned: false
+banned: false,
+ratingSum: 5,
+ratingCount: 1
 }],
 couriers: [{
 id: 'courier_101',
@@ -1832,6 +2070,8 @@ transferAttemptsUsed: 0,
 completedOrders: 0,
 balance: 0,
 referralBonus: 0,
+ratingSum: 5,
+ratingCount: 1,
 lat: 31.2165,
 lng: 30.0145,
 docs: {}
@@ -1865,30 +2105,249 @@ commissionCharged: 0,
 createdAtStr: formatNowTimestamp(),
 createdAtMs: Date.now()
 }],
-settlements: []
+settlements: [],
+martProducts: [...DEFAULT_MART_PRODUCTS]
 };
 saveFallbackState();
 }
+lastKnownOrdersCount = state.orders.length;
 updateNextOrderPreviewBadge();
 renderCustomerLiveTracker();
 renderCustomerPreviousOrdersAuto();
+renderMartCatalog();
 renderCourierPortal();
 renderAdminStatsAndTables();
 }
 
 function saveFallbackState() {
 if (!useCloudSync) {
-localStorage.setItem('mersal_fallback_db_v6', JSON.stringify(state));
+localStorage.setItem('mersal_fallback_db_v7', JSON.stringify(state));
 updateNextOrderPreviewBadge();
 renderCustomerLiveTracker();
 renderCustomerPreviousOrdersAuto();
+renderMartCatalog();
 renderCourierPortal();
 renderAdminStatsAndTables();
 }
 }
 
 // =====================================================================
-// CUSTOMER VEHICLE PRICING & MAP (DROP OFF PIN + INSTANT GPS BUTTON)
+// MERSAL MART CATALOG, CART & CHECKOUT
+// =====================================================================
+window.setMartCategory = function(cat) {
+activeMartCategory = cat;
+document.querySelectorAll('.mart-cat-btn').forEach(btn => {
+btn.className = btn.dataset.cat === cat
+? 'mart-cat-btn px-4 py-2.5 rounded-2xl text-xs font-black bg-navy-900 text-gold-400 shadow shrink-0'
+: 'mart-cat-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 shrink-0';
+});
+renderMartCatalog();
+};
+
+window.renderMartCatalog = function() {
+const grid = document.getElementById('mart-products-grid');
+if (!grid) return;
+const q = (document.getElementById('mart-search-input')?.value || '').trim().toLowerCase();
+const products = (state.martProducts || DEFAULT_MART_PRODUCTS).filter(p => {
+const matchCat = activeMartCategory === 'الكل' || p.category === activeMartCategory;
+const matchQ = !q || (p.name || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q);
+return matchCat && matchQ;
+});
+
+if (products.length === 0) {
+grid.innerHTML = `<div class="col-span-full bg-white p-10 rounded-3xl text-center text-xs font-bold text-slate-400">لا توجد منتجات مطابقة</div>`;
+return;
+}
+
+grid.innerHTML = products.map(p => {
+const qty = martCart[p.id] || 0;
+return `
+<div class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+<div>
+<img src="${p.img}" alt="${p.name}" class="w-full h-32 object-cover bg-slate-100">
+<div class="p-3.5 space-y-1">
+<span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">${p.category}</span>
+<h4 class="font-black text-navy-900 text-xs sm:text-sm leading-snug line-clamp-2">${p.name}</h4>
+<p class="text-amber-600 font-black text-sm">${p.price} ج.م</p>
+</div>
+</div>
+<div class="px-3.5 pb-3.5">
+${qty === 0 ? `
+<button type="button" onclick="updateMartItemQty('${p.id}', 1)" class="w-full bg-navy-900 hover:bg-navy-800 text-gold-400 font-black text-xs py-2.5 rounded-xl transition">
++ أضف للسلة
+</button>
+` : `
+<div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl p-1">
+<button type="button" onclick="updateMartItemQty('${p.id}', 1)" class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-black text-sm">+</button>
+<span class="font-black text-navy-900 text-xs">${qty}</span>
+<button type="button" onclick="updateMartItemQty('${p.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-red-600 border border-slate-200 font-black text-sm">-</button>
+</div>
+`}
+</div>
+</div>
+`;
+}).join('');
+updateMartCartTotals();
+};
+
+window.updateMartItemQty = function(prodId, delta) {
+const next = (martCart[prodId] || 0) + delta;
+if (next <= 0) delete martCart[prodId];
+else martCart[prodId] = next;
+renderMartCatalog();
+};
+
+window.clearMartCart = function() {
+martCart = {};
+renderMartCatalog();
+};
+
+window.updateMartCartTotals = function() {
+const listEl = document.getElementById('mart-cart-items-list');
+const badgeEl = document.getElementById('nav-mart-cart-badge');
+const allProducts = state.martProducts || DEFAULT_MART_PRODUCTS;
+const entries = Object.entries(martCart);
+
+let totalCount = 0;
+let subtotal = 0;
+
+if (entries.length === 0) {
+listEl.innerHTML = `<p class="text-center text-slate-400 py-6 font-bold">السلة فارغة.. اختر منتجات من المارت</p>`;
+badgeEl.classList.add('hidden');
+} else {
+listEl.innerHTML = entries.map(([id, qty]) => {
+const prod = allProducts.find(x => x.id === id);
+if (!prod) return '';
+totalCount += qty;
+subtotal += prod.price * qty;
+return `
+<div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+<div class="truncate pl-2">
+<p class="font-extrabold text-navy-900 truncate">${prod.name}</p>
+<p class="text-[11px] text-emerald-700 font-bold">${prod.price} × ${qty} = ${prod.price * qty} ج.م</p>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button type="button" onclick="updateMartItemQty('${id}', 1)" class="w-6 h-6 rounded bg-emerald-600 text-white font-black">+</button>
+<button type="button" onclick="updateMartItemQty('${id}', -1)" class="w-6 h-6 rounded bg-white border text-red-600 font-black">-</button>
+</div>
+</div>
+`;
+}).join('');
+badgeEl.textContent = totalCount;
+badgeEl.classList.remove('hidden');
+}
+
+const veh = document.getElementById('mart-vehicle-select')?.value || 'موتوسيكل';
+const deliveryFee = VEHICLE_TIERS[veh].price;
+document.getElementById('mart-subtotal-val').textContent = `${subtotal} ج.م`;
+document.getElementById('mart-grandtotal-val').textContent = `${subtotal + deliveryFee} ج.م`;
+};
+
+window.autofillMartCustomer = function(phoneVal) {
+const clean = (phoneVal || '').trim();
+const found = state.customers.find(c => c.phone === clean);
+if (found) {
+document.getElementById('mart-cust-name').value = found.name;
+if (found.addresses && found.addresses.length > 0) {
+document.getElementById('mart-cust-address').value = `${found.addresses[0].label}: ${found.addresses[0].details}`;
+}
+}
+};
+
+window.locateMartGPS = function() {
+if (!navigator.geolocation) return;
+const btn = document.getElementById('mart-gps-btn');
+btn.textContent = 'جاري تحديد موقعك...';
+navigator.geolocation.getCurrentPosition(
+(pos) => {
+document.getElementById('mart-lat').value = pos.coords.latitude.toFixed(6);
+document.getElementById('mart-lng').value = pos.coords.longitude.toFixed(6);
+btn.textContent = 'تم تحديد موقعك بدقة (GPS) ✅';
+},
+() => { btn.textContent = 'تعذر الوصول للـ GPS'; }
+);
+};
+
+window.submitMartCartOrder = async function(e) {
+e.preventDefault();
+const entries = Object.entries(martCart);
+if (entries.length === 0) {
+showToast('اختر منتجاً واحداً على الأقل من مِرسال مارت أولاً!', 'error');
+return;
+}
+
+const phone = document.getElementById('mart-cust-phone').value.trim();
+const name = document.getElementById('mart-cust-name').value.trim();
+const address = document.getElementById('mart-cust-address').value.trim();
+const vehicle = document.getElementById('mart-vehicle-select').value;
+const tier = VEHICLE_TIERS[vehicle];
+
+const existingCustomer = state.customers.find(c => c.phone === phone);
+if (existingCustomer && existingCustomer.banned) {
+showToast('عذراً، هذا الرقم محظور من استخدام المنصة.', 'error');
+return;
+}
+
+const allProducts = state.martProducts || DEFAULT_MART_PRODUCTS;
+let subtotal = 0;
+const lines = entries.map(([id, qty]) => {
+const prod = allProducts.find(x => x.id === id);
+if (!prod) return '';
+subtotal += prod.price * qty;
+return `${prod.name} (×${qty} = ${prod.price * qty} ج.م)`;
+}).filter(Boolean);
+
+const detailsText = `🛒 [مِرسال مارت] ${lines.join(' + ')} | إجمالي المشتريات: ${subtotal} ج.م`;
+const dailyMeta = generateNextDailyOrderMeta();
+
+const newOrder = {
+orderDateKey: dailyMeta.orderDateKey,
+dailyNumber: dailyMeta.dailyNumber,
+orderNumber: dailyMeta.orderNumber,
+customerName: name,
+customerPhone: phone,
+address: address,
+details: detailsText,
+vehicle: vehicle,
+fee: tier.price,
+eta: tier.eta,
+dropOffLat: parseFloat(document.getElementById('mart-lat').value) || 31.2156,
+dropOffLng: parseFloat(document.getElementById('mart-lng').value) || 30.0131,
+vendorLat: null,
+vendorLng: null,
+courierLat: null,
+courierLng: null,
+status: 'available',
+courierId: '',
+courierCode: '',
+courierName: '',
+courierPhone: '',
+pickupTimeStr: '',
+deliveryTimeStr: '',
+commissionCharged: 0,
+wasFreeTrialOrder: false,
+createdAtStr: formatNowTimestamp(),
+createdAtMs: Date.now()
+};
+
+await upsertCustomerRecord(phone, name, 'عنوان المارت 📍', address);
+
+if (useCloudSync && currentUser) {
+await setDoc(getPublicDoc('orders', dailyMeta.docId), newOrder);
+} else {
+state.orders.unshift({ id: dailyMeta.docId, ...newOrder });
+saveFallbackState();
+}
+
+martCart = {};
+localStorage.setItem('mersal_last_customer_order_id', dailyMeta.docId);
+playAlertChime();
+showToast(`تم إرسال طلب مِرسال مارت (${dailyMeta.orderNumber}) للطيارين! 🚀`, 'success');
+switchMainPage('customer');
+};
+
+// =====================================================================
+// CUSTOMER VEHICLE PRICING & MAP
 // =====================================================================
 window.updateCustomerVehiclePricing = function() {
 const selected = document.querySelector('input[name="cust-vehicle-choice"]:checked')?.value || 'موتوسيكل';
@@ -1962,7 +2421,7 @@ showToast('يرجى تفعيل الـ GPS أو تحريك الدبوس الأخ�
 };
 
 // =====================================================================
-// CUSTOMER AUTO-SAVE ADDRESS, PROFILE LOOKUP & BAN CHECK
+// CUSTOMER PROFILE AUTO-SAVE, REORDER & RATING
 // =====================================================================
 function loadSavedCustomerAutofill() {
 const raw = localStorage.getItem(LOCAL_PROFILE_KEY);
@@ -1972,19 +2431,25 @@ const profile = JSON.parse(raw);
 if (profile.phone) {
 const phoneEl = document.getElementById('cust-phone');
 const histEl = document.getElementById('myorders-phone-input');
+const martPhone = document.getElementById('mart-cust-phone');
 if (phoneEl && !phoneEl.value) phoneEl.value = profile.phone;
 if (histEl && !histEl.value) histEl.value = profile.phone;
+if (martPhone && !martPhone.value) martPhone.value = profile.phone;
 }
 if (profile.name) {
 const nameEl = document.getElementById('cust-name');
+const martName = document.getElementById('mart-cust-name');
 if (nameEl && !nameEl.value) nameEl.value = profile.name;
+if (martName && !martName.value) martName.value = profile.name;
 }
 if (profile.addresses && profile.addresses.length > 0) {
 const latest = profile.addresses[0];
 const addrEl = document.getElementById('cust-address');
 const lblEl = document.getElementById('cust-address-label');
+const martAddr = document.getElementById('mart-cust-address');
 if (addrEl && !addrEl.value) addrEl.value = latest.details;
 if (lblEl) lblEl.value = latest.label;
+if (martAddr && !martAddr.value) martAddr.value = `${latest.label}: ${latest.details}`;
 renderSavedAddressPills(profile.addresses);
 }
 document.getElementById('saved-profile-badge').classList.remove('hidden');
@@ -2052,6 +2517,8 @@ phone: cleanPhone,
 addresses: updatedAddresses,
 orderCount: (existing ? (existing.orderCount || 0) : 0) + 1,
 banned: existing ? Boolean(existing.banned) : false,
+ratingSum: existing ? (existing.ratingSum || 0) : 0,
+ratingCount: existing ? (existing.ratingCount || 0) : 0,
 updatedAtMs: Date.now()
 };
 
@@ -2080,6 +2547,20 @@ function renderCustomerPreviousOrdersAuto() {
 const phone = (document.getElementById('myorders-phone-input').value || '').trim();
 if (phone.length >= 8) renderCustomerHistoryByPhone(phone);
 }
+
+window.reorderPreviousOrder = function(orderId) {
+const old = state.orders.find(o => o.id === orderId);
+if (!old) return;
+switchMainPage('customer');
+openCustomerStep('order');
+document.getElementById('cust-phone').value = old.customerPhone || '';
+document.getElementById('cust-name').value = old.customerName || '';
+document.getElementById('cust-address').value = (old.address || '').replace(/^[^:]+:\s*/, '');
+document.getElementById('cust-details').value = old.details || '';
+const radio = document.querySelector(`input[name="cust-vehicle-choice"][value="${old.vehicle || 'موتوسيكل'}"]`);
+if (radio) { radio.checked = true; updateCustomerVehiclePricing(); }
+showToast(`تم تجهيز بيانات أوردر ${old.orderNumber} — اضغط إرسال الطلب الآن! 🔄`, 'info');
+};
 
 function renderCustomerHistoryByPhone(phone) {
 const container = document.getElementById('myorders-results-container');
@@ -2110,18 +2591,87 @@ return `
 <p class="text-xs text-slate-500 font-bold">${o.orderDateKey || ''} • الساعة ${o.createdAtStr} • وسيلة: ${o.vehicle || 'موتوسيكل'}</p>
 <p class="text-sm font-extrabold text-navy-900">📦 ${o.details}</p>
 <p class="text-xs text-slate-600">📍 ${o.address}</p>
-${o.courierName && o.status !== 'cancelled' ? `<p class="text-xs font-bold text-emerald-700">🛵 الكابتن: ${o.courierName} (${o.courierPhone})</p>` : ''}
+${o.courierName && o.status !== 'cancelled' ? `<p class="text-xs font-bold text-emerald-700">🛵 الكابتن: ${o.courierName}</p>` : ''}
 </div>
 </div>
-<div class="flex items-center justify-between sm:flex-col sm:items-end gap-2 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-200">
+<div class="flex flex-wrap items-center justify-between sm:flex-col sm:items-end gap-2 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-200">
 ${statusBadge}
-<span class="text-xs font-black text-navy-900">التوصيل: ${o.fee} ج.م</span>
+<div class="flex items-center gap-1.5">
+<button type="button" onclick="reorderPreviousOrder('${o.id}')" class="bg-navy-900 hover:bg-navy-800 text-gold-400 text-[11px] font-black px-3 py-1.5 rounded-lg transition">
+🔄 إعادة طلب
+</button>
+${o.status === 'completed' && o.courierId && !o.pilotRatedByCustomer ? `
+<button type="button" onclick="openRatingModal('pilot', '${o.id}', '${o.courierId}', '${o.courierName}')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-black px-3 py-1.5 rounded-lg transition">
+⭐ قيّم الكابتن
+</button>
+` : (o.pilotRatedByCustomer ? `<span class="text-[11px] font-bold text-amber-600">⭐ ${o.pilotRatingStars}/5</span>` : '')}
+</div>
 </div>
 </div>
 `;
 }).join('');
 }
 
+// =====================================================================
+// MUTUAL RATING SYSTEM (CUSTOMER <-> PILOT)
+// =====================================================================
+window.openRatingModal = function(targetType, orderId, targetId, targetLabel) {
+activeRatingTarget = { targetType, orderId, targetId, targetLabel };
+selectedRatingStars = 5;
+document.getElementById('rating-modal-title').textContent = targetType === 'pilot'
+? `تقييم الكابتن: ${targetLabel}`
+: `تقييم العميل: ${targetLabel}`;
+document.getElementById('rating-note-input').value = '';
+selectRatingStar(5);
+const m = document.getElementById('rating-modal');
+m.classList.remove('hidden');
+m.classList.add('flex');
+};
+
+window.selectRatingStar = function(num) {
+selectedRatingStars = num;
+document.querySelectorAll('.r-star').forEach((btn, idx) => {
+btn.className = (idx + 1) === num
+? 'r-star px-2 py-1 rounded-xl border-2 border-amber-400 bg-amber-50 font-black'
+: 'r-star px-2 py-1 rounded-xl border border-slate-200 hover:bg-amber-50';
+});
+};
+
+window.submitRatingAction = async function() {
+if (!activeRatingTarget) return;
+const { targetType, orderId, targetId } = activeRatingTarget;
+const order = state.orders.find(o => o.id === orderId);
+
+if (targetType === 'pilot') {
+const pilot = state.couriers.find(c => c.id === targetId);
+if (useCloudSync && currentUser) {
+if (order) await updateDoc(getPublicDoc('orders', orderId), { pilotRatedByCustomer: true, pilotRatingStars: selectedRatingStars });
+if (pilot) await updateDoc(getPublicDoc('couriers', targetId), { ratingSum: (pilot.ratingSum || 0) + selectedRatingStars, ratingCount: (pilot.ratingCount || 0) + 1 });
+} else {
+if (order) { order.pilotRatedByCustomer = true; order.pilotRatingStars = selectedRatingStars; }
+if (pilot) { pilot.ratingSum = (pilot.ratingSum || 0) + selectedRatingStars; pilot.ratingCount = (pilot.ratingCount || 0) + 1; }
+saveFallbackState();
+}
+} else {
+const cust = state.customers.find(c => c.phone === targetId);
+if (useCloudSync && currentUser) {
+if (order) await updateDoc(getPublicDoc('orders', orderId), { customerRatedByPilot: true, customerRatingStars: selectedRatingStars });
+if (cust) await updateDoc(getPublicDoc('customers', targetId), { ratingSum: (cust.ratingSum || 0) + selectedRatingStars, ratingCount: (cust.ratingCount || 0) + 1 });
+} else {
+if (order) { order.customerRatedByPilot = true; order.customerRatingStars = selectedRatingStars; }
+if (cust) { cust.ratingSum = (cust.ratingSum || 0) + selectedRatingStars; cust.ratingCount = (cust.ratingCount || 0) + 1; }
+saveFallbackState();
+}
+}
+
+document.getElementById('rating-modal').classList.add('hidden');
+document.getElementById('rating-modal').classList.remove('flex');
+showToast(`شكراً لك! تم تسجيل تقييمك (${selectedRatingStars} ⭐) بنجاح`, 'success');
+};
+
+// =====================================================================
+// DIRECT ORDER SUBMISSION
+// =====================================================================
 window.handleCustomerDirectOrder = async function(e) {
 e.preventDefault();
 const phone = document.getElementById('cust-phone').value.trim();
@@ -2137,7 +2687,6 @@ const dropOffLng = parseFloat(document.getElementById('cust-lng').value) || 30.0
 
 if (!phone || !name || !addrDetails || !details) return;
 
-// Check if Customer is Banned
 const existingCustomer = state.customers.find(c => c.phone === phone);
 if (existingCustomer && existingCustomer.banned) {
 showToast('عذراً، هذا الرقم محظور من استخدام المنصة. يرجى التواصل مع الإدارة.', 'error');
@@ -2178,7 +2727,6 @@ createdAtStr: formatNowTimestamp(),
 createdAtMs: Date.now()
 };
 
-// Save customer name & address immediately
 await upsertCustomerRecord(phone, name, addrLabel, addrDetails);
 
 if (useCloudSync && currentUser) {
@@ -2192,6 +2740,7 @@ localStorage.setItem('mersal_last_customer_order_id', dailyMeta.docId);
 document.getElementById('cust-details').value = '';
 openCustomerStep('choice');
 renderCustomerLiveTracker();
+playAlertChime();
 showToast(`تم حفظ عنوانك وإرسال أوردر اليوم (${dailyMeta.orderNumber}) للطيارين! 🚀`, 'success');
 };
 
@@ -2255,7 +2804,7 @@ document.getElementById('tracker-wa-btn').href = `https://wa.me/${formatPhoneWA(
 }
 
 // =====================================================================
-// COURIER REGISTRATION (PENDING ADMIN APPROVAL)
+// COURIER REGISTRATION (WITH AUTOMATIC IMAGE COMPRESSION)
 // =====================================================================
 window.toggleRegisterVehicleDocs = function() {
 const v = document.getElementById('st-reg-vehicle').value;
@@ -2289,12 +2838,13 @@ const refCode = document.getElementById('st-reg-ref').value.trim();
 
 if (!rawName || !phone || !area || !nid) return;
 
-const idFront = await fileToBase64(document.getElementById('st-doc-id-front').files[0]);
-const idBack = await fileToBase64(document.getElementById('st-doc-id-back').files[0]);
-const motoPhoto = vehicle === 'موتوسيكل' ? await fileToBase64(document.getElementById('st-doc-moto-photo').files[0]) : '';
-const licFront = vehicle === 'موتوسيكل' ? await fileToBase64(document.getElementById('st-doc-lic-front').files[0]) : '';
-const licBack = vehicle === 'موتوسيكل' ? await fileToBase64(document.getElementById('st-doc-lic-back').files[0]) : '';
-const bikePhoto = vehicle === 'عجلة' ? await fileToBase64(document.getElementById('st-doc-bike-photo').files[0]) : '';
+showToast('جاري ضغط الصور وإرسال طلبك...', 'info');
+const idFront = await compressImageToBase64(document.getElementById('st-doc-id-front').files[0]);
+const idBack = await compressImageToBase64(document.getElementById('st-doc-id-back').files[0]);
+const motoPhoto = vehicle === 'موتوسيكل' ? await compressImageToBase64(document.getElementById('st-doc-moto-photo').files[0]) : '';
+const licFront = vehicle === 'موتوسيكل' ? await compressImageToBase64(document.getElementById('st-doc-lic-front').files[0]) : '';
+const licBack = vehicle === 'موتوسيكل' ? await compressImageToBase64(document.getElementById('st-doc-lic-back').files[0]) : '';
+const bikePhoto = vehicle === 'عجلة' ? await compressImageToBase64(document.getElementById('st-doc-bike-photo').files[0]) : '';
 
 const displayName = rawName.startsWith('كابتن') ? rawName : `كابتن ${rawName}`;
 const existingCourier = state.couriers.find(c => (c.phone || '').trim() === phone);
@@ -2316,10 +2866,12 @@ nationalId: nid,
 referredBy: refCode,
 referralRewarded: false,
 referralBonus: 0,
-approved: false, // Must be approved by Admin first!
+approved: false,
 transferAttemptsUsed: 0,
 completedOrders: 0,
 balance: 0,
+ratingSum: 0,
+ratingCount: 0,
 lat: 31.2165,
 lng: 30.0145,
 docs: { idFront, idBack, motoPhoto, licFront, licBack, bikePhoto },
@@ -2347,14 +2899,13 @@ lucide.createIcons();
 };
 
 // =====================================================================
-// COURIER PORTAL: ADMIN APPROVAL CHECK + 5 TRANSFER ATTEMPTS + 6330 ADMIN ACCESS
+// COURIER PORTAL + EMBEDDED PILOT LIVE MAP
 // =====================================================================
 window.verifyCourierIdLogin = function(e) {
 e.preventDefault();
 const enteredCode = document.getElementById('courier-gate-id-input').value.trim().replace('#', '');
 if (!enteredCode) return;
 
-// Admin Master Code 6330 grants full access everywhere
 if (enteredCode === ADMIN_PIN) {
 isAdminUnlocked = true;
 authenticatedCourierId = ADMIN_MASTER_SESSION_ID;
@@ -2372,7 +2923,6 @@ showToast(`رقم الـ ID (${enteredCode}) غير مسجل! تأكد من ال
 return;
 }
 
-// Check if Admin has approved this pilot
 if (matchedCourier.approved === false) {
 showToast(`حسابك (ID: ${enteredCode}) بانتظار اعتماد الإدارة لأوراقك أولاً ⏳`, 'error');
 return;
@@ -2400,6 +2950,7 @@ if (el) el.classList.add('hidden');
 });
 const target = document.getElementById(`courier-${stepName}-screen`);
 if (target) target.classList.remove('hidden');
+if (stepName === 'orders') setTimeout(renderPilotActiveDeliveryMap, 120);
 window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
@@ -2433,6 +2984,73 @@ lng: 30.0145
 const pilot = state.couriers.find(c => c.id === authenticatedCourierId);
 if (!pilot || pilot.approved === false) return null;
 return pilot;
+}
+
+function renderPilotActiveDeliveryMap() {
+const mapEl = document.getElementById('pilot-active-delivery-map');
+if (!mapEl || mapEl.offsetParent === null) return;
+
+const isMaster = isAdminMasterPilot();
+const currentCourier = getAuthenticatedPilotObject();
+if (!currentCourier) return;
+
+const myActiveOrders = isMaster
+? state.orders.filter(o => o.status === 'active')
+: state.orders.filter(o => o.courierId === currentCourier.id && o.status === 'active');
+
+if (!pilotActiveMap) {
+pilotActiveMap = L.map('pilot-active-delivery-map').setView([31.2156, 30.0131], 14);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(pilotActiveMap);
+pilotMarkersGroup = L.layerGroup().addTo(pilotActiveMap);
+} else {
+pilotActiveMap.invalidateSize();
+}
+
+pilotMarkersGroup.clearLayers();
+const bounds = [];
+
+// Pilot's own location (C - Light Blue)
+if (currentCourier.lat && currentCourier.lng) {
+const cIcon = L.divIcon({
+className: '',
+html: '<div class="mersal-map-pin" style="width:32px;height:32px;background:#38BDF8;">C</div>',
+iconSize: [32, 32], iconAnchor: [16, 16]
+});
+L.marker([currentCourier.lat, currentCourier.lng], { icon: cIcon })
+.bindPopup(`<b>موقعك الحالي (COURIER)</b><br>${currentCourier.name}`)
+.addTo(pilotMarkersGroup);
+bounds.push([currentCourier.lat, currentCourier.lng]);
+}
+
+myActiveOrders.forEach(o => {
+if (o.dropOffLat && o.dropOffLng) {
+const dIcon = L.divIcon({
+className: '',
+html: '<div class="mersal-map-pin" style="width:34px;height:34px;background:#10B981;">D</div>',
+iconSize: [34, 34], iconAnchor: [17, 17]
+});
+L.marker([o.dropOffLat, o.dropOffLng], { icon: dIcon })
+.bindPopup(`<b>موقع العميل DROP OFF (D)</b><br>أوردر ${o.orderNumber} — ${o.customerName}<br>${o.address}`)
+.addTo(pilotMarkersGroup)
+.openPopup();
+bounds.push([o.dropOffLat, o.dropOffLng]);
+}
+if (o.vendorLat && o.vendorLng) {
+const vIcon = L.divIcon({
+className: '',
+html: '<div class="mersal-map-pin" style="width:32px;height:32px;background:#DC2626;">V</div>',
+iconSize: [32, 32], iconAnchor: [16, 16]
+});
+L.marker([o.vendorLat, o.vendorLng], { icon: vIcon })
+.bindPopup(`<b>الفرع VENDOR (V)</b><br>أوردر ${o.orderNumber}`)
+.addTo(pilotMarkersGroup);
+bounds.push([o.vendorLat, o.vendorLng]);
+}
+});
+
+if (bounds.length > 0) {
+pilotActiveMap.fitBounds(bounds, { padding: [35, 35], maxZoom: 16 });
+}
 }
 
 function renderCourierPortal() {
@@ -2471,7 +3089,8 @@ if (cardBadge) cardBadge.textContent = isMaster ? `${matchingOrders.length} مت
 const histBadge = document.getElementById('courier-card-history-badge');
 if (histBadge) histBadge.textContent = `${myDeliveredOrders.length} أوردر منفذ`;
 
-document.getElementById('portal-courier-id-badge').textContent = `ID: ${currentCourier.courierCode || '101'}`;
+const avgStars = currentCourier.ratingCount > 0 ? (currentCourier.ratingSum / currentCourier.ratingCount).toFixed(1) : '5.0';
+document.getElementById('portal-courier-id-badge').textContent = `ID: ${currentCourier.courierCode || '101'} • ⭐ ${avgStars}`;
 document.getElementById('portal-courier-vehicle-badge').textContent = `${vCfg.icon} ${courierVehicle}`;
 document.getElementById('portal-courier-welcome-name').textContent = `أهلاً بك يا ${currentCourier.name}`;
 document.getElementById('courier-ref-code-label').textContent = currentCourier.courierCode || '101';
@@ -2552,7 +3171,7 @@ return `
 }).join('');
 }
 
-// Active Orders for this Courier (with 5 Transfer Attempts button)
+// Active Orders for this Courier
 const myOrdersSection = document.getElementById('courier-my-orders-section');
 const myOrdersGrid = document.getElementById('courier-my-orders-grid');
 const myActiveOrders = isMaster
@@ -2580,7 +3199,7 @@ return `
 </div>
 <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
 <a href="https://www.google.com/maps/dir/?api=1&destination=${order.dropOffLat || 31.2156},${order.dropOffLng || 30.0131}" target="_blank" class="w-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-black py-2.5 px-3 rounded-xl text-center">
-🗺️ فتح موقع العميل (DROP OFF - D)
+🗺️ فتح توجيه GPS لموقع العميل (Google Maps)
 </a>
 <button onclick="markVendorArrivedByCourier('${order.id}')" class="flex-1 ${order.vendorLat ? 'bg-red-100 text-red-800 border border-red-300' : 'bg-red-600 hover:bg-red-700 text-white'} text-xs font-black py-2.5 px-3 rounded-xl text-center">
 ${order.vendorLat ? '📍 تم تسجيل الفرع (V)' : '📍 لقد وصلت للفرع (V)'}
@@ -2604,9 +3223,10 @@ ${canTransfer ? `
 </div>
 `;
 }).join('');
+setTimeout(renderPilotActiveDeliveryMap, 120);
 }
 
-// Payments Log Table
+// Payments Log Table + Pilot Rates Customer
 const logOrders = isMaster ? state.orders.filter(o => o.status === 'completed') : myDeliveredOrders;
 const totalEarnings = logOrders.reduce((s, o) => s + (o.fee || 0), 0);
 document.getElementById('courier-total-earnings-val').textContent = `${totalEarnings} ج.م`;
@@ -2631,15 +3251,18 @@ tbody.innerHTML = logOrders.length === 0
 const generalArea = (o.address || '').split('-')[0].trim();
 const commLabel = (o.commissionCharged || 0) === 0
 ? '<span class="text-emerald-600">مجاني 🎁</span>'
-: `<span class="text-red-600">-${o.commissionCharged} ج.م عمولة</span>`;
+: `<span class="text-red-600">-${o.commissionCharged} ج</span>`;
 const showFullAddr = isMaster || idx === 0;
+const rateBtn = !o.customerRatedByPilot
+? `<button type="button" onclick="openRatingModal('customer', '${o.id}', '${o.customerPhone}', '${o.customerName}')" class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-black text-[10px] mr-1">⭐ قيّم العميل</button>`
+: `<span class="text-amber-600 text-[10px]">(${o.customerRatingStars}⭐)</span>`;
 return `
 <tr>
 <td class="py-3 px-3 font-black text-navy-900" dir="ltr">${o.orderNumber} ${idx === 0 ? '<span class="text-[10px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">الأخير</span>' : ''}</td>
 <td class="py-3 px-3 text-slate-700">${showFullAddr ? o.address : generalArea + ' (مخفي للخصوصية)'}</td>
 <td class="py-3 px-3 text-slate-600">${o.pickupTimeStr || o.createdAtStr || '-'}</td>
 <td class="py-3 px-3 text-slate-600">${o.deliveryTimeStr || '-'}</td>
-<td class="py-3 px-3">${o.fee} ج.م (${commLabel})</td>
+<td class="py-3 px-3">${o.fee} ج (${commLabel}) ${rateBtn}</td>
 </tr>
 `;
 }).join('');
@@ -2681,6 +3304,13 @@ const commissionToCharge = isFreeTrial ? 0 : COMMISSION_FEE;
 const newBalance = (courier.balance || 0) - commissionToCharge;
 const newCompletedCount = (courier.completedOrders || 0) + 1;
 const nowTime = formatNowTimestamp();
+
+if (navigator.geolocation && !isMaster) {
+navigator.geolocation.getCurrentPosition(pos => {
+courier.lat = pos.coords.latitude;
+courier.lng = pos.coords.longitude;
+});
+}
 
 if (useCloudSync && currentUser) {
 await updateDoc(getPublicDoc('orders', orderId), {
@@ -2727,7 +3357,6 @@ const msg = isMaster
 showToast(msg, 'success');
 };
 
-// Pilot Transfers Accepted Order Back to Pool (Up to 5 Attempts)
 window.transferOrderBackToPool = async function(orderId) {
 const isMaster = isAdminMasterPilot();
 const order = state.orders.find(o => o.id === orderId);
@@ -2881,7 +3510,7 @@ const courier = getAuthenticatedPilotObject();
 if (!courier) return;
 
 const amount = parseFloat(document.getElementById('pilot-settle-amount').value);
-const screenshot = await fileToBase64(document.getElementById('pilot-settle-img').files[0]);
+const screenshot = await compressImageToBase64(document.getElementById('pilot-settle-img').files[0]);
 const settleId = 'STL_' + Date.now();
 
 const settleObj = {
@@ -2916,8 +3545,76 @@ window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
 };
 
 // =====================================================================
-// ADMIN DASHBOARD LOGIC (APPROVE/DELETE PILOTS, BAN CUSTOMERS, CANCEL/REFUND)
+// ADMIN DASHBOARD LOGIC (MART ITEMS + CSV EXPORT + APPROVE/BAN/REFUND)
 // =====================================================================
+window.exportDailyReportCSV = function() {
+const headers = ['رقم الأوردر', 'التاريخ', 'الوقت', 'اسم العميل', 'موبايل العميل', 'العنوان', 'التفاصيل', 'الوسيلة', 'الكابتن', 'قيمة التوصيل', 'العمولة', 'الحالة'];
+const rows = state.orders.map(o => [
+o.orderNumber, o.orderDateKey || '', o.createdAtStr || '', o.customerName, o.customerPhone,
+(o.address || '').replace(/,/g, ' '), (o.details || '').replace(/,/g, ' '), o.vehicle || '',
+o.courierName || 'غير معين', o.fee || 0, o.commissionCharged || 0, o.status
+]);
+const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+const link = document.createElement('a');
+link.href = URL.createObjectURL(blob);
+link.download = `mersal_report_${getTodayDateKey()}.csv`;
+link.click();
+showToast('تم تحميل تقرير إكسل بنجاح 📊', 'success');
+};
+
+window.handleAdminAddMartItem = async function(e) {
+e.preventDefault();
+const name = document.getElementById('adm-mart-name').value.trim();
+const price = parseFloat(document.getElementById('adm-mart-price').value);
+const category = document.getElementById('adm-mart-cat').value;
+const img = await compressImageToBase64(document.getElementById('adm-mart-img').files[0], 500, 0.8);
+const itemId = 'mart_' + Date.now();
+const newItem = { id: itemId, name, price, category, img };
+
+if (useCloudSync && currentUser) {
+await setDoc(getPublicDoc('mart_products', itemId), newItem);
+} else {
+state.martProducts.unshift(newItem);
+saveFallbackState();
+}
+e.target.reset();
+showToast(`تم إضافة "${name}" إلى مِرسال مارت بنجاح! 🛒`, 'success');
+};
+
+window.deleteAdminMartItem = async function(itemId) {
+if (useCloudSync && currentUser) {
+await deleteDoc(getPublicDoc('mart_products', itemId));
+} else {
+state.martProducts = (state.martProducts || []).filter(p => p.id !== itemId);
+saveFallbackState();
+}
+showToast('تم حذف المنتج من المارت', 'info');
+};
+
+function renderAdminMartGrid() {
+const grid = document.getElementById('admin-mart-items-grid');
+if (!grid) return;
+const items = state.martProducts || DEFAULT_MART_PRODUCTS;
+grid.innerHTML = items.map(p => `
+<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+<div>
+<img src="${p.img}" alt="${p.name}" class="w-full h-28 object-cover bg-slate-100">
+<div class="p-3">
+<span class="text-[10px] font-bold text-emerald-700">${p.category}</span>
+<h4 class="font-black text-navy-900 text-xs mt-0.5">${p.name}</h4>
+<p class="text-amber-600 font-black text-xs mt-1">${p.price} ج.م</p>
+</div>
+</div>
+<div class="px-3 pb-3">
+<button type="button" onclick="deleteAdminMartItem('${p.id}')" class="w-full bg-red-50 hover:bg-red-100 text-red-700 font-extrabold text-[11px] py-1.5 rounded-lg">
+🗑️ حذف المنتج
+</button>
+</div>
+</div>
+`).join('');
+}
+
 window.requestAdminAccess = function() {
 if (isAdminUnlocked || isAdminMasterPilot()) {
 isAdminUnlocked = true;
@@ -2957,17 +3654,18 @@ showToast('تم قفل لوحة الإدارة بنجاح 🔒', 'info');
 };
 
 window.switchAdminSubTab = function(subName) {
-['map', 'orders', 'couriers', 'settlements', 'customers'].forEach(t => {
+['map', 'orders', 'mart', 'couriers', 'settlements', 'customers'].forEach(t => {
 const panel = document.getElementById(`admin-subtab-${t}`);
 const btn = document.getElementById(`admin-tab-btn-${t}`);
+if (!panel || !btn) return;
 if (t === subName) {
 panel.classList.remove('hidden');
-if (t === 'orders') panel.classList.add('grid');
-btn.className = 'flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-navy-900 text-white shadow-sm';
+if (t === 'orders' || t === 'mart') panel.classList.add('grid');
+btn.className = 'flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 bg-navy-900 text-white shadow-sm';
 } else {
 panel.classList.add('hidden');
-if (t === 'orders') panel.classList.remove('grid');
-btn.className = 'flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-2';
+if (t === 'orders' || t === 'mart') panel.classList.remove('grid');
+btn.className = 'flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-1.5';
 }
 });
 if (subName === 'map') setTimeout(renderAdminDispatchMap, 120);
@@ -3004,6 +3702,7 @@ assignSelect.innerHTML = `<option value="OPEN">📢 نشر متاح لطياري
 eligibleCouriers.map(c => `<option value="${c.id}">[ID: ${c.courierCode || '101'}] ${c.name} (${c.vehicle})</option>`).join('');
 
 renderAdminOrdersList();
+renderAdminMartGrid();
 renderAdminCouriersGrid();
 renderAdminSettlementsList();
 renderAdminCustomersTable();
@@ -3241,7 +3940,6 @@ ${order.status !== 'cancelled' ? `
 }).join('');
 }
 
-// Cancel Order Even After Delivery & Refund Commission to Driver
 window.cancelOrderAndRefundCommission = async function(orderId) {
 const order = state.orders.find(o => o.id === orderId);
 if (!order || order.status === 'cancelled') return;
@@ -3294,7 +3992,6 @@ m.classList.remove('hidden');
 m.classList.add('flex');
 };
 
-// Approve or Delete Pilot in Admin Dashboard
 window.approvePilotByAdmin = async function(courierId) {
 const courier = state.couriers.find(c => c.id === courierId);
 if (!courier) return;
@@ -3340,6 +4037,7 @@ const isApproved = c.approved !== false;
 const blocked = isCourierBlockedByLimit(c);
 const freeLeft = Math.max(0, FREE_TRIAL_LIMIT - (c.completedOrders || 0));
 const docs = c.docs || {};
+const avgStars = c.ratingCount > 0 ? (c.ratingSum / c.ratingCount).toFixed(1) : '5.0';
 return `
 <div class="bg-white rounded-2xl border ${!isApproved ? 'border-amber-400 bg-amber-50/20' : (!blocked ? 'border-slate-200/80' : 'border-red-300 bg-red-50/20')} p-4 shadow-sm flex flex-col justify-between space-y-3">
 <div class="flex items-start justify-between gap-2">
@@ -3347,6 +4045,7 @@ return `
 <div class="flex items-center gap-2 mb-1">
 <span class="bg-navy-900 text-gold-400 font-black text-xs px-2.5 py-0.5 rounded-lg" dir="ltr">ID: ${c.courierCode || '101'}</span>
 <h4 class="font-extrabold text-navy-900 text-sm">${c.name}</h4>
+<span class="text-[11px] font-black text-amber-600">⭐ ${avgStars}</span>
 </div>
 <p class="text-xs text-slate-500">${c.area} • ${c.vehicle}</p>
 <p class="text-[11px] font-bold text-slate-600 mt-0.5" dir="ltr">${c.phone} ${c.nationalId ? `• ${c.nationalId}` : ''}</p>
@@ -3374,7 +4073,6 @@ ${!isApproved ? '⏳ بانتظار القبول' : (!blocked ? '✅ معتمد 
 <p class="text-sm font-black ${(c.balance || 0) < 0 ? 'text-red-600' : 'text-emerald-700'}">${c.balance || 0} ج</p>
 </div>
 </div>
-<!-- Uploaded Verification Photos -->
 <div class="flex flex-wrap gap-1.5">
 ${docs.idFront ? `<button type="button" onclick="openDocPreview('بطاقة (وش) - ${c.name}', '${docs.idFront}')" class="bg-slate-100 hover:bg-slate-200 text-[11px] font-bold px-2 py-1 rounded-lg">🪪 البطاقة (وش)</button>` : ''}
 ${docs.idBack ? `<button type="button" onclick="openDocPreview('بطاقة (ضهر) - ${c.name}', '${docs.idBack}')" class="bg-slate-100 hover:bg-slate-200 text-[11px] font-bold px-2 py-1 rounded-lg">🪪 البطاقة (ضهر)</button>` : ''}
@@ -3463,6 +4161,8 @@ transferAttemptsUsed: 0,
 completedOrders: 0,
 balance: 0,
 referralBonus: 0,
+ratingSum: 5,
+ratingCount: 1,
 lat: 31.2165,
 lng: 30.0145,
 docs: {},
@@ -3480,7 +4180,6 @@ e.target.reset();
 showToast(`تم إضافة "${name}" برقم ID: ${newCode} وتفعيله فوراً!`, 'success');
 };
 
-// Click Customer Name to View All Their Orders + Ban/Unban Customer
 window.openCustomerOrdersModal = function(phone) {
 const customer = state.customers.find(c => c.phone === phone) || { name: 'عميل', phone, banned: false };
 const custOrders = state.orders.filter(o => (o.customerPhone || '').trim() === phone);
@@ -3541,6 +4240,7 @@ const addrsHtml = (c.addresses || []).map(a =>
 `<div class="text-xs text-slate-600"><strong class="text-navy-900">${a.label}:</strong> ${a.details}</div>`
 ).join('');
 const isBanned = Boolean(c.banned);
+const avgCustStars = c.ratingCount > 0 ? (c.ratingSum / c.ratingCount).toFixed(1) : '5.0';
 return `
 <tr class="hover:bg-slate-50 ${isBanned ? 'bg-red-50/40' : ''}">
 <td class="py-3 px-4 font-extrabold text-xs sm:text-sm">
@@ -3551,10 +4251,11 @@ ${isBanned ? '<span class="mr-1.5 text-[10px] bg-red-100 text-red-700 px-2 py-0.
 </td>
 <td class="py-3 px-4 font-bold text-slate-700 text-xs" dir="ltr">${c.phone}</td>
 <td class="py-3 px-4 space-y-1">${addrsHtml || '<span class="text-xs text-slate-400">غير مسجل</span>'}</td>
-<td class="py-3 px-4">
+<td class="py-3 px-4 space-y-1">
 <button type="button" onclick="openCustomerOrdersModal('${c.phone}')" class="bg-sky-100 hover:bg-sky-200 text-sky-800 font-black text-xs px-2.5 py-1 rounded-full">
 ${c.orderCount || 1} أوردر 👁️
 </button>
+<span class="block text-[11px] font-black text-amber-600">تقييم: ⭐ ${avgCustStars}</span>
 </td>
 <td class="py-3 px-4 flex flex-wrap items-center gap-1.5">
 <a href="https://wa.me/${formatPhoneWA(c.phone)}" target="_blank" class="inline-flex items-center gap-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-bold px-2.5 py-1.5 rounded-lg">
@@ -3569,7 +4270,6 @@ ${isBanned ? 'فك الحظر ✅' : 'حظر العميل 🚫'}
 }).join('');
 };
 
-// Wallet Recharge Modal
 window.openRechargeModal = function(preselectedId = '') {
 if (state.couriers.length === 0) {
 showToast('أضف طياراً أولاً من لوحة الإدارة', 'error');
@@ -3625,7 +4325,6 @@ closeRechargeModal();
 showToast(`تم شحن ${amount} ج.م لـ ${courier.name} (ID: ${courier.courierCode}) بنجاح! رصيده الآن ${updatedBalance} ج.م`, 'success');
 };
 
-// Support & Issues
 window.submitCourierIssue = function(e) {
 e.preventDefault();
 const courier = getAuthenticatedPilotObject();
@@ -3651,12 +4350,11 @@ window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(msg)}`, '
 e.target.reset();
 };
 
-// Navigation & Utilities
 window.switchMainPage = function(pageName) {
 document.getElementById('page-standalone-register').classList.add('hidden');
 document.getElementById('main-top-header').classList.remove('hidden');
 
-['customer', 'myorders', 'courier', 'admin', 'support'].forEach(p => {
+['customer', 'mart', 'myorders', 'courier', 'admin', 'support'].forEach(p => {
 const section = document.getElementById(`page-${p}`);
 const btn = document.getElementById(`nav-page-${p}`);
 if (section) {
@@ -3665,14 +4363,15 @@ else section.classList.add('hidden');
 }
 if (btn) {
 if (p === pageName) {
-btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 bg-gold-400 text-navy-900 shadow-sm shrink-0';
+btn.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-gold-400 text-navy-900 shadow-sm shrink-0';
 } else {
-btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-navy-700/70 transition flex items-center gap-2 shrink-0';
+btn.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-navy-700/70 transition flex items-center gap-1.5 shrink-0';
 }
 }
 });
 
 if (pageName === 'customer') openCustomerStep('choice');
+else if (pageName === 'mart') { loadSavedCustomerAutofill(); renderMartCatalog(); }
 else if (pageName === 'myorders') renderCustomerPreviousOrdersAuto();
 else if (pageName === 'courier') renderCourierPortal();
 else if (pageName === 'admin') setTimeout(renderAdminDispatchMap, 120);
