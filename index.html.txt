@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مِرسال - Mersal Delivery | منصة التوصيل الذكية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#080D1A',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F8FAFC;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-16">
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Admin PIN Modal (Secret Passcode: 6330) -->
+    <div id="admin-pin-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 border border-slate-100 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center mx-auto mb-4 shadow-md">
+                <i data-lucide="lock" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-black text-navy-900 mb-1">دخول لوحة الإدارة</h3>
+            <p class="text-xs text-slate-500 mb-1">حساب المالك: <strong class="text-navy-900" dir="ltr">momen.m.kamel.9@gmail.com</strong></p>
+            <p class="text-xs text-slate-500 mb-4">أدخل رمز المرور الخاص بالإدارة للمتابعة</p>
+            <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+                <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="6" required placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-black rounded-xl border border-slate-300 px-4 py-3 focus:border-navy-900 focus:ring-2 focus:ring-navy-900/15 outline-none" dir="ltr">
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeAdminPinModal()" class="flex-1 py-2.5 rounded-xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">إلغاء</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl text-sm font-extrabold text-navy-900 bg-gold-400 hover:bg-gold-500 transition shadow">دخول</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Wallet Recharge Modal (With Instant Search by ID or Phone) -->
+    <div id="recharge-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-100">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                        <i data-lucide="wallet" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">شحن رصيد طيار</h3>
+                        <p class="text-xs text-slate-500">ابحث بالـ ID أو رقم الموبايل لشحن المحفظة فوراً</p>
+                    </div>
+                </div>
+                <button onclick="closeRechargeModal()" class="text-slate-400 hover:text-slate-600 w-8 h-8 rounded-lg flex items-center justify-center">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <form id="modal-recharge-form" onsubmit="handleRechargeSubmit(event)">
+                <!-- Instant Search Input by ID or Phone -->
+                <div class="mb-3">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">بحث سريع بالـ ID (مثل 101) أو رقم الموبايل:</label>
+                    <input type="text" id="recharge-search-input" oninput="filterRechargeCouriers(this.value)" placeholder="اكتب رقم الـ ID أو الموبايل..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-bold focus:border-navy-900 outline-none">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">الطيار المحدد</label>
+                    <select id="recharge-courier-select" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold bg-slate-50 focus:bg-white focus:border-amber-500 outline-none transition"></select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">باقات الشحن السريعة</label>
+                    <div class="grid grid-cols-3 gap-2 mb-3">
+                        <button type="button" onclick="setRechargeAmount(50)" class="py-2 px-3 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-900 font-extrabold text-sm transition">50 ج.م</button>
+                        <button type="button" onclick="setRechargeAmount(100)" class="py-2 px-3 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-900 font-extrabold text-sm transition">100 ج.م</button>
+                        <button type="button" onclick="setRechargeAmount(200)" class="py-2 px-3 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-900 font-extrabold text-sm transition">200 ج.م</button>
+                    </div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">أو اكتب المبلغ يدوياً (بالجنيه):</label>
+                    <input type="number" id="recharge-amount-input" min="5" step="5" required placeholder="مثال: 50" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold focus:border-amber-500 outline-none transition">
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeRechargeModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">إلغاء</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-extrabold text-navy-900 bg-gold-400 hover:bg-gold-500 transition shadow-sm flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4"></i> تأكيد الشحن
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TOP NAVIGATION HEADER (CUSTOMER-FOCUSED 3 TABS + COURIER PORTAL BUTTON)   -->
+    <!-- ========================================================================= -->
+    <header id="main-top-header" class="bg-navy-900 text-white shadow-lg sticky top-0 z-40 border-b border-navy-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Logo & Name (5 clicks opens Admin PIN modal secretly) -->
+            <div class="flex items-center gap-3 cursor-pointer select-none" onclick="handleBrandLogoTap()">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-900 flex items-center justify-center font-black shadow-md shrink-0">
+                    <i data-lucide="bike" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">مِرسال <span class="text-gold-400 text-base font-extrabold">| Mersal</span></h1>
+                        <span id="db-connection-badge" class="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-ring"></span> متصل لحظياً
+                        </span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-300">أسرع دليفري في منطقتنا</p>
+                </div>
+            </div>
+
+            <!-- 3 Customer Navigation Tabs (الرئيسية للعملاء | طلباتي السابقة | دعم العملاء) -->
+            <nav id="customer-nav-bar" class="flex items-center gap-1.5 bg-navy-800/90 p-1.5 rounded-2xl border border-slate-700/70 overflow-x-auto max-w-full order-3 lg:order-2 w-full lg:w-auto justify-between sm:justify-center">
+                <button onclick="switchMainPage('customer')" id="nav-page-customer" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 bg-gold-400 text-navy-900 shadow-sm shrink-0">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <span>الرئيسية (للعملاء)</span>
+                </button>
+                <button onclick="switchMainPage('myorders')" id="nav-page-myorders" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-navy-700/70 transition flex items-center gap-2 shrink-0">
+                    <i data-lucide="receipt" class="w-4 h-4 text-gold-400"></i>
+                    <span>طلباتي السابقة</span>
+                </button>
+                <button onclick="switchMainPage('support')" id="nav-page-support" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-navy-700/70 transition flex items-center gap-2 shrink-0">
+                    <i data-lucide="headphones" class="w-4 h-4 text-sky-400"></i>
+                    <span>دعم العملاء</span>
+                </button>
+            </nav>
+
+            <!-- Right Actions: Courier Portal (ID Locked) + WhatsApp -->
+            <div class="flex items-center gap-2 order-2 lg:order-3">
+                <button onclick="switchMainPage('courier')" id="nav-page-courier" class="bg-navy-800 hover:bg-navy-700 text-gold-400 border border-gold-400/40 font-extrabold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow transition flex items-center gap-1.5 relative">
+                    <i data-lucide="send" class="w-4 h-4 text-emerald-400"></i>
+                    <span>بوابة الطيارين</span>
+                    <span id="nav-available-orders-badge" class="hidden bg-emerald-500 text-white text-[10px] font-black px-1.5 py-0.2 rounded-full">0</span>
+                </button>
+                <a href="https://wa.me/201120594162" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm px-3 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline" dir="ltr">01120594162</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================================= -->
+    <!-- STANDALONE COURIER REGISTRATION FORM PAGE (?page=register - LIKE GOOGLE FORM) -->
+    <!-- ========================================================================= -->
+    <section id="page-standalone-register" class="hidden max-w-xl mx-auto px-4 pt-6 pb-12 space-y-5">
+        <!-- Form Header Banner (Google Form Style) -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-slate-200">
+            <div class="h-3.5 bg-gradient-to-l from-gold-400 via-amber-500 to-navy-900"></div>
+            <div class="p-6 sm:p-8 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-1.5 bg-navy-900 text-gold-400 text-xs font-extrabold px-3 py-1 rounded-full">
+                        <i data-lucide="bike" class="w-3.5 h-3.5"></i> مِرسال دليفري
+                    </span>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1 rounded-full">
+                        تفعيل فوري + 2 أوردر مجاني 🎁
+                    </span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-navy-900">استمارة تسجيل طيار جديد</h2>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    أهلاً بك في فريق <strong>مِرسال دليفري</strong>! املأ بياناتك بالأسفل وسيتم تفعيل حسابك فوراً وإعطاؤك <strong>رقم ID خاص بك</strong> للدخول إلى بوابة الطيارين واستقبال الأوردرات.
+                </p>
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs text-amber-900 font-semibold">
+- أول <strong>2 أوردر مجاناً بالكامل</strong> للتجربة — وبعدها 5 ج.م عمولة فقط على الأوردر.
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Form Card -->
+        <div id="standalone-form-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200">
+            <form id="standalone-courier-form" onsubmit="handleStandaloneCourierRegistration(event)" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-extrabold text-navy-900 mb-1.5">الاسم بالكامل (ثلاثي) <span class="text-red-500">*</span></label>
+                    <input type="text" id="st-reg-name" required placeholder="اكتب اسمك الثلاثي هنا" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-semibold focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-extrabold text-navy-900 mb-1.5">رقم الموبايل (واتساب) <span class="text-red-500">*</span></label>
+                    <input type="tel" id="st-reg-phone" required placeholder="01xxxxxxxxx" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold text-left focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none" dir="ltr">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-extrabold text-navy-900 mb-1.5">وسيلة التوصيل <span class="text-red-500">*</span></label>
+                    <select id="st-reg-vehicle" required class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold bg-slate-50 focus:bg-white focus:border-navy-900 outline-none">
+                        <option value="موتوسيكل">🏍️ موتوسيكل</option>
+                        <option value="ووكر">🚶 ووكر (مشي)</option>
+                        <option value="عجلة">🚲 عجلة</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-extrabold text-navy-900 mb-1.5">المنطقة السكنية / الشارع <span class="text-red-500">*</span></label>
+                    <input type="text" id="st-reg-area" required placeholder="مثال: سيدي بشر / العصافرة / المندرة" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-semibold focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-extrabold text-navy-900 mb-1.5">الرقم القومي (14 رقم للتوثيق والأمان) <span class="text-red-500">*</span></label>
+                    <input type="text" id="st-reg-nid" required maxlength="14" minlength="14" inputmode="numeric" placeholder="اكتب الـ 14 رقم الموجودين في البطاقة" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold text-left focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none" dir="ltr">
+                </div>
+
+                <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-gold-400 font-black text-base py-4 px-6 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                    <span>إرسال وتفعيل حسابي الآن</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Instant Success & Assigned ID Card -->
+        <div id="standalone-success-card" class="hidden bg-white rounded-3xl overflow-hidden shadow-xl border-2 border-emerald-500">
+            <div class="h-3.5 bg-emerald-500"></div>
+            <div class="p-6 sm:p-8 text-center space-y-5">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                </div>
+                <div class="space-y-1">
+                    <h3 id="st-success-name" class="text-2xl font-black text-navy-900">تم تسجيلك بنجاح يا كابتن!</h3>
+                    <p class="text-xs sm:text-sm text-slate-600">تمت إضافتك في القوى العاملة وتفعيل حسابك مع <strong>2 أوردر مجاني</strong>.</p>
+                </div>
+
+                <!-- Large Courier ID Badge -->
+                <div class="bg-navy-900 text-white rounded-2xl p-5 max-w-xs mx-auto border-2 border-gold-400 shadow-md">
+                    <p class="text-xs text-slate-300 font-bold mb-1">رقم الـ ID الخاص بك للدخول والشحن:</p>
+                    <p id="st-assigned-id-display" class="text-4xl font-black text-gold-400 tracking-wider" dir="ltr">101</p>
+                    <p class="text-[11px] text-emerald-300 mt-1.5">احفظ هذا الرقم جيداً للدخول لبوابة الطيارين</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button type="button" onclick="enterCourierPortalWithAssignedId()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm py-3.5 px-5 rounded-2xl shadow transition flex items-center justify-center gap-2">
+                        <i data-lucide="log-in" class="w-5 h-5"></i>
+                        <span>دخول بوابة الطيارين الآن</span>
+                    </button>
+                    <a id="st-success-wa-btn" href="#" target="_blank" class="flex-1 bg-slate-100 hover:bg-slate-200 text-navy-900 font-extrabold text-sm py-3.5 px-5 rounded-2xl transition flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-5 h-5 text-emerald-600"></i>
+                        <span>إرسال بياناتي لواتساب الإدارة</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- PAGE 1: CUSTOMER PORTAL & ORDER NOW (SINGLE-FOCUS MOBILE STEP DESIGN)     -->
+    <!-- ========================================================================= -->
+    <main id="page-customer" class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+        
+        <!-- Live Active Order Tracker for the Current Customer -->
+        <div id="customer-live-tracker" class="hidden bg-gradient-to-l from-emerald-950 via-navy-900 to-navy-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl border-2 border-gold-400/70">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="bg-gold-400 text-navy-900 rounded-2xl px-4 py-2.5 text-center shadow-lg shrink-0 border-2 border-white/20">
+                        <span class="block text-[10px] font-black leading-none mb-1">رقم أوردر اليوم</span>
+                        <span id="tracker-order-id" class="block text-2xl sm:text-3xl font-black leading-none" dir="ltr">#1</span>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1 text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-ring"></span> متابعة طلبك المباشر
+                            </span>
+                            <span id="tracker-order-date" class="text-[11px] text-slate-400 font-bold"></span>
+                        </div>
+                        <h3 id="tracker-status-title" class="text-base sm:text-lg font-black mt-1 text-white">جاري البحث عن أقرب طيار لطلبك...</h3>
+                        <p id="tracker-status-sub" class="text-xs text-slate-300 mt-0.5">طلبك معروض الآن أمام جميع طيارين مِرسال وسيتم قبوله خلال ثوانٍ.</p>
+                    </div>
+                </div>
+                <div id="tracker-courier-actions" class="hidden flex items-center gap-2 w-full sm:w-auto">
+                    <a id="tracker-call-btn" href="#" class="flex-1 sm:flex-none justify-center bg-white text-navy-900 hover:bg-slate-100 font-extrabold text-xs px-4 py-3 rounded-xl shadow transition flex items-center gap-1.5">
+                        <i data-lucide="phone" class="w-4 h-4 text-emerald-600"></i>
+                        <span>اتصال بالكابتن</span>
+                    </a>
+                    <a id="tracker-wa-btn" href="#" target="_blank" class="flex-1 sm:flex-none justify-center bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs px-4 py-3 rounded-xl shadow transition flex items-center gap-1.5">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>واتساب الكابتن</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 0: INITIAL TWO LARGE CHOICE CARDS -->
+        <div id="customer-choice-screen" class="space-y-5 py-2 sm:py-6">
+            <div class="text-center space-y-1.5">
+                <span class="inline-flex items-center gap-1.5 bg-navy-900 text-gold-400 px-3.5 py-1 rounded-full text-xs font-extrabold shadow-sm">
+                    <i data-lucide="zap" class="w-3.5 h-3.5"></i> أسرع دليفري في منطقتنا
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black text-navy-900">أهلاً بيك في <span class="text-gold-600">مِرسال دليفري</span></h2>
+                <p class="text-xs sm:text-sm text-slate-500 font-semibold">اختار اللي محتاجه دلوقتي عشان نبدأ فوراً</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                <!-- Card 1: Who is Mersal Delivery? -->
+                <button type="button" onclick="openCustomerStep('about')" class="group text-right bg-gradient-to-br from-navy-900 via-navy-800 to-slate-900 hover:from-navy-800 hover:to-navy-900 text-white rounded-3xl p-7 sm:p-9 shadow-xl border-2 border-navy-800 hover:border-gold-400 transition-all duration-300 flex flex-col justify-between min-h-[230px] sm:min-h-[270px] relative overflow-hidden">
+                    <div class="absolute -left-10 -bottom-10 w-44 h-44 bg-gold-400/10 rounded-full blur-2xl group-hover:bg-gold-400/20 transition"></div>
+                    <div class="flex items-center justify-between w-full relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-gold-400/15 border border-gold-400/30 text-gold-400 flex items-center justify-center group-hover:scale-110 transition">
+                            <i data-lucide="info" class="w-8 h-8"></i>
+                        </div>
+                        <span class="bg-white/10 text-gold-300 text-xs font-extrabold px-3 py-1.5 rounded-full">اعرف أكتر عنّا</span>
+                    </div>
+                    <div class="space-y-2 mt-6 relative z-10">
+                        <h3 class="text-xl sm:text-2xl font-black leading-snug text-white">
+                            مين هو <span class="text-gold-400">Mersal Delivery - مِرسال دليفري؟</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            تعرف على خدماتنا، سرعة التوصيل في منطقتنا، إزاي بنحفظ عنوانك، وليه إحنا أأمن اختيار لطلبات بيتك.
+                        </p>
+                    </div>
+                    <div class="pt-4 mt-2 flex items-center gap-2 text-gold-400 font-extrabold text-sm relative z-10">
+                        <span>اضغط للتفاصيل والمميزات</span>
+                        <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition"></i>
+                    </div>
+                </button>
+
+                <!-- Card 2: Order Now -->
+                <button type="button" onclick="openCustomerStep('order')" class="group text-right bg-gradient-to-br from-gold-400 via-amber-400 to-gold-500 hover:from-gold-500 hover:to-amber-500 text-navy-900 rounded-3xl p-7 sm:p-9 shadow-xl border-2 border-gold-500 transition-all duration-300 flex flex-col justify-between min-h-[230px] sm:min-h-[270px] relative overflow-hidden">
+                    <div class="absolute -left-10 -bottom-10 w-44 h-44 bg-white/25 rounded-full blur-2xl group-hover:bg-white/35 transition"></div>
+                    <div class="flex items-center justify-between w-full relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center shadow-md group-hover:scale-110 transition">
+                            <i data-lucide="rocket" class="w-8 h-8"></i>
+                        </div>
+                        <span class="bg-navy-900 text-gold-400 text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">توصيل فوري ⚡</span>
+                    </div>
+                    <div class="space-y-2 mt-6 relative z-10">
+                        <h3 class="text-2xl sm:text-3xl font-black leading-snug text-navy-900">
+                            اطلب أوردر الآن
+                        </h3>
+                        <p class="text-xs sm:text-sm text-navy-900/85 font-bold leading-relaxed">
+                            اكتب طلبك في ثواني وهيوصل فوراً لكل طيارين مِرسال.. ولو طلبت قبل كده هتلاقي عنوانك محفوظ وجاهز!
+                        </p>
+                    </div>
+                    <div class="pt-4 mt-2 flex items-center gap-2 text-navy-900 font-black text-sm relative z-10">
+                        <span>ابدأ تسجيل طلبك دلوقتي</span>
+                        <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition"></i>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 1: ABOUT MERSAL SCREEN -->
+        <div id="customer-about-screen" class="hidden space-y-6">
+            <div class="flex items-center justify-between bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                <button type="button" onclick="openCustomerStep('choice')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-navy-900 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    <span>رجوع</span>
+                </button>
+                <span class="text-xs sm:text-sm font-black text-navy-900">عن مِرسال دليفري</span>
+            </div>
+
+            <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-slate-900 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden border border-slate-700/60">
+                <div class="space-y-5 relative z-10">
+                    <span class="inline-flex items-center gap-2 bg-gold-400/20 text-gold-300 border border-gold-400/30 px-3.5 py-1 rounded-full text-xs font-extrabold">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i> خدمة توصيل محلية موثوقة
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-black leading-tight">
+                        طلباتك من أي مكان.. <span class="text-gold-400">لحد باب بيتك</span> في دقائق!
+                    </h2>
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                        إحنا فريق من شباب منطقتك، حافظين كل شارع وحارة، وجاهزين نقضي كل مشاويرك وطلبات بيتك بأمانة وسرعة.
+                        <strong class="text-gold-400">سجل عنوانك مرة واحدة فقط</strong> وهيفضل محفوظ على موبايلك عشان تطلب في المرات الجاية بضغطة زرار واحدة!
+                    </p>
+                    <div class="grid grid-cols-3 gap-3 pt-2">
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 text-center">
+                            <p class="text-gold-400 font-black text-lg sm:text-2xl">15-25</p>
+                            <p class="text-[11px] sm:text-xs text-slate-200 mt-0.5">دقيقة متوسط التوصيل</p>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 text-center">
+                            <p class="text-emerald-400 font-black text-lg sm:text-2xl">100%</p>
+                            <p class="text-[11px] sm:text-xs text-slate-200 mt-0.5">طيارين موثقين بالبطاقة</p>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 text-center">
+                            <p class="text-sky-400 font-black text-lg sm:text-2xl">حفظ تلقائي</p>
+                            <p class="text-[11px] sm:text-xs text-slate-200 mt-0.5">لعنوانك لسهولة الطلب</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+                <h3 class="text-lg sm:text-xl font-black text-navy-900 mb-4 flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-gold-500"></i>
+                    <span>بنجيبلك إيه في مِرسال؟</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <span class="text-3xl">🛒</span>
+                        <div>
+                            <h4 class="font-extrabold text-navy-900 text-sm sm:text-base">طلبات السوبر ماركت</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">ابعت ليستة طلبات البيت وهنشتريها ونجيبلك الفاتورة لحد باب الشقة.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <span class="text-3xl">💊</span>
+                        <div>
+                            <h4 class="font-extrabold text-navy-900 text-sm sm:text-base">الصيدلية والطوارئ</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">أدوية أو مستلزمات طبية بتوصلك في أسرع وقت ممكن.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <span class="text-3xl">🥬</span>
+                        <div>
+                            <h4 class="font-extrabold text-navy-900 text-sm sm:text-base">الخضار والفاكهة</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">بننقيلك أنضف خضار وفاكهة من السوق كأننا بنشتري لبيوتنا.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <span class="text-3xl">📦</span>
+                        <div>
+                            <h4 class="font-extrabold text-navy-900 text-sm sm:text-base">الأمانات والمشاوير</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">توصيل شنط، أوراق، مفاتيح، أو طلبات المطاعم المفضلة ليك.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-3">
+                    <button type="button" onclick="openCustomerStep('order')" class="w-full sm:flex-1 bg-gold-400 hover:bg-gold-500 text-navy-900 font-black py-4 px-6 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 text-base sm:text-lg">
+                        <i data-lucide="rocket" class="w-5 h-5"></i>
+                        <span>اطلب أوردر دلوقتي</span>
+                    </button>
+                    <button type="button" onclick="openCustomerStep('choice')" class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-4 px-6 rounded-2xl transition text-sm">
+                        رجوع للقائمة
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2: DIRECT ORDER FORM SCREEN -->
+        <div id="customer-order-screen" class="hidden space-y-5 max-w-2xl mx-auto">
+            <div class="flex items-center justify-between bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                <button type="button" onclick="openCustomerStep('choice')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-navy-900 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    <span>رجوع</span>
+                </button>
+                <div class="flex items-center gap-2">
+                    <span id="saved-profile-badge" class="hidden text-xs font-extrabold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+                        <i data-lucide="check-circle" class="w-3.5 h-3.5 inline ml-0.5"></i> بياناتك محفوظة
+                    </span>
+                    <span class="bg-navy-900 text-gold-400 text-xs font-black px-3 py-1 rounded-full">
+                        أوردر اليوم: <span id="next-order-num-preview" dir="ltr">#1</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border-2 border-gold-400 shadow-xl p-6 sm:p-8">
+                <div class="flex items-center gap-3.5 border-b border-slate-100 pb-5 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center shadow shrink-0">
+                        <i data-lucide="send" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-black text-navy-900">اطلب دليفري الآن</h3>
+                        <p class="text-xs sm:text-sm text-slate-500">يصل طلبك فوراً لجميع طيارين مِرسال في منطقتك</p>
+                    </div>
+                </div>
+
+                <form id="customer-order-form" onsubmit="handleCustomerDirectOrder(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">رقم الموبايل (واتساب) *</label>
+                            <input type="tel" id="cust-phone" required placeholder="01xxxxxxxxx" onblur="lookupCustomerProfileByPhone(this.value)" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-base font-bold text-left focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none" dir="ltr">
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">اسم حضرتك *</label>
+                            <input type="text" id="cust-name" required placeholder="مثال: أستاذ أحمد" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-base font-semibold focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none">
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <label class="text-xs sm:text-sm font-extrabold text-navy-900 flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-red-500"></i>
+                                <span>عنوان التوصيل</span>
+                            </label>
+                            <select id="cust-address-label" class="text-xs sm:text-sm font-bold bg-white border border-slate-300 rounded-xl px-3 py-1.5 outline-none">
+                                <option value="البيت 🏠">البيت 🏠</option>
+                                <option value="الشغل 🏢">الشغل 🏢</option>
+                                <option value="عنوان آخر 📍">عنوان آخر 📍</option>
+                            </select>
+                        </div>
+
+                        <div id="saved-addresses-pills" class="hidden flex flex-wrap gap-2 pt-1"></div>
+
+                        <input type="text" id="cust-address" required placeholder="اكتب العنوان بالتفصيل (الشارع - رقم العمارة - الدور - علامة مميزة)" class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm sm:text-base focus:border-navy-900 outline-none">
+                        <p class="text-xs text-slate-500 flex items-center gap-1.5">
+                            <i data-lucide="bookmark-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                            <span>سيتم حفظ اسمك وعنوانك تلقائياً لتسهيل طلباتك القادمة.</span>
+                        </p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">اكتب تفاصيل طلبك *</label>
+                        <textarea id="cust-details" rows="4" required placeholder="مثال: 1 علبة لبن جهينة + 2 جبنة فيتا + رغيف عيش فينو من سوبر ماركت..." class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm sm:text-base focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none"></textarea>
+                    </div>
+
+                    <button type="submit" id="cust-submit-order-btn" class="w-full bg-navy-900 hover:bg-navy-800 text-gold-400 font-black py-4 px-6 rounded-2xl shadow-lg transition flex items-center justify-center gap-2.5 text-base sm:text-lg">
+                        <i data-lucide="rocket" class="w-5 h-5"></i>
+                        <span>أرسل الطلب للطيارين الآن</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================================================= -->
+    <!-- PAGE 1.5: CUSTOMER PREVIOUS ORDERS & ORDER NUMBER LOOKUP (طلباتي السابقة)  -->
+    <!-- ========================================================================= -->
+    <section id="page-myorders" class="hidden max-w-4xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+        <div class="bg-gradient-to-l from-navy-900 via-navy-800 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+            <span class="text-xs font-extrabold bg-gold-400/20 text-gold-300 border border-gold-400/30 px-3 py-1 rounded-full">سجل طلباتك في مِرسال</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-2">طلباتي السابقة والحالية</h2>
+            <p class="text-slate-300 text-xs sm:text-sm mt-1">أدخل رقم موبايلك لعرض جميع أوردراتك السابقة ومعرفة رقم كل طلب وحالته.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+            <form onsubmit="handleCustomerHistorySearch(event)" class="flex flex-col sm:flex-row gap-3">
+                <input type="tel" id="myorders-phone-input" required placeholder="اكتب رقم موبايلك (مثال: 01xxxxxxxxx)" class="flex-1 rounded-2xl border border-slate-300 px-4 py-3 text-base font-bold text-left outline-none focus:border-navy-900" dir="ltr">
+                <button type="submit" class="bg-navy-900 hover:bg-navy-800 text-gold-400 font-black text-sm px-6 py-3.5 rounded-2xl shadow transition flex items-center justify-center gap-2">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                    <span>عرض أوردراتي ورقم الطلب</span>
+                </button>
+            </form>
+
+            <div id="myorders-results-container" class="space-y-3 pt-2">
+                <!-- Populated automatically if phone is saved or searched -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- PAGE 2: COURIER PORTAL (LOCKED BY COURIER ID - NO DROPDOWN LIST)          -->
+    <!-- ========================================================================= -->
+    <section id="page-courier" class="hidden max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+        
+        <!-- COURIER ID GATE (LOGIN SCREEN BEFORE SHOWING ANY ORDERS) -->
+        <div id="courier-id-gate-screen" class="max-w-md mx-auto py-4 sm:py-8">
+            <div class="bg-white rounded-3xl border-2 border-navy-900 shadow-2xl p-6 sm:p-8 text-center space-y-5">
+                <div class="w-16 h-16 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center mx-auto shadow-md">
+                    <i data-lucide="shield-check" class="w-8 h-8"></i>
+                </div>
+                <div class="space-y-1">
+                    <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-0.5 rounded-full">دخول خاص بكباتن مِرسال</span>
+                    <h2 class="text-2xl font-black text-navy-900">بوابة الطيارين</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">أدخل رقم الـ <strong>ID</strong> الخاص بك لفتح حسابك واستقبال الأوردرات</p>
+                </div>
+
+                <form onsubmit="verifyCourierIdLogin(event)" class="space-y-4">
+                    <div>
+                        <input type="text" id="courier-gate-id-input" inputmode="numeric" required placeholder="أدخل رقم الـ ID (مثال: 101)" class="w-full text-center tracking-widest text-2xl font-black rounded-2xl border-2 border-slate-300 px-4 py-3.5 focus:border-navy-900 outline-none" dir="ltr">
+                    </div>
+                    <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-gold-400 font-black text-base py-4 px-5 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+                        <i data-lucide="log-in" class="w-5 h-5"></i>
+                        <span>دخول لحسابي الآن</span>
+                    </button>
+                </form>
+
+                <div class="pt-3 border-t border-slate-100 text-xs text-slate-500">
+                    مش معاك رقم ID لسه؟ <button type="button" onclick="openStandaloneRegisterView()" class="text-navy-900 font-black underline hover:text-gold-600">سجل في استمارة الطيارين من هنا</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- AUTHENTICATED COURIER WORKSPACE (ONLY SHOWN AFTER VALID ID LOGIN) -->
+        <div id="courier-authenticated-workspace" class="hidden space-y-6">
+            <!-- Courier Active Session Bar -->
+            <div class="bg-navy-900 text-white rounded-3xl p-5 sm:p-6 shadow-lg border border-slate-800 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-0.5 rounded-full">حساب كابتن موثق</span>
+                        <span id="portal-courier-id-badge" class="text-xs font-black bg-gold-400 text-navy-900 px-3 py-0.5 rounded-full" dir="ltr">ID: 101</span>
+                    </div>
+                    <h2 id="portal-courier-welcome-name" class="text-xl sm:text-2xl font-black text-white">أهلاً بك يا كابتن</h2>
+                    <p class="text-xs text-slate-300">أول أوردرين مجاناً بالكامل • وبعدها 5 جنيه عمولة فقط على الأوردر</p>
+                </div>
+
+                <!-- Wallet Status & Logout -->
+                <div class="w-full lg:w-auto flex flex-wrap items-center justify-between sm:justify-end gap-3 bg-navy-800 p-3.5 rounded-2xl border border-slate-700">
+                    <div class="px-2">
+                        <p class="text-[10px] text-slate-400">الرصيد / المجاني</p>
+                        <p id="portal-courier-balance-text" class="text-sm font-black text-gold-400">--</p>
+                    </div>
+                    <span id="portal-courier-status-badge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300">--</span>
+                    <button type="button" onclick="logoutCourierPortal()" class="bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 text-xs font-bold px-3 py-2 rounded-xl transition">
+                        خروج
+                    </button>
+                </div>
+            </div>
+
+            <!-- COURIER STEP 0: 3 LARGE CHOICE CARDS -->
+            <div id="courier-choice-screen" class="space-y-5 py-1 sm:py-3">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Card 1: Available & Active Orders -->
+                    <button type="button" onclick="openCourierStep('orders')" class="group text-right bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 hover:from-emerald-600 hover:to-teal-800 text-white rounded-3xl p-6 sm:p-7 shadow-xl border-2 border-emerald-400 transition-all duration-300 flex flex-col justify-between min-h-[210px] relative overflow-hidden">
+                        <div class="flex items-center justify-between w-full relative z-10">
+                            <div class="w-14 h-14 rounded-2xl bg-white text-emerald-700 flex items-center justify-center shadow-md group-hover:scale-110 transition">
+                                <i data-lucide="package-search" class="w-7 h-7"></i>
+                            </div>
+                            <span id="courier-card-orders-badge" class="bg-navy-900 text-gold-400 text-xs font-black px-3 py-1.5 rounded-full shadow">0 متاح الآن</span>
+                        </div>
+                        <div class="space-y-1.5 mt-5 relative z-10">
+                            <h4 class="text-xl font-black leading-snug">الأوردرات المتاحة الآن</h4>
+                            <p class="text-xs text-emerald-50 font-semibold leading-relaxed">
+                                شاهد طلبات العملاء الحالية واقبل الأوردر المناسب ليك فوراً بضغطة زر.
+                            </p>
+                        </div>
+                        <div class="pt-4 mt-2 flex items-center gap-2 text-white font-black text-sm relative z-10">
+                            <span>افتح شاشة الأوردرات</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition"></i>
+                        </div>
+                    </button>
+
+                    <!-- Card 2: Recharge Wallet -->
+                    <button type="button" onclick="openCourierStep('recharge')" class="group text-right bg-gradient-to-br from-navy-900 via-navy-800 to-slate-900 hover:from-navy-800 hover:to-navy-900 text-white rounded-3xl p-6 sm:p-7 shadow-xl border-2 border-navy-800 hover:border-gold-400 transition-all duration-300 flex flex-col justify-between min-h-[210px] relative overflow-hidden">
+                        <div class="flex items-center justify-between w-full relative z-10">
+                            <div class="w-14 h-14 rounded-2xl bg-gold-400 text-navy-900 flex items-center justify-center shadow-md group-hover:scale-110 transition">
+                                <i data-lucide="wallet" class="w-7 h-7"></i>
+                            </div>
+                            <span class="bg-white/10 text-gold-300 text-xs font-extrabold px-3 py-1.5 rounded-full">المحفظة</span>
+                        </div>
+                        <div class="space-y-1.5 mt-5 relative z-10">
+                            <h4 class="text-xl font-black leading-snug">شحن رصيد <span class="text-gold-400">محفظتي</span></h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                اطلب شحن رصيدك برقم الـ ID الخاص بك لاستمرار استقبال الأوردرات بدون توقف.
+                            </p>
+                        </div>
+                        <div class="pt-4 mt-2 flex items-center gap-2 text-gold-400 font-extrabold text-sm relative z-10">
+                            <span>طلب شحن رصيد الآن</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition"></i>
+                        </div>
+                    </button>
+
+                    <!-- Card 3: Report Road Problem -->
+                    <button type="button" onclick="openCourierStep('issue')" class="group text-right bg-white hover:bg-red-50/40 text-navy-900 rounded-3xl p-6 sm:p-7 shadow-xl border-2 border-red-200 hover:border-red-500 transition-all duration-300 flex flex-col justify-between min-h-[210px] relative overflow-hidden">
+                        <div class="flex items-center justify-between w-full relative z-10">
+                            <div class="w-14 h-14 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center group-hover:scale-110 transition">
+                                <i data-lucide="alert-octagon" class="w-7 h-7"></i>
+                            </div>
+                            <span class="bg-red-100 text-red-700 text-xs font-extrabold px-3 py-1.5 rounded-full">دعم فوري</span>
+                        </div>
+                        <div class="space-y-1.5 mt-5 relative z-10">
+                            <h4 class="text-xl font-black leading-snug text-navy-900">إبلاغ عن مشكلة في الطريق</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                العميل مش بيرد؟ عنوان غلط؟ عطل مفاجئ؟ بلغ الإدارة فوراً لحل المشكلة.
+                            </p>
+                        </div>
+                        <div class="pt-4 mt-2 flex items-center gap-2 text-red-600 font-extrabold text-sm relative z-10">
+                            <span>أرسل بلاغ للإدارة</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- COURIER STEP 1: LIVE AVAILABLE & ACTIVE ORDERS SCREEN -->
+            <div id="courier-orders-screen" class="hidden space-y-5">
+                <div class="flex items-center justify-between bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                    <button type="button" onclick="openCourierStep('choice')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-navy-900 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        <span>رجوع</span>
+                    </button>
+                    <span id="available-orders-count-pill" class="bg-emerald-600 text-white text-xs font-black px-3.5 py-1.5 rounded-full">0 متاح</span>
+                </div>
+
+                <!-- My Active Deliveries -->
+                <div id="courier-my-orders-section" class="hidden space-y-3">
+                    <div class="flex items-center gap-2">
+                        <h3 class="font-black text-navy-900 text-base sm:text-lg">🔥 أوردراتك الحالية (جاري التوصيل)</h3>
+                        <span id="courier-my-orders-count" class="bg-amber-100 text-amber-800 text-xs font-extrabold px-2.5 py-0.5 rounded-full">0</span>
+                    </div>
+                    <div id="courier-my-orders-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+
+                <!-- LIVE AVAILABLE ORDERS FEED -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="radio" class="w-5 h-5 pulse-ring"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-navy-900 text-base">الأوردرات المتاحة للقبول الآن</h3>
+                            <p class="text-xs text-slate-500">أول كابتن يضغط "قبول الأوردر" يحصل عليه فوراً ويظهر له رقم العميل</p>
+                        </div>
+                    </div>
+                    <div id="live-available-orders-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+
+            <!-- COURIER STEP 2: WALLET RECHARGE REQUEST -->
+            <div id="courier-recharge-screen" class="hidden space-y-5 max-w-xl mx-auto">
+                <div class="flex items-center justify-between bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                    <button type="button" onclick="openCourierStep('choice')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-navy-900 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        <span>رجوع</span>
+                    </button>
+                    <span class="text-xs sm:text-sm font-black text-navy-900">شحن محفظة الكابتن</span>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-gold-400 shadow-lg space-y-4">
+                    <h3 class="text-lg sm:text-xl font-black text-navy-900">طلب شحن رصيد المحفظة</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        حوّل مبلغ الشحن (50 ج.م أو 100 ج.م أو 200 ج.م) على رقم الإدارة <strong dir="ltr">01120594162</strong> ثم اضغط بالأسفل لإرسال رسالة الشحن برقم الـ ID الخاص بك تلقائياً.
+                    </p>
+                    <a id="courier-wa-recharge-link" href="#" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm py-4 px-5 rounded-2xl shadow transition flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        <span>إرسال طلب شحن برقم الـ ID عبر واتساب</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- COURIER STEP 3: REPORT ROAD ISSUE SCREEN -->
+            <div id="courier-issue-screen" class="hidden space-y-5 max-w-2xl mx-auto">
+                <div class="flex items-center justify-between bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                    <button type="button" onclick="openCourierStep('choice')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-navy-900 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        <span>رجوع</span>
+                    </button>
+                    <span class="text-xs sm:text-sm font-black text-red-600">غرفة طوارئ الطيارين</span>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-red-200 shadow-lg">
+                    <form onsubmit="submitCourierIssue(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">رقم أوردر اليوم (إن وجد)</label>
+                            <input type="text" id="ci-order-id" placeholder="مثال: #1" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm text-left" dir="ltr">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">نوع المشكلة *</label>
+                            <select id="ci-issue-type" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-bold bg-slate-50 outline-none">
+                                <option value="العميل لا يرد على الهاتف">📵 العميل لا يرد على الهاتف / العنوان غير واضح</option>
+                                <option value="العميل ألغى الأوردر بعد التحرك">❌ العميل ألغى الأوردر بعد التحرك</option>
+                                <option value="مشكلة في خصم العمولة أو الرصيد">💰 مشكلة في خصم العمولة أو رصيد المحفظة</option>
+                                <option value="عطل طارئ أثناء التوصيل">🛠️ عطل طارئ في الموتوسيكل (طلب طيار بديل)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">تفاصيل المشكلة *</label>
+                            <textarea id="ci-details" rows="3" required placeholder="اكتب تفاصيل المشكلة باختصار..." class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm outline-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-black text-sm sm:text-base py-4 px-5 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+                            <i data-lucide="phone-outgoing" class="w-5 h-5"></i>
+                            <span>إرسال بلاغ عاجل للمشرف</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- PAGE 3: ADMIN DASHBOARD (لوحة الإدارة والإحصائيات الشاملة + ID الطيارين)  -->
+    <!-- ========================================================================= -->
+    <section id="page-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+        
+        <!-- Top Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+            <div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="text-lg sm:text-xl font-black text-navy-900">غرفة العمليات والإحصائيات الشاملة</h2>
+                    <span class="inline-flex items-center gap-1.5 bg-navy-900 text-gold-400 text-[11px] font-extrabold px-3 py-1 rounded-full" dir="ltr">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> momen.m.kamel.9@gmail.com
+                    </span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">متابعة حية لعدد العملاء، الأوردرات اليومية، القوى العاملة بالـ ID، وأرباح العمولات</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="copyCourierRegisterLink()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span>نسخ رابط فورم تسجيل الطيارين</span>
+                </button>
+                <button onclick="openRechargeModal()" class="bg-gold-400 hover:bg-gold-500 text-navy-900 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
+                    <i data-lucide="wallet" class="w-4 h-4"></i>
+                    <span>شحن رصيد طيار</span>
+                </button>
+                <button onclick="lockAdminDashboard()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    <span>قفل الإدارة</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 4 CORE KPI CARDS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs sm:text-sm font-bold text-slate-500 mb-1">العملاء المسجلين</p>
+                    <h3 id="kpi-total-customers" class="text-3xl font-black text-navy-900">0</h3>
+                    <p class="text-[11px] text-sky-600 font-semibold mt-1">عميل بعناوين محفوظة</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="users" class="w-6 h-6"></i>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs sm:text-sm font-bold text-slate-500 mb-1">إجمالي أوردرات العملاء</p>
+                    <h3 id="kpi-total-orders" class="text-3xl font-black text-navy-900">0</h3>
+                    <p id="kpi-orders-breakdown" class="text-[11px] text-emerald-600 font-semibold mt-1">اليوم: 0 • مكتمل: 0</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="package-check" class="w-6 h-6"></i>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs sm:text-sm font-bold text-slate-500 mb-1">القوى العاملة (الطيارين)</p>
+                    <h3 id="kpi-total-couriers" class="text-3xl font-black text-navy-900">0</h3>
+                    <p id="kpi-active-couriers-sub" class="text-[11px] text-amber-600 font-semibold mt-1">0 نشط جاهز للعمل</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="bike" class="w-6 h-6"></i>
+                </div>
+            </div>
+
+            <div class="bg-navy-900 rounded-2xl p-5 border border-navy-800 shadow-md flex items-center justify-between text-white">
+                <div>
+                    <p class="text-xs sm:text-sm font-bold text-slate-300 mb-1">إجمالي أرباح العمولات</p>
+                    <h3 class="text-3xl font-black text-gold-400"><span id="kpi-total-commission">0</span> <span class="text-sm font-bold">ج.م</span></h3>
+                    <p class="text-[11px] text-slate-400 mt-1">5 ج.م لكل أوردر مدفوع</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-gold-400/15 text-gold-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="coins" class="w-6 h-6"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Sub-Tabs -->
+        <nav class="flex bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-sm overflow-x-auto">
+            <button onclick="switchAdminSubTab('orders')" id="admin-tab-btn-orders" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-navy-900 text-white shadow-sm">
+                <i data-lucide="list-ordered" class="w-4 h-4 text-gold-400"></i>
+                <span>متابعة الأوردرات</span>
+            </button>
+            <button onclick="switchAdminSubTab('couriers')" id="admin-tab-btn-couriers" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span>القوى العاملة والمحافظ (ID)</span>
+            </button>
+            <button onclick="switchAdminSubTab('customers')" id="admin-tab-btn-customers" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+                <i data-lucide="address-book" class="w-4 h-4"></i>
+                <span>قاعدة بيانات العملاء</span>
+            </button>
+        </nav>
+
+        <!-- ADMIN SUB-TAB 1: ORDERS & MANUAL PHONE ORDER -->
+        <div id="admin-subtab-orders" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5">
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 sticky top-24">
+                    <div class="flex items-center gap-2.5 border-b border-slate-100 pb-4 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center">
+                            <i data-lucide="phone-incoming" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-extrabold text-navy-900">تسجيل أوردر تليفوني / واتساب</h3>
+                            <p class="text-xs text-slate-500">اكتب رقم العميل وسيظهر اسمه وعنوانه تلقائياً</p>
+                        </div>
+                    </div>
+
+                    <form onsubmit="handleAdminManualOrder(event)" class="space-y-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">رقم موبايل العميل *</label>
+                                <input type="tel" id="admin-order-phone" required placeholder="01xxxxxxxxx" oninput="autoFillAdminCustomerLookup(this.value)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-left focus:border-navy-900 outline-none" dir="ltr">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">اسم العميل *</label>
+                                <input type="text" id="admin-order-name" required placeholder="اسم العميل" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-navy-900 outline-none">
+                            </div>
+                        </div>
+
+                        <div id="admin-found-customer-hint" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold px-3 py-2 rounded-xl flex items-center justify-between">
+                            <span>✅ عميل مسجل سابقاً! تم جلب عنوانه تلقائياً.</span>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">العنوان بالتفصيل *</label>
+                            <input type="text" id="admin-order-address" required placeholder="الشارع والعلامة المميزة" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-navy-900 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">تفاصيل الطلب *</label>
+                            <textarea id="admin-order-details" rows="2" required placeholder="تفاصيل طلبات العميل..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-navy-900 outline-none"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">تكلفة التوصيل (ج.م) *</label>
+                                <input type="number" id="admin-order-fee" required min="5" value="20" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">طريقة الإسناد *</label>
+                                <select id="admin-order-assign-select" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs sm:text-sm font-bold bg-slate-50 outline-none">
+                                    <option value="OPEN">📢 نشر متاح لجميع الطيارين</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-gold-400 font-extrabold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span>حفظ ونشر الأوردر فوراً</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                    <h3 class="font-extrabold text-navy-900 text-base">سجل الأوردرات (مرتبة حسب اليوم)</h3>
+                    <div class="flex items-center gap-1.5 text-xs">
+                        <button onclick="setAdminOrderFilter('all')" id="adm-filter-all" class="px-3 py-1.5 rounded-lg font-bold bg-navy-900 text-white">الكل</button>
+                        <button onclick="setAdminOrderFilter('available')" id="adm-filter-available" class="px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600">متاح</button>
+                        <button onclick="setAdminOrderFilter('active')" id="adm-filter-active" class="px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600">جاري</button>
+                        <button onclick="setAdminOrderFilter('completed')" id="adm-filter-completed" class="px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600">مكتمل</button>
+                    </div>
+                </div>
+                <div id="admin-orders-list" class="space-y-3"></div>
+            </div>
+        </div>
+
+        <!-- ADMIN SUB-TAB 2: COURIERS WORKFORCE & WALLETS (WITH ID SEARCH) -->
+        <div id="admin-subtab-couriers" class="hidden space-y-4">
+            <!-- Shareable Form Link + Instant ID/Phone Search Bar -->
+            <div class="bg-gradient-to-l from-navy-900 to-navy-800 text-white rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-md">
+                <div class="space-y-0.5">
+                    <h4 class="font-black text-sm sm:text-base text-gold-400 flex items-center gap-2">
+                        <i data-lucide="link" class="w-4 h-4"></i>
+                        <span>فورم تسجيل الطيارين المباشر (يُفعّل الطيار ويعطيه ID تلقائياً)</span>
+                    </h4>
+                    <p class="text-xs text-slate-300">انسخ رابط الفورم وانشره للكباتن؛ أي كابتن يسجل فيه ينزل هنا فوراً برقم ID خاص به.</p>
+                </div>
+                <button onclick="copyCourierRegisterLink()" class="w-full md:w-auto bg-gold-400 hover:bg-gold-500 text-navy-900 font-black text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center justify-center gap-1.5 shrink-0">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span>نسخ رابط فورم التسجيل</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Add New Courier Manually (4 Cols) -->
+                <div class="lg:col-span-4">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+                        <div class="flex items-center gap-2.5 border-b border-slate-100 pb-4 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                <i data-lucide="user-plus" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-extrabold text-navy-900">إضافة طيار يدوياً</h3>
+                                <p class="text-xs text-slate-500">يأخذ ID تلقائياً + أول 2 أوردر مجاناً</p>
+                            </div>
+                        </div>
+
+                        <form onsubmit="handleAdminAddCourier(event)" class="space-y-3.5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">اسم الطيار (ثلاثي) *</label>
+                                <input type="text" id="adm-courier-name" required placeholder="مثال: كابتن محمود السيد" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">رقم الواتساب *</label>
+                                <input type="tel" id="adm-courier-phone" required placeholder="01xxxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-left" dir="ltr">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">المنطقة السكنية *</label>
+                                <input type="text" id="adm-courier-area" required placeholder="مثال: سيدي بشر قبلي" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">الوسيلة *</label>
+                                <select id="adm-courier-vehicle" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold bg-slate-50 outline-none">
+                                    <option value="موتوسيكل">🏍️ موتوسيكل</option>
+                                    <option value="ووكر">🚶 ووكر</option>
+                                    <option value="عجلة">🚲 عجلة</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+                                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                                <span>تسجيل الطيار وإصدار ID</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Couriers List with Search by ID / Phone / Name (8 Cols) -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <h3 class="font-black text-navy-900 text-base">قائمة القوى العاملة</h3>
+                        <input type="text" id="admin-courier-search-input" oninput="renderAdminCouriersGrid()" placeholder="🔍 ابحث برقم الـ ID أو رقم الموبايل أو الاسم..." class="w-full sm:w-80 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-bold focus:border-navy-900 outline-none">
+                    </div>
+                    <div id="admin-couriers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADMIN SUB-TAB 3: REGISTERED CUSTOMERS DATABASE -->
+        <div id="admin-subtab-customers" class="hidden bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+                <div>
+                    <h3 class="text-lg font-black text-navy-900">قاعدة بيانات العملاء المسجلين</h3>
+                    <p class="text-xs text-slate-500">كل عميل طلب من مِرسال يُحفظ هنا تلقائياً مع عناوينه وعدد طلباته</p>
+                </div>
+                <div class="relative w-full sm:w-64">
+                    <input type="text" id="admin-customer-search" oninput="renderAdminCustomersTable()" placeholder="ابحث بالاسم أو رقم الموبايل..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold outline-none focus:border-navy-900">
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-xs font-extrabold text-slate-500 bg-slate-50">
+                            <th class="py-3 px-4 rounded-tr-xl">اسم العميل</th>
+                            <th class="py-3 px-4">رقم الموبايل</th>
+                            <th class="py-3 px-4">العناوين المحفوظة</th>
+                            <th class="py-3 px-4">عدد الأوردرات</th>
+                            <th class="py-3 px-4 rounded-tl-xl">تواصل سريع</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-customers-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- PAGE 4: CUSTOMER SUPPORT (دعم العملاء)                                    -->
+    <!-- ========================================================================= -->
+    <section id="page-support" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+        <div class="bg-gradient-to-l from-navy-900 to-slate-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+                <span class="text-xs font-extrabold bg-sky-500/20 text-sky-300 border border-sky-500/30 px-3 py-1 rounded-full">خدمة عملاء مِرسال</span>
+                <h2 class="text-2xl sm:text-3xl font-black mt-2">مركز دعم العملاء — <span class="text-gold-400">معاك خطوة بخطوة</span></h2>
+                <p class="text-slate-300 text-xs sm:text-sm mt-1">تواصل معنا مباشرة لأي استفسار أو تعديل على طلبك.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <a href="tel:01120594162" class="bg-white text-navy-900 hover:bg-slate-100 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-2xl shadow transition flex items-center gap-2">
+                    <i data-lucide="phone" class="w-4 h-4 text-emerald-600"></i>
+                    <span dir="ltr">01120594162</span>
+                </a>
+                <a href="https://wa.me/201120594162?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%AF%D8%B9%D9%85%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D9%85%D9%90%D8%B1%D8%B3%D8%A7%D9%84%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm px-4 py-3 rounded-2xl shadow transition flex items-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>واتساب خدمة العملاء</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
+                <h3 class="text-lg font-extrabold text-navy-900 mb-4 flex items-center gap-2">
+                    <i data-lucide="ticket" class="w-5 h-5 text-sky-600"></i>
+                    <span>إرسال رسالة أو شكوى للإدارة</span>
+                </h3>
+                <form onsubmit="submitCustomerSupport(event)" class="space-y-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" id="cs-name" required placeholder="اسم حضرتك *" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none">
+                        <input type="tel" id="cs-phone" required placeholder="رقم الموبايل *" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-left" dir="ltr">
+                    </div>
+                    <select id="cs-topic" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold bg-slate-50 outline-none">
+                        <option value="متابعة أوردر حالي">🛵 متابعة أوردر حالي</option>
+                        <option value="تعديل أو إلغاء طلب">✏️ تعديل أو إلغاء طلب</option>
+                        <option value="شكوى بخصوص التوصيل">⚠️ شكوى بخصوص التوصيل أو الحساب</option>
+                        <option value="اقتراح أو تقييم إيجابي">⭐ اقتراح أو تقييم إيجابي</option>
+                    </select>
+                    <textarea id="cs-message" rows="3" required placeholder="اكتب تفاصيل رسالتك هنا..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none"></textarea>
+                    <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-gold-400 font-extrabold text-sm py-3.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>إرسال لخدمة العملاء عبر واتساب</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-3">
+                <h3 class="text-lg font-extrabold text-navy-900 mb-2 flex items-center gap-2">
+                    <i data-lucide="help-circle" class="w-5 h-5 text-amber-500"></i>
+                    <span>الأسئلة الشائعة</span>
+                </h3>
+                <details class="group bg-slate-50 rounded-2xl p-4 border border-slate-100" open>
+                    <summary class="font-extrabold text-navy-900 text-sm cursor-pointer list-none flex justify-between items-center">
+                        <span>⏱️ الأوردر بيوصل في وقت قد إيه؟</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+                    </summary>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">داخل منطقتنا التوصيل بيتم غالباً خلال <strong>15 إلى 25 دقيقة</strong> بمجرد قبول أقرب طيار لطلبك.</p>
+                </details>
+                <details class="group bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                    <summary class="font-extrabold text-navy-900 text-sm cursor-pointer list-none flex justify-between items-center">
+                        <span>💵 طريقة الدفع والمحاسبة إزاي؟</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+                    </summary>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">الدفع كاش عند الاستلام؛ الكابتن بيجيبلك فاتورة المحل أو الصيدلية وبتحاسبه على الفاتورة + قيمة التوصيل.</p>
+                </details>
+                <details class="group bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                    <summary class="font-extrabold text-navy-900 text-sm cursor-pointer list-none flex justify-between items-center">
+                        <span>🧾 إزاي أراجع طلباتي السابقة ورقم الطلب؟</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+                    </summary>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">اضغط على خانة <strong>"طلباتي السابقة"</strong> في الشريط العلوي واكتب رقم موبايلك، وهتظهرلك كل أوردراتك بأرقامها وحالتها.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- FIREBASE & APPLICATION ENGINE                                             -->
+    <!-- ========================================================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Your Mersal Delivery Firebase Configuration
+        const MERSAL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyC5UrP_X0rw_ho7mUZ35hsD2coCB8G5SLM",
+            authDomain: "mersal-delivery-24ed9.firebaseapp.com",
+            projectId: "mersal-delivery-24ed9",
+            storageBucket: "mersal-delivery-24ed9.firebasestorage.app",
+            messagingSenderId: "967984801016",
+            appId: "1:967984801016:web:075d746ef0b4e47caa470d",
+            measurementId: "G-5L8E913WWQ"
+        };
+
+        // Constants & Owner Account
+        const OWNER_EMAIL = 'momen.m.kamel.9@gmail.com';
+        const ADMIN_WHATSAPP = '201120594162';
+        const ADMIN_PIN = '6330';
+        const COMMISSION_FEE = 5;
+        const FREE_TRIAL_LIMIT = 2;
+        const LOCAL_PROFILE_KEY = 'mersal_saved_customer_profile_v1';
+
+        // Global State
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let useCloudSync = false;
+
+        let state = {
+            customers: [],
+            couriers: [],
+            orders: []
+        };
+
+        let isAdminUnlocked = false;
+        let adminOrderFilter = 'all';
+        let authenticatedCourierId = sessionStorage.getItem('mersal_auth_courier_doc_id') || '';
+        let logoTapCount = 0;
+        let logoTapTimer = null;
+
+        // Firestore Collection Paths
+        const appId = 'mersal-delivery-app';
+        const getPublicCol = (colName) => collection(db, 'artifacts', appId, 'public', 'data', colName);
+        const getPublicDoc = (colName, docId) => doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
+
+        // =====================================================================
+        // SEQUENTIAL COURIER ID GENERATOR (101, 102, 103...)
+        // =====================================================================
+        function generateNextCourierNumericId() {
+            let maxId = 100;
+            state.couriers.forEach(c => {
+                const num = parseInt(c.courierCode, 10);
+                if (!isNaN(num) && num > maxId) maxId = num;
+            });
+            return String(maxId + 1);
+        }
+
+        // =====================================================================
+        // DAILY RESETTING ORDER NUMBERING (#1, #2, #3... PER DAY)
+        // =====================================================================
+        function getTodayDateKey() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function generateNextDailyOrderMeta() {
+            const todayKey = getTodayDateKey();
+            const todaysOrders = state.orders.filter(o => o.orderDateKey === todayKey);
+            let maxSeq = 0;
+            todaysOrders.forEach(o => {
+                if (typeof o.dailyNumber === 'number' && o.dailyNumber > maxSeq) {
+                    maxSeq = o.dailyNumber;
+                } else if (o.orderNumber && o.orderNumber.startsWith('#')) {
+                    const parsed = parseInt(o.orderNumber.replace('#', ''), 10);
+                    if (!isNaN(parsed) && parsed > maxSeq) maxSeq = parsed;
+                }
+            });
+            const nextSeq = maxSeq + 1;
+            return {
+                orderDateKey: todayKey,
+                dailyNumber: nextSeq,
+                orderNumber: `#${nextSeq}`,
+                docId: `${todayKey}_ORD_${nextSeq}_${Date.now()}`
+            };
+        }
+
+        function updateNextOrderPreviewBadge() {
+            const el = document.getElementById('next-order-num-preview');
+            if (el) {
+                el.textContent = generateNextDailyOrderMeta().orderNumber;
+            }
+        }
+
+        // =====================================================================
+        // SECRET ADMIN ACCESS (5 TAPS ON LOGO OR ?page=admin)
+        // =====================================================================
+        window.handleBrandLogoTap = function() {
+            logoTapCount++;
+            clearTimeout(logoTapTimer);
+            logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1800);
+            if (logoTapCount >= 5) {
+                logoTapCount = 0;
+                requestAdminAccess();
+            } else {
+                switchMainPage('customer');
+            }
+        };
+
+        // =====================================================================
+        // INITIALIZATION & URL ROUTING (?page=register / ?page=admin / ?page=courier)
+        // =====================================================================
+        function handleInitialUrlRoute() {
+            const params = new URLSearchParams(window.location.search);
+            const pageParam = (params.get('page') || '').toLowerCase();
+            const hashVal = (window.location.hash || '').replace('#', '').toLowerCase();
+
+            if (pageParam === 'register' || hashVal === 'register' || pageParam === 'courier-register') {
+                openStandaloneRegisterView();
+            } else if (pageParam === 'admin' || hashVal === 'admin') {
+                requestAdminAccess();
+            } else if (pageParam === 'courier' || hashVal === 'courier') {
+                switchMainPage('courier');
+            }
+        }
+
+        window.openStandaloneRegisterView = function() {
+            document.getElementById('main-top-header').classList.add('hidden');
+            ['customer', 'myorders', 'courier', 'admin', 'support'].forEach(p => {
+                const sec = document.getElementById(`page-${p}`);
+                if (sec) sec.classList.add('hidden');
+            });
+            document.getElementById('page-standalone-register').classList.remove('hidden');
+            document.getElementById('standalone-form-card').classList.remove('hidden');
+            document.getElementById('standalone-success-card').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        async function initApp() {
+            lucide.createIcons();
+            loadSavedCustomerAutofill();
+            handleInitialUrlRoute();
+
+            try {
+                const app = initializeApp(MERSAL_FIREBASE_CONFIG);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                await signInAnonymously(auth);
+                currentUser = auth.currentUser;
+                if (currentUser) {
+                    useCloudSync = true;
+                    setupRealtimeListeners();
+                    return;
+                }
+            } catch (err) {
+                console.warn('Cloud sync fallback to local storage mode:', err);
+            }
+
+            initLocalFallbackMode();
+        }
+
+        function setupRealtimeListeners() {
+            let initialSeedChecked = false;
+
+            onSnapshot(getPublicCol('customers'), (snap) => {
+                state.customers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderAdminStatsAndTables();
+            }, (err) => console.error('Customers sync error:', err));
+
+            onSnapshot(getPublicCol('couriers'), async (snap) => {
+                state.couriers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                if (!initialSeedChecked && state.couriers.length === 0) {
+                    initialSeedChecked = true;
+                    await seedInitialDemoData();
+                    return;
+                }
+                initialSeedChecked = true;
+                renderCourierPortal();
+                renderAdminStatsAndTables();
+            }, (err) => console.error('Couriers sync error:', err));
+
+            onSnapshot(getPublicCol('orders'), (snap) => {
+                state.orders = snap.docs
+                    .map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                updateNextOrderPreviewBadge();
+                renderCustomerLiveTracker();
+                renderCustomerPreviousOrdersAuto();
+                renderCourierPortal();
+                renderAdminStatsAndTables();
+            }, (err) => console.error('Orders sync error:', err));
+        }
+
+        async function seedInitialDemoData() {
+            if (!useCloudSync || !currentUser) return;
+            try {
+                const todayKey = getTodayDateKey();
+                const cRef = doc(getPublicCol('couriers'), 'courier_101');
+                await setDoc(cRef, {
+                    courierCode: '101',
+                    name: 'كابتن أحمد محمد',
+                    phone: '01001234567',
+                    area: 'شارع القاهرة - سيدي بشر',
+                    vehicle: 'موتوسيكل',
+                    nationalId: '29901010101010',
+                    completedOrders: 1,
+                    balance: 50,
+                    createdAtMs: Date.now()
+                });
+
+                const custRef = doc(getPublicCol('customers'), '01112223334');
+                await setDoc(custRef, {
+                    name: 'أستاذة سارة محمود',
+                    phone: '01112223334',
+                    addresses: [{ label: 'البيت 🏠', details: 'شارع 30 بجوار صيدلية العزبي - الدور الثالث' }],
+                    orderCount: 1,
+                    updatedAtMs: Date.now()
+                });
+
+                const demoDocId = `${todayKey}_ORD_1_demo`;
+                const ordRef = doc(getPublicCol('orders'), demoDocId);
+                await setDoc(ordRef, {
+                    orderDateKey: todayKey,
+                    dailyNumber: 1,
+                    orderNumber: '#1',
+                    customerName: 'أستاذة سارة محمود',
+                    customerPhone: '01112223334',
+                    address: 'البيت 🏠: شارع 30 بجوار صيدلية العزبي - الدور الثالث',
+                    details: 'طلب سوبر ماركت (علبة لبن + جبنة + عيش فينو)',
+                    fee: 20,
+                    status: 'available',
+                    courierId: '',
+                    courierCode: '',
+                    courierName: '',
+                    courierPhone: '',
+                    commissionCharged: 0,
+                    createdAtStr: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
+                    createdAtMs: Date.now()
+                });
+            } catch (e) {
+                console.error('Seed error:', e);
+            }
+        }
+
+        function initLocalFallbackMode() {
+            const saved = localStorage.getItem('mersal_fallback_db_v4');
+            if (saved) {
+                state = JSON.parse(saved);
+            } else {
+                const todayKey = getTodayDateKey();
+                state = {
+                    customers: [{
+                        id: '01112223334',
+                        name: 'أستاذة سارة محمود',
+                        phone: '01112223334',
+                        addresses: [{ label: 'البيت 🏠', details: 'شارع 30 بجوار صيدلية العزبي - الدور الثالث' }],
+                        orderCount: 1
+                    }],
+                    couriers: [{
+                        id: 'courier_101',
+                        courierCode: '101',
+                        name: 'كابتن أحمد محمد',
+                        phone: '01001234567',
+                        area: 'شارع القاهرة - سيدي بشر',
+                        vehicle: 'موتوسيكل',
+                        nationalId: '29901010101010',
+                        completedOrders: 1,
+                        balance: 50
+                    }],
+                    orders: [{
+                        id: `${todayKey}_ORD_1_demo`,
+                        orderDateKey: todayKey,
+                        dailyNumber: 1,
+                        orderNumber: '#1',
+                        customerName: 'أستاذة سارة محمود',
+                        customerPhone: '01112223334',
+                        address: 'البيت 🏠: شارع 30 بجوار صيدلية العزبي - الدور الثالث',
+                        details: 'طلب سوبر ماركت (علبة لبن + جبنة + عيش فينو)',
+                        fee: 20,
+                        status: 'available',
+                        courierId: '',
+                        courierCode: '',
+                        courierName: '',
+                        courierPhone: '',
+                        commissionCharged: 0,
+                        createdAtStr: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
+                        createdAtMs: Date.now()
+                    }]
+                };
+                saveFallbackState();
+            }
+            updateNextOrderPreviewBadge();
+            renderCustomerLiveTracker();
+            renderCustomerPreviousOrdersAuto();
+            renderCourierPortal();
+            renderAdminStatsAndTables();
+        }
+
+        function saveFallbackState() {
+            if (!useCloudSync) {
+                localStorage.setItem('mersal_fallback_db_v4', JSON.stringify(state));
+                updateNextOrderPreviewBadge();
+                renderCustomerLiveTracker();
+                renderCustomerPreviousOrdersAuto();
+                renderCourierPortal();
+                renderAdminStatsAndTables();
+            }
+        }
+
+        // =====================================================================
+        // CUSTOMER PROFILE AUTO-SAVE, AUTOFILL & PREVIOUS ORDERS TAB
+        // =====================================================================
+        function loadSavedCustomerAutofill() {
+            const raw = localStorage.getItem(LOCAL_PROFILE_KEY);
+            if (!raw) return;
+            try {
+                const profile = JSON.parse(raw);
+                if (profile.phone) {
+                    document.getElementById('cust-phone').value = profile.phone;
+                    document.getElementById('myorders-phone-input').value = profile.phone;
+                }
+                if (profile.name) document.getElementById('cust-name').value = profile.name;
+                if (profile.addresses && profile.addresses.length > 0) {
+                    const latest = profile.addresses[0];
+                    document.getElementById('cust-address').value = latest.details;
+                    document.getElementById('cust-address-label').value = latest.label;
+                    renderSavedAddressPills(profile.addresses);
+                }
+                document.getElementById('saved-profile-badge').classList.remove('hidden');
+            } catch (e) {}
+        }
+
+        function renderSavedAddressPills(addresses) {
+            const container = document.getElementById('saved-addresses-pills');
+            if (!addresses || addresses.length === 0) {
+                container.classList.add('hidden');
+                return;
+            }
+            container.classList.remove('hidden');
+            container.innerHTML = addresses.map((addr, idx) => `
+                <button type="button" onclick="selectSavedCustomerAddress(${idx})" class="text-[11px] font-bold bg-white hover:bg-gold-400/20 text-navy-900 border border-slate-300 px-2.5 py-1 rounded-lg transition flex items-center gap-1">
+                    <span>${addr.label}</span>
+                    <span class="text-slate-400 truncate max-w-[110px]">(${addr.details})</span>
+                </button>
+            `).join('');
+        }
+
+        window.selectSavedCustomerAddress = function(index) {
+            const raw = localStorage.getItem(LOCAL_PROFILE_KEY);
+            if (!raw) return;
+            const profile = JSON.parse(raw);
+            if (profile.addresses && profile.addresses[index]) {
+                document.getElementById('cust-address-label').value = profile.addresses[index].label;
+                document.getElementById('cust-address').value = profile.addresses[index].details;
+                showToast(`تم اختيار عنوان "${profile.addresses[index].label}"`, 'info');
+            }
+        };
+
+        window.lookupCustomerProfileByPhone = function(phoneVal) {
+            const cleanPhone = phoneVal.trim();
+            if (cleanPhone.length < 8) return;
+            const found = state.customers.find(c => c.phone === cleanPhone);
+            if (found) {
+                document.getElementById('cust-name').value = found.name;
+                if (found.addresses && found.addresses.length > 0) {
+                    document.getElementById('cust-address-label').value = found.addresses[0].label;
+                    document.getElementById('cust-address').value = found.addresses[0].details;
+                    renderSavedAddressPills(found.addresses);
+                }
+                document.getElementById('saved-profile-badge').classList.remove('hidden');
+                showToast(`أهلاً بعودتك يا ${found.name}! تم استرجاع عنوانك المحفوظ تلقائياً ✨`, 'success');
+            }
+        };
+
+        async function upsertCustomerRecord(phone, name, addressLabel, addressDetails) {
+            const cleanPhone = phone.trim();
+            const existing = state.customers.find(c => c.phone === cleanPhone);
+            let updatedAddresses = existing && Array.isArray(existing.addresses) ? [...existing.addresses] : [];
+
+            const existingAddrIdx = updatedAddresses.findIndex(a => a.label === addressLabel && a.details === addressDetails);
+            if (existingAddrIdx === -1) {
+                updatedAddresses.unshift({ label: addressLabel, details: addressDetails });
+                if (updatedAddresses.length > 4) updatedAddresses = updatedAddresses.slice(0, 4);
+            }
+
+            const customerObj = {
+                name: name.trim(),
+                phone: cleanPhone,
+                addresses: updatedAddresses,
+                orderCount: (existing ? (existing.orderCount || 0) : 0) + 1,
+                updatedAtMs: Date.now()
+            };
+
+            localStorage.setItem(LOCAL_PROFILE_KEY, JSON.stringify(customerObj));
+            document.getElementById('myorders-phone-input').value = cleanPhone;
+            renderSavedAddressPills(updatedAddresses);
+            document.getElementById('saved-profile-badge').classList.remove('hidden');
+
+            if (useCloudSync && currentUser) {
+                await setDoc(getPublicDoc('customers', cleanPhone), customerObj, { merge: true });
+            } else {
+                const idx = state.customers.findIndex(c => c.phone === cleanPhone);
+                if (idx >= 0) state.customers[idx] = { id: cleanPhone, ...customerObj };
+                else state.customers.unshift({ id: cleanPhone, ...customerObj });
+                saveFallbackState();
+            }
+        }
+
+        window.handleCustomerHistorySearch = function(e) {
+            e.preventDefault();
+            const phone = document.getElementById('myorders-phone-input').value.trim();
+            renderCustomerHistoryByPhone(phone);
+        };
+
+        function renderCustomerPreviousOrdersAuto() {
+            const phone = (document.getElementById('myorders-phone-input').value || '').trim();
+            if (phone.length >= 8) {
+                renderCustomerHistoryByPhone(phone);
+            }
+        }
+
+        function renderCustomerHistoryByPhone(phone) {
+            const container = document.getElementById('myorders-results-container');
+            if (!phone) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">اكتب رقم موبايلك بالأعلى لعرض أوردراتك السابقة</p>`;
+                return;
+            }
+            const matches = state.orders.filter(o => (o.customerPhone || '').trim() === phone);
+            if (matches.length === 0) {
+                container.innerHTML = `<div class="p-6 rounded-2xl bg-slate-50 text-center text-xs font-bold text-slate-500">لا توجد طلبات مسجلة برقم الموبايل (${phone}) حتى الآن.</div>`;
+                return;
+            }
+
+            container.innerHTML = matches.map(o => {
+                const statusBadge = o.status === 'completed'
+                    ? `<span class="bg-emerald-100 text-emerald-800 font-extrabold text-xs px-3 py-1 rounded-full">✅ تم التسليم</span>`
+                    : (o.status === 'active'
+                        ? `<span class="bg-amber-100 text-amber-800 font-extrabold text-xs px-3 py-1 rounded-full">🛵 في الطريق مع الكابتن</span>`
+                        : `<span class="bg-sky-100 text-sky-800 font-extrabold text-xs px-3 py-1 rounded-full">📢 بانتظار قبول طيار</span>`);
+
+                return `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start gap-3.5">
+                            <div class="bg-navy-900 text-gold-400 rounded-xl px-3.5 py-2 text-center shrink-0">
+                                <span class="block text-[9px] font-bold">رقم الطلب</span>
+                                <span class="block text-lg font-black leading-tight" dir="ltr">${o.orderNumber}</span>
+                            </div>
+                            <div class="space-y-1">
+                                <p class="text-xs text-slate-500 font-bold">${o.orderDateKey || ''} • الساعة ${o.createdAtStr}</p>
+                                <p class="text-sm font-extrabold text-navy-900">📦 ${o.details}</p>
+                                <p class="text-xs text-slate-600">📍 ${o.address}</p>
+                                ${o.courierName ? `<p class="text-xs font-bold text-emerald-700">🛵 الكابتن: ${o.courierName} (${o.courierPhone})</p>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between sm:flex-col sm:items-end gap-2 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-200">
+                            ${statusBadge}
+                            <span class="text-xs font-black text-navy-900">التوصيل: ${o.fee} ج.م</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =====================================================================
+        // CUSTOMER DIRECT ORDER SUBMISSION
+        // =====================================================================
+        window.handleCustomerDirectOrder = async function(e) {
+            e.preventDefault();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const name = document.getElementById('cust-name').value.trim();
+            const addrLabel = document.getElementById('cust-address-label').value;
+            const addrDetails = document.getElementById('cust-address').value.trim();
+            const details = document.getElementById('cust-details').value.trim();
+
+            if (!phone || !name || !addrDetails || !details) return;
+
+            const dailyMeta = generateNextDailyOrderMeta();
+            const fullAddress = `${addrLabel}: ${addrDetails}`;
+
+            const newOrder = {
+                orderDateKey: dailyMeta.orderDateKey,
+                dailyNumber: dailyMeta.dailyNumber,
+                orderNumber: dailyMeta.orderNumber,
+                customerName: name,
+                customerPhone: phone,
+                address: fullAddress,
+                details: details,
+                fee: 20,
+                status: 'available',
+                courierId: '',
+                courierCode: '',
+                courierName: '',
+                courierPhone: '',
+                commissionCharged: 0,
+                createdAtStr: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
+                createdAtMs: Date.now()
+            };
+
+            await upsertCustomerRecord(phone, name, addrLabel, addrDetails);
+
+            if (useCloudSync && currentUser) {
+                await setDoc(getPublicDoc('orders', dailyMeta.docId), newOrder);
+            } else {
+                state.orders.unshift({ id: dailyMeta.docId, ...newOrder });
+                saveFallbackState();
+            }
+
+            localStorage.setItem('mersal_last_customer_order_id', dailyMeta.docId);
+            document.getElementById('cust-details').value = '';
+            openCustomerStep('choice');
+            renderCustomerLiveTracker();
+            showToast(`تم إرسال أوردر اليوم (${dailyMeta.orderNumber}) لجميع الطيارين المتاحين الآن! 🚀`, 'success');
+        };
+
+        window.openCustomerStep = function(stepName) {
+            const choiceScreen = document.getElementById('customer-choice-screen');
+            const aboutScreen = document.getElementById('customer-about-screen');
+            const orderScreen = document.getElementById('customer-order-screen');
+
+            choiceScreen.classList.add('hidden');
+            aboutScreen.classList.add('hidden');
+            orderScreen.classList.add('hidden');
+
+            if (stepName === 'about') {
+                aboutScreen.classList.remove('hidden');
+            } else if (stepName === 'order') {
+                updateNextOrderPreviewBadge();
+                orderScreen.classList.remove('hidden');
+            } else {
+                choiceScreen.classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        function renderCustomerLiveTracker() {
+            const tracker = document.getElementById('customer-live-tracker');
+            const savedProfileRaw = localStorage.getItem(LOCAL_PROFILE_KEY);
+            const savedPhone = savedProfileRaw ? JSON.parse(savedProfileRaw).phone : '';
+            const lastOrderId = localStorage.getItem('mersal_last_customer_order_id');
+
+            const activeOrder = state.orders.find(o => 
+                (o.id === lastOrderId || (savedPhone && o.customerPhone === savedPhone)) && o.status !== 'completed'
+            );
+
+            if (!activeOrder) {
+                tracker.classList.add('hidden');
+                return;
+            }
+
+            tracker.classList.remove('hidden');
+            document.getElementById('tracker-order-id').textContent = activeOrder.orderNumber;
+            document.getElementById('tracker-order-date').textContent = `${activeOrder.orderDateKey || ''} • ${activeOrder.createdAtStr}`;
+            const titleEl = document.getElementById('tracker-status-title');
+            const subEl = document.getElementById('tracker-status-sub');
+            const actionsEl = document.getElementById('tracker-courier-actions');
+
+            if (activeOrder.status === 'available') {
+                titleEl.textContent = `أوردرك اليوم (${activeOrder.orderNumber}) بانتظار قبول أقرب كابتن...`;
+                subEl.textContent = `طلبك (${activeOrder.details}) معروض الآن أمام طيارين مِرسال وسيتم قبوله خلال لحظات.`;
+                actionsEl.classList.add('hidden');
+            } else if (activeOrder.status === 'active') {
+                titleEl.textContent = `الكابتن (${activeOrder.courierName}) في الطريق إليك بأوردر ${activeOrder.orderNumber}! 🛵`;
+                subEl.textContent = `تم استلام طلبك وجاري التنفيذ — يمكنك التواصل مع الكابتن مباشرة: ${activeOrder.courierPhone}`;
+                actionsEl.classList.remove('hidden');
+                document.getElementById('tracker-call-btn').href = `tel:${activeOrder.courierPhone}`;
+                document.getElementById('tracker-wa-btn').href = `https://wa.me/${formatPhoneWA(activeOrder.courierPhone)}`;
+            }
+        }
+
+        // =====================================================================
+        // STANDALONE GOOGLE-FORM STYLE COURIER REGISTRATION -> AUTO-ACTIVE + ID
+        // =====================================================================
+        window.copyCourierRegisterLink = function() {
+            const baseUrl = window.location.href.split('?')[0].split('#')[0];
+            const shareUrl = `${baseUrl}?page=register`;
+
+            const tempInput = document.createElement('input');
+            tempInput.value = shareUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ رابط فورم تسجيل الطيارين! الصقه الآن في الجروبات 📋✅', 'success');
+            } catch (err) {
+                showToast('رابط الفورم: ' + shareUrl, 'info');
+            }
+            document.body.removeChild(tempInput);
+        };
+
+        let lastRegisteredCourierDocId = '';
+
+        window.handleStandaloneCourierRegistration = async function(e) {
+            e.preventDefault();
+            const rawName = document.getElementById('st-reg-name').value.trim();
+            const phone = document.getElementById('st-reg-phone').value.trim();
+            const vehicle = document.getElementById('st-reg-vehicle').value;
+            const area = document.getElementById('st-reg-area').value.trim();
+            const nid = document.getElementById('st-reg-nid').value.trim();
+
+            if (!rawName || !phone || !area || !nid) return;
+
+            const displayName = rawName.startsWith('كابتن') ? rawName : `كابتن ${rawName}`;
+            const existingCourier = state.couriers.find(c => (c.phone || '').trim() === phone);
+
+            let assignedCode = '';
+            let targetDocId = '';
+
+            if (existingCourier) {
+                assignedCode = existingCourier.courierCode || '101';
+                targetDocId = existingCourier.id;
+            } else {
+                assignedCode = generateNextCourierNumericId();
+                targetDocId = 'courier_' + assignedCode + '_' + Date.now();
+                const courierObj = {
+                    courierCode: assignedCode,
+                    name: displayName,
+                    phone: phone,
+                    area: area,
+                    vehicle: vehicle,
+                    nationalId: nid,
+                    completedOrders: 0,
+                    balance: 0,
+                    createdAtMs: Date.now()
+                };
+
+                if (useCloudSync && currentUser) {
+                    await setDoc(getPublicDoc('couriers', targetDocId), courierObj);
+                } else {
+                    state.couriers.unshift({ id: targetDocId, ...courierObj });
+                    saveFallbackState();
+                }
+            }
+
+            lastRegisteredCourierDocId = targetDocId;
+            sessionStorage.setItem('mersal_auth_courier_doc_id', targetDocId);
+            authenticatedCourierId = targetDocId;
+
+            document.getElementById('standalone-form-card').classList.add('hidden');
+            document.getElementById('standalone-success-card').classList.remove('hidden');
+            document.getElementById('st-success-name').textContent = existingCourier
+                ? `أهلاً بعودتك يا ${existingCourier.name}!`
+                : `مبروك يا ${displayName}! تم تفعيل حسابك 🎉`;
+            document.getElementById('st-assigned-id-display').textContent = assignedCode;
+
+            const waConfirmText = encodeURIComponent(
+                `🛵 *تسجيل طيار جديد في مِرسال دليفري*\n` +
+                `🆔 *رقم الـ ID:* ${assignedCode}\n` +
+                `👤 *الاسم:* ${displayName}\n` +
+                `📞 *الموبايل:* ${phone}\n` +
+                `📍 *المنطقة:* ${area}\n` +
+                `🚲 *الوسيلة:* ${vehicle}\n` +
+                `🪪 *الرقم القومي:* ${nid}\n` +
+                `✅ تم التفعيل التلقائي مع أول 2 أوردر مجاني.`
+            );
+            document.getElementById('st-success-wa-btn').href = `https://wa.me/${ADMIN_WHATSAPP}?text=${waConfirmText}`;
+            lucide.createIcons();
+        };
+
+        window.enterCourierPortalWithAssignedId = function() {
+            document.getElementById('page-standalone-register').classList.add('hidden');
+            document.getElementById('main-top-header').classList.remove('hidden');
+            switchMainPage('courier');
+        };
+
+        // =====================================================================
+        // COURIER PORTAL: STRICT ID GATE + LIVE ORDERS
+        // =====================================================================
+        window.verifyCourierIdLogin = function(e) {
+            e.preventDefault();
+            const enteredCode = document.getElementById('courier-gate-id-input').value.trim().replace('#', '');
+            if (!enteredCode) return;
+
+            const matchedCourier = state.couriers.find(c => String(c.courierCode || '').trim() === enteredCode);
+            if (!matchedCourier) {
+                showToast(`رقم الـ ID (${enteredCode}) غير مسجل! تأكد من الرقم أو سجل في الفورم أولاً.`, 'error');
+                return;
+            }
+
+            authenticatedCourierId = matchedCourier.id;
+            sessionStorage.setItem('mersal_auth_courier_doc_id', matchedCourier.id);
+            document.getElementById('courier-gate-id-input').value = '';
+            renderCourierPortal();
+            openCourierStep('choice');
+            showToast(`أهلاً بك يا ${matchedCourier.name} (ID: ${matchedCourier.courierCode}) 🛵`, 'success');
+        };
+
+        window.logoutCourierPortal = function() {
+            authenticatedCourierId = '';
+            sessionStorage.removeItem('mersal_auth_courier_doc_id');
+            renderCourierPortal();
+            showToast('تم تسجيل الخروج من بوابة الطيارين', 'info');
+        };
+
+        window.openCourierStep = function(stepName) {
+            const choiceScreen = document.getElementById('courier-choice-screen');
+            const ordersScreen = document.getElementById('courier-orders-screen');
+            const rechargeScreen = document.getElementById('courier-recharge-screen');
+            const issueScreen = document.getElementById('courier-issue-screen');
+
+            choiceScreen.classList.add('hidden');
+            ordersScreen.classList.add('hidden');
+            rechargeScreen.classList.add('hidden');
+            issueScreen.classList.add('hidden');
+
+            if (stepName === 'orders') {
+                ordersScreen.classList.remove('hidden');
+            } else if (stepName === 'recharge') {
+                rechargeScreen.classList.remove('hidden');
+            } else if (stepName === 'issue') {
+                issueScreen.classList.remove('hidden');
+            } else {
+                choiceScreen.classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        function isCourierEligible(courier) {
+            return (courier.completedOrders || 0) < FREE_TRIAL_LIMIT || (courier.balance || 0) >= COMMISSION_FEE;
+        }
+
+        function renderCourierPortal() {
+            const availableOrders = state.orders.filter(o => o.status === 'available');
+            const navBadge = document.getElementById('nav-available-orders-badge');
+            const cardBadge = document.getElementById('courier-card-orders-badge');
+            
+            if (cardBadge) cardBadge.textContent = `${availableOrders.length} متاح الآن`;
+            if (availableOrders.length > 0) {
+                navBadge.textContent = availableOrders.length;
+                navBadge.classList.remove('hidden');
+            } else {
+                navBadge.classList.add('hidden');
+            }
+
+            const gateScreen = document.getElementById('courier-id-gate-screen');
+            const workspace = document.getElementById('courier-authenticated-workspace');
+            const currentCourier = state.couriers.find(c => c.id === authenticatedCourierId);
+
+            if (!currentCourier) {
+                gateScreen.classList.remove('hidden');
+                workspace.classList.add('hidden');
+                return;
+            }
+
+            gateScreen.classList.add('hidden');
+            workspace.classList.remove('hidden');
+
+            document.getElementById('portal-courier-id-badge').textContent = `ID: ${currentCourier.courierCode || '101'}`;
+            document.getElementById('portal-courier-welcome-name').textContent = `أهلاً بك يا ${currentCourier.name}`;
+
+            const waRechargeMsg = encodeURIComponent(`أهلاً إدارة مِرسال، أريد شحن رصيد محفظتي كطيار:\n🆔 رقم الـ ID: ${currentCourier.courierCode}\n👤 الاسم: ${currentCourier.name}\n📞 الموبايل: ${currentCourier.phone}`);
+            document.getElementById('courier-wa-recharge-link').href = `https://wa.me/${ADMIN_WHATSAPP}?text=${waRechargeMsg}`;
+
+            const balanceText = document.getElementById('portal-courier-balance-text');
+            const statusBadge = document.getElementById('portal-courier-status-badge');
+            const freeLeft = Math.max(0, FREE_TRIAL_LIMIT - (currentCourier.completedOrders || 0));
+            const eligible = isCourierEligible(currentCourier);
+
+            balanceText.textContent = freeLeft > 0 
+                ? `${freeLeft} مجاني متبقي • ${currentCourier.balance || 0} ج` 
+                : `${currentCourier.balance || 0} ج.م`;
+
+            if (eligible) {
+                statusBadge.textContent = '✅ حساب نشط';
+                statusBadge.className = 'text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+            } else {
+                statusBadge.textContent = '⛔ موقوف - اشحن';
+                statusBadge.className = 'text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 border border-red-500/30';
+            }
+
+            document.getElementById('available-orders-count-pill').textContent = `${availableOrders.length} متاح`;
+            const grid = document.getElementById('live-available-orders-grid');
+
+            if (availableOrders.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl border border-slate-200/80 p-10 text-center">
+                        <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="coffee" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="font-extrabold text-slate-700 mb-1">لا توجد أوردرات معلقة حالياً</h4>
+                        <p class="text-xs text-slate-500">بمجرد أن يطلب أي عميل أوردر سيظهر هنا فوراً مع إمكانية قبوله بضغطة زر.</p>
+                    </div>
+                `;
+            } else {
+                grid.innerHTML = availableOrders.map(order => `
+                    <div class="bg-white rounded-3xl border-2 border-emerald-400/80 p-5 shadow-md flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+                                <span class="bg-navy-900 text-gold-400 font-black text-base px-3.5 py-1 rounded-xl shadow-sm" dir="ltr">أوردر ${order.orderNumber}</span>
+                                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">جديد الآن • ${order.createdAtStr}</span>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <p class="font-extrabold text-navy-900"><i data-lucide="user" class="w-4 h-4 inline text-slate-400 ml-1"></i>${order.customerName}</p>
+                                <p class="text-xs text-slate-600 leading-relaxed"><i data-lucide="map-pin" class="w-4 h-4 inline text-red-500 ml-1"></i>${order.address}</p>
+                                <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3 text-xs font-bold text-navy-900">
+                                    📦 ${order.details}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-slate-100 space-y-2.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-500 font-semibold">قيمة التوصيل للتحصيل:</span>
+                                <span class="font-black text-emerald-700 text-base">${order.fee} ج.م</span>
+                            </div>
+                            <button onclick="acceptAvailableOrder('${order.id}')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm py-3.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                                <span>قبول الأوردر الآن</span>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const myOrdersSection = document.getElementById('courier-my-orders-section');
+            const myOrdersGrid = document.getElementById('courier-my-orders-grid');
+            const myActiveOrders = state.orders.filter(o => o.courierId === currentCourier.id && o.status === 'active');
+
+            if (myActiveOrders.length === 0) {
+                myOrdersSection.classList.add('hidden');
+            } else {
+                myOrdersSection.classList.remove('hidden');
+                document.getElementById('courier-my-orders-count').textContent = myActiveOrders.length;
+                myOrdersGrid.innerHTML = myActiveOrders.map(order => {
+                    const waGreeting = encodeURIComponent(`أهلاً بحضرتك يا ${order.customerName} 🛵\nمعاك كابتن ${order.courierName} (ID: ${currentCourier.courierCode}) من مِرسال دليفري.\nاستلمت أوردر حضرتك اليوم (${order.orderNumber}) وجاري التوصيل إليك الآن!`);
+                    return `
+                        <div class="bg-white rounded-3xl border-2 border-gold-400 p-5 shadow-md space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-navy-900 text-gold-400 font-black text-base px-3.5 py-1 rounded-xl" dir="ltr">أوردر ${order.orderNumber}</span>
+                                <span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">🛵 جاري التوصيل معك</span>
+                            </div>
+                            <div class="text-sm space-y-1">
+                                <p class="font-extrabold text-navy-900">${order.customerName} — <span dir="ltr" class="text-emerald-700">${order.customerPhone}</span></p>
+                                <p class="text-xs text-slate-600">${order.address}</p>
+                                <p class="text-xs font-bold bg-slate-50 p-2.5 rounded-xl border border-slate-100 mt-2">📦 ${order.details}</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+                                <a href="tel:${order.customerPhone}" class="flex-1 bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold py-3 px-3 rounded-xl text-center">
+                                    📞 اتصال بالعميل
+                                </a>
+                                <a href="https://wa.me/${formatPhoneWA(order.customerPhone)}?text=${waGreeting}" target="_blank" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-3 px-3 rounded-xl text-center">
+                                    💬 واتساب العميل
+                                </a>
+                                <button onclick="markOrderCompletedByCourier('${order.id}')" class="w-full bg-gold-400 hover:bg-gold-500 text-navy-900 text-xs font-black py-3 px-4 rounded-xl transition">
+                                    ✅ تم التسليم بنجاح
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            lucide.createIcons();
+        }
+
+        window.acceptAvailableOrder = async function(orderId) {
+            const courier = state.couriers.find(c => c.id === authenticatedCourierId);
+            if (!courier) return;
+
+            if (!isCourierEligible(courier)) {
+                showToast('عذراً، رصيد محفظتك غير كافٍ (موقوف). يرجى شحن المحفظة أولاً!', 'error');
+                return;
+            }
+
+            const order = state.orders.find(o => o.id === orderId);
+            if (!order || order.status !== 'available') {
+                showToast('عذراً، تم قبول هذا الأوردر بواسطة كابتن آخر للتو!', 'error');
+                return;
+            }
+
+            const isFreeTrial = (courier.completedOrders || 0) < FREE_TRIAL_LIMIT;
+            const commissionToCharge = isFreeTrial ? 0 : COMMISSION_FEE;
+            const newBalance = (courier.balance || 0) - commissionToCharge;
+            const newCompletedCount = (courier.completedOrders || 0) + 1;
+
+            if (useCloudSync && currentUser) {
+                await updateDoc(getPublicDoc('orders', orderId), {
+                    status: 'active',
+                    courierId: courier.id,
+                    courierCode: courier.courierCode || '',
+                    courierName: courier.name,
+                    courierPhone: courier.phone,
+                    commissionCharged: commissionToCharge
+                });
+                await updateDoc(getPublicDoc('couriers', courier.id), {
+                    balance: newBalance,
+                    completedOrders: newCompletedCount
+                });
+            } else {
+                order.status = 'active';
+                order.courierId = courier.id;
+                order.courierCode = courier.courierCode || '';
+                order.courierName = courier.name;
+                order.courierPhone = courier.phone;
+                order.commissionCharged = commissionToCharge;
+                courier.balance = newBalance;
+                courier.completedOrders = newCompletedCount;
+                saveFallbackState();
+            }
+
+            const msg = isFreeTrial 
+                ? `مبروك! تم قبول أوردر ${order.orderNumber} (أوردر مجاني ضمن فترة التجربة)`
+                : `تم قبول أوردر ${order.orderNumber} وخصم 5 ج.م عمولة من محفظتك`;
+            showToast(msg, 'success');
+        };
+
+        window.markOrderCompletedByCourier = async function(orderId) {
+            if (useCloudSync && currentUser) {
+                await updateDoc(getPublicDoc('orders', orderId), { status: 'completed' });
+            } else {
+                const order = state.orders.find(o => o.id === orderId);
+                if (order) order.status = 'completed';
+                saveFallbackState();
+            }
+            showToast('عاش يا بطل! تم تسجيل تسليم الأوردر بنجاح ✅', 'success');
+        };
+
+        // =====================================================================
+        // ADMIN DASHBOARD LOGIC (STATS, WORKFORCE BY ID, RECHARGE SEARCH)
+        // =====================================================================
+        window.requestAdminAccess = function() {
+            if (isAdminUnlocked) {
+                switchMainPage('admin');
+                return;
+            }
+            const modal = document.getElementById('admin-pin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('admin-pin-input').value = '';
+            document.getElementById('admin-pin-input').focus();
+        };
+
+        window.closeAdminPinModal = function() {
+            const modal = document.getElementById('admin-pin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.verifyAdminPin = function(e) {
+            e.preventDefault();
+            const val = document.getElementById('admin-pin-input').value.trim();
+            if (val === ADMIN_PIN) {
+                isAdminUnlocked = true;
+                closeAdminPinModal();
+                switchMainPage('admin');
+                showToast('تم الدخول إلى لوحة الإدارة بنجاح 🔓', 'success');
+            } else {
+                showToast('رمز المرور غير صحيح! حاول مرة أخرى.', 'error');
+            }
+        };
+
+        window.lockAdminDashboard = function() {
+            isAdminUnlocked = false;
+            switchMainPage('customer');
+            showToast('تم قفل لوحة الإدارة بنجاح 🔒', 'info');
+        };
+
+        window.switchAdminSubTab = function(subName) {
+            ['orders', 'couriers', 'customers'].forEach(t => {
+                const panel = document.getElementById(`admin-subtab-${t}`);
+                const btn = document.getElementById(`admin-tab-btn-${t}`);
+                if (t === subName) {
+                    panel.classList.remove('hidden');
+                    btn.className = 'flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-navy-900 text-white shadow-sm';
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = 'flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center justify-center gap-2';
+                }
+            });
+        };
+
+        function renderAdminStatsAndTables() {
+            const todayKey = getTodayDateKey();
+            const totalCustomers = state.customers.length;
+            const totalOrders = state.orders.length;
+            const todaysOrdersCount = state.orders.filter(o => o.orderDateKey === todayKey).length;
+            const completedOrders = state.orders.filter(o => o.status === 'completed').length;
+            const totalCouriers = state.couriers.length;
+            const activeCouriers = state.couriers.filter(c => isCourierEligible(c)).length;
+            const totalCommission = state.orders.reduce((sum, o) => sum + (o.commissionCharged || 0), 0);
+
+            document.getElementById('kpi-total-customers').textContent = totalCustomers;
+            document.getElementById('kpi-total-orders').textContent = totalOrders;
+            document.getElementById('kpi-orders-breakdown').textContent = `أوردرات اليوم: ${todaysOrdersCount} • مكتمل: ${completedOrders}`;
+            document.getElementById('kpi-total-couriers').textContent = totalCouriers;
+            document.getElementById('kpi-active-couriers-sub').textContent = `${activeCouriers} نشط جاهز للعمل`;
+            document.getElementById('kpi-total-commission').textContent = totalCommission;
+
+            const assignSelect = document.getElementById('admin-order-assign-select');
+            const eligibleCouriers = state.couriers.filter(c => isCourierEligible(c));
+            assignSelect.innerHTML = `<option value="OPEN">📢 نشر متاح لجميع الطيارين</option>` +
+                eligibleCouriers.map(c => `<option value="${c.id}">[ID: ${c.courierCode || '101'}] ${c.name}</option>`).join('');
+
+            renderAdminOrdersList();
+            renderAdminCouriersGrid();
+            renderAdminCustomersTable();
+            lucide.createIcons();
+        }
+
+        window.autoFillAdminCustomerLookup = function(phoneVal) {
+            const clean = phoneVal.trim();
+            const hint = document.getElementById('admin-found-customer-hint');
+            const found = state.customers.find(c => c.phone === clean);
+            if (found) {
+                document.getElementById('admin-order-name').value = found.name;
+                if (found.addresses && found.addresses.length > 0) {
+                    document.getElementById('admin-order-address').value = `${found.addresses[0].label}: ${found.addresses[0].details}`;
+                }
+                hint.classList.remove('hidden');
+            } else {
+                hint.classList.add('hidden');
+            }
+        };
+
+        window.handleAdminManualOrder = async function(e) {
+            e.preventDefault();
+            const phone = document.getElementById('admin-order-phone').value.trim();
+            const name = document.getElementById('admin-order-name').value.trim();
+            const address = document.getElementById('admin-order-address').value.trim();
+            const details = document.getElementById('admin-order-details').value.trim();
+            const fee = parseFloat(document.getElementById('admin-order-fee').value) || 20;
+            const assignVal = document.getElementById('admin-order-assign-select').value;
+
+            const dailyMeta = generateNextDailyOrderMeta();
+            let status = 'available';
+            let courierId = '';
+            let courierCode = '';
+            let courierName = '';
+            let courierPhone = '';
+            let commissionCharged = 0;
+
+            if (assignVal !== 'OPEN') {
+                const courier = state.couriers.find(c => c.id === assignVal);
+                if (courier && isCourierEligible(courier)) {
+                    status = 'active';
+                    courierId = courier.id;
+                    courierCode = courier.courierCode || '';
+                    courierName = courier.name;
+                    courierPhone = courier.phone;
+                    const isFree = (courier.completedOrders || 0) < FREE_TRIAL_LIMIT;
+                    commissionCharged = isFree ? 0 : COMMISSION_FEE;
+
+                    if (useCloudSync && currentUser) {
+                        await updateDoc(getPublicDoc('couriers', courier.id), {
+                            balance: (courier.balance || 0) - commissionCharged,
+                            completedOrders: (courier.completedOrders || 0) + 1
+                        });
+                    } else {
+                        courier.balance = (courier.balance || 0) - commissionCharged;
+                        courier.completedOrders = (courier.completedOrders || 0) + 1;
+                    }
+                }
+            }
+
+            await upsertCustomerRecord(phone, name, 'عنوان مسجل 📍', address);
+
+            const orderObj = {
+                orderDateKey: dailyMeta.orderDateKey,
+                dailyNumber: dailyMeta.dailyNumber,
+                orderNumber: dailyMeta.orderNumber,
+                customerName: name,
+                customerPhone: phone,
+                address,
+                details,
+                fee,
+                status,
+                courierId,
+                courierCode,
+                courierName,
+                courierPhone,
+                commissionCharged,
+                createdAtStr: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
+                createdAtMs: Date.now()
+            };
+
+            if (useCloudSync && currentUser) {
+                await setDoc(getPublicDoc('orders', dailyMeta.docId), orderObj);
+            } else {
+                state.orders.unshift({ id: dailyMeta.docId, ...orderObj });
+                saveFallbackState();
+            }
+
+            e.target.reset();
+            document.getElementById('admin-order-fee').value = 20;
+            document.getElementById('admin-found-customer-hint').classList.add('hidden');
+            showToast(`تم تسجيل أوردر اليوم (${dailyMeta.orderNumber}) بنجاح!`, 'success');
+        };
+
+        window.setAdminOrderFilter = function(f) {
+            adminOrderFilter = f;
+            ['all', 'available', 'active', 'completed'].forEach(key => {
+                const btn = document.getElementById(`adm-filter-${key}`);
+                btn.className = key === f 
+                    ? 'px-3 py-1.5 rounded-lg font-bold bg-navy-900 text-white' 
+                    : 'px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-600';
+            });
+            renderAdminOrdersList();
+        };
+
+        function renderAdminOrdersList() {
+            const container = document.getElementById('admin-orders-list');
+            let list = state.orders;
+            if (adminOrderFilter !== 'all') {
+                list = state.orders.filter(o => o.status === adminOrderFilter);
+            }
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200/80">لا توجد أوردرات في هذا التصنيف</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(order => {
+                const badges = {
+                    available: `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800">📢 متاح للطيارين</span>`,
+                    active: `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">🛵 جاري التوصيل</span>`,
+                    completed: `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✅ تم التسليم</span>`
+                };
+
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-navy-900 text-gold-400 font-black text-sm px-3 py-1 rounded-lg" dir="ltr">أوردر ${order.orderNumber}</span>
+                                <span class="text-[11px] font-bold text-slate-500">${order.orderDateKey || ''} • ${order.createdAtStr}</span>
+                                <span class="text-[11px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">العمولة: ${order.commissionCharged || 0} ج.م</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                ${badges[order.status] || ''}
+                                <button onclick="deleteAdminOrder('${order.id}')" class="text-slate-400 hover:text-red-600 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            <div>
+                                <p class="font-bold text-navy-900">👤 ${order.customerName} (<span dir="ltr">${order.customerPhone}</span>)</p>
+                                <p class="text-slate-600 mt-0.5">📍 ${order.address}</p>
+                            </div>
+                            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                                <p class="font-bold text-slate-800">📦 ${order.details}</p>
+                                <p class="text-slate-500 mt-1">الطيار: <strong class="text-navy-900">${order.courierName ? `${order.courierName} (ID: ${order.courierCode})` : 'بانتظار القبول'}</strong> • التوصيل: <strong class="text-emerald-700">${order.fee} ج</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.deleteAdminOrder = async function(orderId) {
+            if (useCloudSync && currentUser) {
+                await deleteDoc(getPublicDoc('orders', orderId));
+            } else {
+                state.orders = state.orders.filter(o => o.id !== orderId);
+                saveFallbackState();
+            }
+            showToast('تم حذف الأوردر', 'info');
+        };
+
+        window.renderAdminCustomersTable = function() {
+            const tbody = document.getElementById('admin-customers-tbody');
+            const query = (document.getElementById('admin-customer-search').value || '').trim().toLowerCase();
+
+            const filtered = state.customers.filter(c => 
+                (c.name || '').toLowerCase().includes(query) || (c.phone || '').includes(query)
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-400">لا يوجد عملاء مطابقين للبحث</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(c => {
+                const addrsHtml = (c.addresses || []).map(a => 
+                    `<div class="text-xs text-slate-600"><strong class="text-navy-900">${a.label}:</strong> ${a.details}</div>`
+                ).join('');
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-3 px-4 font-extrabold text-navy-900 text-xs sm:text-sm">${c.name}</td>
+                        <td class="py-3 px-4 font-bold text-slate-700 text-xs" dir="ltr">${c.phone}</td>
+                        <td class="py-3 px-4 space-y-1">${addrsHtml || '<span class="text-xs text-slate-400">غير مسجل</span>'}</td>
+                        <td class="py-3 px-4"><span class="bg-sky-100 text-sky-800 font-black text-xs px-2.5 py-1 rounded-full">${c.orderCount || 1} أوردر</span></td>
+                        <td class="py-3 px-4">
+                            <a href="https://wa.me/${formatPhoneWA(c.phone)}" target="_blank" class="inline-flex items-center gap-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-bold px-2.5 py-1.5 rounded-lg">
+                                واتساب
+                            </a>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        };
+
+        window.handleAdminAddCourier = async function(e) {
+            e.preventDefault();
+            const rawName = document.getElementById('adm-courier-name').value.trim();
+            const name = rawName.startsWith('كابتن') ? rawName : `كابتن ${rawName}`;
+            const phone = document.getElementById('adm-courier-phone').value.trim();
+            const area = document.getElementById('adm-courier-area').value.trim();
+            const vehicle = document.getElementById('adm-courier-vehicle').value;
+
+            const newCode = generateNextCourierNumericId();
+            const newId = 'courier_' + newCode + '_' + Date.now();
+            const courierObj = {
+                courierCode: newCode,
+                name,
+                phone,
+                area,
+                vehicle,
+                completedOrders: 0,
+                balance: 0,
+                createdAtMs: Date.now()
+            };
+
+            if (useCloudSync && currentUser) {
+                await setDoc(getPublicDoc('couriers', newId), courierObj);
+            } else {
+                state.couriers.unshift({ id: newId, ...courierObj });
+                saveFallbackState();
+            }
+
+            e.target.reset();
+            showToast(`تم إضافة "${name}" برقم ID: ${newCode} مع 2 أوردر مجاني!`, 'success');
+        };
+
+        window.renderAdminCouriersGrid = function() {
+            const grid = document.getElementById('admin-couriers-grid');
+            const q = (document.getElementById('admin-courier-search-input')?.value || '').trim().toLowerCase().replace('#', '');
+
+            const filtered = state.couriers.filter(c => {
+                if (!q) return true;
+                return String(c.courierCode || '').includes(q) ||
+                       (c.phone || '').includes(q) ||
+                       (c.name || '').toLowerCase().includes(q);
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl text-center text-xs text-slate-400">لا يوجد طيارين مطابقين للبحث</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(c => {
+                const eligible = isCourierEligible(c);
+                const freeLeft = Math.max(0, FREE_TRIAL_LIMIT - (c.completedOrders || 0));
+                return `
+                    <div class="bg-white rounded-2xl border ${eligible ? 'border-slate-200/80' : 'border-red-300 bg-red-50/20'} p-4 shadow-sm flex flex-col justify-between space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="bg-navy-900 text-gold-400 font-black text-xs px-2.5 py-0.5 rounded-lg" dir="ltr">ID: ${c.courierCode || '101'}</span>
+                                    <h4 class="font-extrabold text-navy-900 text-sm">${c.name}</h4>
+                                </div>
+                                <p class="text-xs text-slate-500">${c.area} • ${c.vehicle}</p>
+                                <p class="text-[11px] font-bold text-slate-600 mt-0.5" dir="ltr">${c.phone} ${c.nationalId ? `• ${c.nationalId}` : ''}</p>
+                            </div>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 ${eligible ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                                ${eligible ? '✅ نشط' : '⛔ موقوف - اشحن'}
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 bg-slate-50 rounded-xl p-2 text-center border border-slate-100">
+                            <div>
+                                <p class="text-[10px] text-slate-500">الأوردرات</p>
+                                <p class="text-sm font-black text-navy-900">${c.completedOrders || 0}</p>
+                            </div>
+                            <div class="border-x border-slate-200">
+                                <p class="text-[10px] text-slate-500">مجاني متبقي</p>
+                                <p class="text-sm font-black text-purple-700">${freeLeft} / ${FREE_TRIAL_LIMIT}</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-slate-500">الرصيد</p>
+                                <p class="text-sm font-black text-emerald-700">${c.balance || 0} ج</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 pt-1">
+                            <button onclick="openRechargeModal('${c.id}')" class="flex-1 bg-gold-400 hover:bg-gold-500 text-navy-900 font-extrabold text-xs py-2 px-3 rounded-xl transition">
+                                + شحن رصيد
+                            </button>
+                            <a href="https://wa.me/${formatPhoneWA(c.phone)}" target="_blank" class="bg-emerald-100 text-emerald-800 font-bold text-xs px-3 py-2 rounded-xl">واتساب</a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        // =====================================================================
+        // WALLET RECHARGE MODAL (WITH INSTANT SEARCH BY ID OR PHONE)
+        // =====================================================================
+        window.openRechargeModal = function(preselectedId = '') {
+            if (state.couriers.length === 0) {
+                showToast('أضف طياراً أولاً من لوحة الإدارة', 'error');
+                return;
+            }
+            document.getElementById('recharge-search-input').value = '';
+            filterRechargeCouriers('', preselectedId);
+            document.getElementById('recharge-amount-input').value = 50;
+            const modal = document.getElementById('recharge-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.filterRechargeCouriers = function(queryStr, preselectedId = '') {
+            const q = (queryStr || '').trim().toLowerCase().replace('#', '');
+            const select = document.getElementById('recharge-courier-select');
+            const matches = state.couriers.filter(c => {
+                if (!q) return true;
+                return String(c.courierCode || '').includes(q) ||
+                       (c.phone || '').includes(q) ||
+                       (c.name || '').toLowerCase().includes(q);
+            });
+
+            if (matches.length === 0) {
+                select.innerHTML = `<option value="">لا يوجد طيار مطابق لهذا الـ ID أو الرقم</option>`;
+            } else {
+                select.innerHTML = matches.map(c => 
+                    `<option value="${c.id}" ${c.id === preselectedId ? 'selected' : ''}>[ID: ${c.courierCode || '101'}] ${c.name} - ${c.phone} (${c.balance || 0} ج.م)</option>`
+                ).join('');
+            }
+        };
+
+        window.closeRechargeModal = function() {
+            const modal = document.getElementById('recharge-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.setRechargeAmount = function(amt) {
+            document.getElementById('recharge-amount-input').value = amt;
+        };
+
+        window.handleRechargeSubmit = async function(e) {
+            e.preventDefault();
+            const courierId = document.getElementById('recharge-courier-select').value;
+            const amount = parseFloat(document.getElementById('recharge-amount-input').value);
+            const courier = state.couriers.find(c => c.id === courierId);
+            if (!courier || isNaN(amount) || amount <= 0) return;
+
+            const updatedBalance = (courier.balance || 0) + amount;
+            if (useCloudSync && currentUser) {
+                await updateDoc(getPublicDoc('couriers', courierId), { balance: updatedBalance });
+            } else {
+                courier.balance = updatedBalance;
+                saveFallbackState();
+            }
+
+            closeRechargeModal();
+            showToast(`تم شحن ${amount} ج.م لـ ${courier.name} (ID: ${courier.courierCode}) بنجاح! رصيده الآن ${updatedBalance} ج.م`, 'success');
+        };
+
+        // =====================================================================
+        // SUPPORT & ISSUES
+        // =====================================================================
+        window.submitCourierIssue = function(e) {
+            e.preventDefault();
+            const courier = state.couriers.find(c => c.id === authenticatedCourierId);
+            const cName = courier ? `${courier.name} (ID: ${courier.courierCode})` : 'طيار';
+            const orderId = document.getElementById('ci-order-id').value.trim() || 'غير محدد';
+            const issue = document.getElementById('ci-issue-type').value;
+            const details = document.getElementById('ci-details').value.trim();
+
+            const msg = `🚨 *بلاغ طارئ من طيار - مِرسال*\n🧑‍✈️ *الكابتن:* ${cName}\n🧾 *أوردر اليوم:* ${orderId}\n⚠️ *المشكلة:* ${issue}\n📝 *التفاصيل:* ${details}`;
+            window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+            e.target.reset();
+        };
+
+        window.submitCustomerSupport = function(e) {
+            e.preventDefault();
+            const name = document.getElementById('cs-name').value.trim();
+            const phone = document.getElementById('cs-phone').value.trim();
+            const topic = document.getElementById('cs-topic').value;
+            const message = document.getElementById('cs-message').value.trim();
+
+            const msg = `💬 *دعم عملاء مِرسال*\n👤 *العميل:* ${name}\n📞 *الموبايل:* ${phone}\n📌 *الموضوع:* ${topic}\n📝 *الرسالة:* ${message}`;
+            window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+            e.target.reset();
+        };
+
+        // =====================================================================
+        // NAVIGATION & UTILITIES
+        // =====================================================================
+        window.switchMainPage = function(pageName) {
+            document.getElementById('page-standalone-register').classList.add('hidden');
+            document.getElementById('main-top-header').classList.remove('hidden');
+
+            ['customer', 'myorders', 'courier', 'admin', 'support'].forEach(p => {
+                const section = document.getElementById(`page-${p}`);
+                const btn = document.getElementById(`nav-page-${p}`);
+                if (section) {
+                    if (p === pageName) section.classList.remove('hidden');
+                    else section.classList.add('hidden');
+                }
+                if (btn && p !== 'courier' && p !== 'admin') {
+                    if (p === pageName) {
+                        btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 bg-gold-400 text-navy-900 shadow-sm shrink-0';
+                    } else {
+                        btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-navy-700/70 transition flex items-center gap-2 shrink-0';
+                    }
+                }
+            });
+
+            if (pageName === 'customer') {
+                openCustomerStep('choice');
+            } else if (pageName === 'myorders') {
+                renderCustomerPreviousOrdersAuto();
+            } else if (pageName === 'courier') {
+                renderCourierPortal();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        function formatPhoneWA(phone) {
+            let cleaned = (phone || '').replace(/\D/g, '');
+            if (cleaned.startsWith('01')) cleaned = '2' + cleaned;
+            return cleaned;
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const styles = {
+                success: 'bg-navy-900 text-white border-r-4 border-emerald-400',
+                error: 'bg-red-900 text-white border-r-4 border-red-400',
+                info: 'bg-slate-800 text-white border-r-4 border-gold-400'
+            };
+            toast.className = `${styles[type]} pointer-events-auto p-3.5 rounded-xl shadow-lg flex items-center gap-3 text-xs sm:text-sm font-bold transition-all duration-300`;
+            toast.innerHTML = `<p class="leading-snug">${message}</p>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Start Application
+        initApp();
+    </script>
+</body>
+</html>
